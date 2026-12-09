@@ -85,6 +85,23 @@ main.grid{position:relative;z-index:1;padding:clamp(12px,2.5vw,28px) clamp(14px,
 .msg{position:relative;padding:20px;display:grid;gap:12px;justify-items:center;background:#000b;inset:0;width:100%;height:100%;align-content:center}
 .msg p{font-size:13px;opacity:.8;max-width:34ch}
 .msg .btn{border-color:#fff5;font-size:12px;padding:8px 14px}
+.pc{margin-top:10px;display:grid;gap:8px}
+.pr{display:flex;align-items:center;gap:8px}
+.pr input{flex:1;min-width:0;accent-color:hsl(var(--h) 100% 70%)}
+.pr span{font-size:11px;opacity:.7;font-variant-numeric:tabular-nums;white-space:nowrap}
+.po{display:flex;gap:6px;flex-wrap:wrap}
+.pb{cursor:pointer;border:1px solid #fff4;background:#ffffff14;color:#fff;border-radius:99px;min-width:32px;height:30px;padding:0 11px;font:inherit;font-size:12px;backdrop-filter:blur(6px);transition:background .25s,transform .25s}
+.pb:hover{background:#ffffff30;transform:translateY(-1px)}
+.pb.on{background:hsl(var(--h) 90% 60%/.45);border-color:hsl(var(--h) 100% 80%)}
+/* YouTube sin su menú: sin controles, recortado para esconder la barra del título y no clicable (mandan los botones de arriba) */
+.player.yt{cursor:pointer}.player.yt iframe{top:-16%;left:-4%;width:108%;height:132%;pointer-events:none}
+/* minirreproductor flotante */
+.layer.mini .cols{grid-template-columns:1fr}.layer.mini .in{padding-bottom:340px}
+.layer.mini .pwrap{position:fixed;top:auto;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);width:min(300px,calc(100vw - 32px));z-index:30;padding:10px;border-radius:20px;background:#000a;backdrop-filter:blur(18px);border:1px solid #fff2}
+.layer.mini .player{border-radius:12px;box-shadow:none}
+/* ambient light: el fondo toma los colores del vídeo */
+.layer.amb .bgc::after{background:#0003}
+.layer.amb .bgl{filter:blur(60px) saturate(1.9);transition:opacity 1.6s}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}}
 </style>
 </head>
@@ -287,6 +304,7 @@ const PIN={"MEOVV|MEOW":"jpLHg-AsQV0","BLACKPINK|How You Like That":"ioNng23DkIM
 const IMG={"MEOVV|GO HARD":"https://i.scdn.co/image/ab67616d0000b27399461420f5e75af93d59f88c"};
 const YT_KEY="";/* opcional: clave de YouTube Data API v3, solo para el modo ?admin */
 const ADMIN=location.search.includes('admin');
+const AUTO={on:LS.get('jd_auto')==='1'},AMB={on:LS.get('jd_amb')==='1'},MINI={on:LS.get('jd_mini')==='1'};
 const vid=(g,s)=>PIN[`${g.n}|${s.n}`]||s.v||LS.get(`jd_v:${g.n}|${s.n}`)||"";
 const firstVid=ar=>{for(const a of ar)for(const s of a.s){const v=vid(a.g,s);if(v)return v}return ""};
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -308,13 +326,30 @@ const M={
 };
 const mk=(h,m)=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${h},85%,58%)"/><stop offset="1" stop-color="hsl(${(h+55)%360},70%,14%)"/></linearGradient></defs><rect width="600" height="600" fill="url(#g)"/><circle cx="480" cy="120" r="190" fill="#fff" opacity=".12"/>${m}</svg>`)}")`;
 const COV={"MEOVV":'url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiOgvT9pNGhi_7U0qdVzfYxUyl6Cco_c5vSZHYufwefhI6whvRZ9LcC20&s=10")',"MEOVV|MEOW":mk(335,M.meow),"MEOVV|TOXIC":mk(110,M.toxic),"MEOVV|HANDS UP":mk(40,M.hands),"MEOVV|MY EYES OPEN VVIDE":mk(205,M.eye),"MEOVV|ME ME ME":mk(280,M.me),"MEOVV|BURNING UP":mk(5,M.fire),"MEOVV|BITE NOW":mk(350,M.bite),"MEOVV|GO HARD":'url("https://i.scdn.co/image/ab67616d0000b27399461420f5e75af93d59f88c")'};
+/* Índice de imágenes de la raíz del repo: se lee una vez con la API de GitHub (solo en *.github.io) y se guarda 10 min.
+   Vale cualquier extensión, mayúsculas, espacios o guiones: MEOVV.png, le-sserafim.webp, "LE SSERAFIM.jpg"… Sin índice se prueban las extensiones habituales. */
+const nf=x=>String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+const EXTS=['jpg','jpeg','png','webp','avif','gif'];
+const rootIdx=(async()=>{
+  try{const c=JSON.parse(LS.get('jd_root')||'null');if(c&&Date.now()-c.t<6e5)return new Map(c.f)}catch(e){}
+  const m=location.hostname.match(/^([^.]+)\.github\.io$/);if(!m)return null;
+  const seg=location.pathname.split('/')[1],repo=(!seg||/\./.test(seg))?location.hostname:seg;
+  try{
+    const r=await fetch(`https://api.github.com/repos/${m[1]}/${repo}/contents/`);if(!r.ok)return null;
+    const f=(await r.json()).filter(x=>x.type==='file'&&/\.(jpe?g|png|webp|avif|gif)$/i.test(x.name)).map(x=>[nf(x.name.replace(/\.[^.]+$/,'')),x.name]);
+    LS.set('jd_root',JSON.stringify({t:Date.now(),f}));return new Map(f);
+  }catch(e){return null}
+})();
 function useImg(sl,c){
   (TILES[sl]=TILES[sl]||[]).push(c);
-  const set=u=>{c.dataset.l=1;c.style.backgroundImage=`url("${u}")`};
+  const set=u=>{c.dataset.l=1;c.style.backgroundImage=`url("${u}")`;
+    try{const k=items[curSel];if(k&&k.contains(c)&&!stack.length)setBg(c,curRoot)}catch(e){}};
   if(UP[sl])return set(UP[sl]);
-  const im=new Image();im.onload=()=>set(im.src);
-  im.onerror=()=>{const i2=new Image();i2.onload=()=>set(i2.src);i2.src=`${sl}.webp`};
-  im.src=`${sl}.jpg`;
+  const probe=(l,i=0)=>{if(i>=l.length)return;const im=new Image();im.onload=()=>set(im.src);im.onerror=()=>probe(l,i+1);im.src=l[i]};
+  rootIdx.then(m=>{
+    if(!m)return probe(EXTS.map(e=>`${sl}.${e}`));
+    const f=m.get(nf(sl));if(f)probe(['./'+encodeURIComponent(f)]);
+  });
 }
 
 $('t').innerHTML=[..."JimiDance"].map((c,i)=>`<span style="--i:${i}">${c}</span>`).join('');
@@ -649,19 +684,58 @@ function openAlbum(a,el){
   const g=a.g;
   layer(el,g.h,box=>{
     box.innerHTML=`<span class="k">${esc(g.n)} · ${esc(a.y)}</span><h2>${esc(a.t)}</h2>
-      <div class="cols"><div><div class="cov" id="cv"></div><div id="sl"></div></div><div class="pwrap"><div class="player" id="pl"></div></div></div>`;
-    const sl=box.querySelector('#sl'),pl=box.querySelector('#pl'),cvEl=box.querySelector('#cv');
+      <div class="cols"><div><div class="cov" id="cv"></div><div id="sl"></div></div><div class="pwrap"><div class="player" id="pl"></div>
+      <div class="pc"><div class="pr" hidden><button class="pb" data-a="prev" title="Anterior">⏮</button><button class="pb" data-a="pp" title="Pausa / play">⏸</button><button class="pb" data-a="next" title="Siguiente">⏭</button><input type="range" min="0" max="1000" value="0" aria-label="Posición"><span>0:00</span></div>
+      <div class="po"><button class="pb" data-a="auto" title="Pasa sola a la siguiente canción">⟳ Auto</button><button class="pb" data-a="amb" title="Luz ambiental" hidden>✦ Ambient</button><button class="pb" data-a="mini">▾ Mini</button></div></div></div></div>`;
+    const sl=box.querySelector('#sl'),pl=box.querySelector('#pl'),cvEl=box.querySelector('#cv'),L=box.closest('.layer'),pc=box.querySelector('.pc');
     cvEl.style.backgroundImage=COV[g.n+'|'+a.t]||art(g.h);useImg(slug(g.n,a.t),cvEl);
     if(!COV[g.n+'|'+a.t])artFor(g,a.t,'album').then(u=>{if(u&&!cvEl.dataset.l)cvEl.style.backgroundImage=`url("${u}")`});
-    const bgr=box.parentNode.querySelector('.bgc'),paint=()=>{const im=cvEl.style.backgroundImage;if(!im)return;const l=bgr.querySelector('.bgl');l.style.backgroundImage=im;l.classList.add('on');bgr.classList.add('show')};
+    const bgr=L.querySelector('.bgc'),paint=()=>{if(L.classList.contains('amb')&&L._ak)return;const im=cvEl.style.backgroundImage;if(!im)return;const l=bgr.querySelector('.bgl');l.style.backgroundImage=im;l.classList.add('on');bgr.classList.add('show')};
     paint();new MutationObserver(paint).observe(cvEl,{attributes:true,attributeFilter:['style']});
+    let cur=-1,seeking=false;
+    const pick=i=>{if(i<0||i>=a.s.length)return;cur=i;sl.querySelectorAll('.song').forEach((x,k)=>x.classList.toggle('on',k===i));play(g,a.s[i],pl)};
+    pl._next=()=>pick(cur+1);
     a.s.forEach((s,i)=>{
       const b=document.createElement('button');b.className='song';b.style.setProperty('--i',i);
       b.innerHTML=`<i>${String(i+1).padStart(2,'0')}</i>${esc(s.n)}`;
-      b.onclick=()=>{sl.querySelectorAll('.song').forEach(x=>x.classList.remove('on'));b.classList.add('on');play(g,s,pl)};
+      b.onclick=()=>pick(i);
       sl.appendChild(b);
     });
+    /* controles propios (en vez del menú de YouTube) */
+    const pr=pc.querySelector('.pr'),sk=pr.querySelector('input'),tm=pr.querySelector('span'),bA=pc.querySelector('[data-a=auto]'),bM=pc.querySelector('[data-a=amb]'),bN=pc.querySelector('[data-a=mini]');
+    const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+    const flags=()=>{bA.classList.toggle('on',AUTO.on);bM.classList.toggle('on',AMB.on);L.classList.toggle('amb',AMB.on);L.classList.toggle('mini',MINI.on);bN.textContent=MINI.on?'▴ Grande':'▾ Mini'};
+    const pp=()=>{const p=pl._p;if(!p||!p.getPlayerState)return;p.getPlayerState()===1?p.pauseVideo():p.playVideo()};
+    pl.onclick=pp;
+    pc.onclick=e=>{
+      const k=e.target.closest('.pb');if(!k)return;const d=k.dataset.a;
+      if(d==='prev')pick(cur-1);else if(d==='next')pick(cur+1);else if(d==='pp')pp();
+      else if(d==='auto'){AUTO.on=!AUTO.on;LS.set('jd_auto',AUTO.on?'1':'0')}
+      else if(d==='amb'){AMB.on=!AMB.on;LS.set('jd_amb',AMB.on?'1':'0')}
+      else if(d==='mini'){MINI.on=!MINI.on;LS.set('jd_mini',MINI.on?'1':'0')}
+      flags();
+      if(d==='amb'&&!AMB.on){L._ak='';bgr.querySelectorAll('.bgl').forEach(x=>x.classList.remove('on'));paint()}
+    };
+    sk.oninput=()=>{seeking=true};
+    sk.onchange=()=>{const p=pl._p;try{p.seekTo(sk.value/1000*p.getDuration(),true)}catch(e){}seeking=false};
+    const tick=setInterval(()=>{
+      if(!L.isConnected){clearInterval(tick);return}
+      const p=pl._p;if(!p||!p.getDuration||pr.hidden)return;
+      try{const d=p.getDuration()||0,t=p.getCurrentTime()||0;
+        if(d){if(!seeking)sk.value=t/d*1000;tm.textContent=fmt(t)+' / '+fmt(d);if(AMB.on&&pl._id)ambSet(L,pl._id,t/d)}}catch(e){}
+    },300);
+    flags();
   });
+}
+/* Ambient light: YouTube no deja leer los píxeles del vídeo, así que el fondo se funde entre los fotogramas que YouTube publica (inicio, 25 %, 50 %, 75 %) según por dónde vaya el vídeo */
+function ambSet(L,id,f){
+  const n=f<.12?0:f<.375?1:f<.625?2:3,k=id+n;if(L._ak===k)return;
+  const u=`https://i.ytimg.com/vi/${id}/${n}.jpg`,im=new Image();
+  im.onload=()=>{
+    if(!L.classList.contains('amb')||L._ak===k)return;L._ak=k;
+    const bg=L.querySelector('.bgc'),ls=bg.querySelectorAll('.bgl'),nx=ls[0].classList.contains('on')?1:0;
+    ls[nx].style.backgroundImage=`url(${u})`;ls[nx].classList.add('on');ls[1-nx].classList.remove('on');bg.classList.add('show');
+  };im.src=u;
 }
 const PIPED=['https://pipedapi.kavin.rocks','https://api.piped.private.coffee','https://pipedapi.adminforge.de'];
 async function resolvePiped(g,s){
@@ -728,12 +802,16 @@ async function prepAnalysis(g,name){
 }
 async function fallback(g,s,pl,token){
   if(pl._p){try{pl._p.destroy()}catch(e){}pl._p=null}
-  pl.classList.remove('out');
+  pl.classList.remove('out','yt');
+  const pc0=pl.parentNode.querySelector('.pc');if(pc0){pc0.querySelector('.pr').hidden=true;pc0.querySelector('[data-a=amb]').hidden=true}
   const k=g.n+'|'+s.n;let u=PV[k];
   if(u===undefined){pl.innerHTML='<div class="msg"><p>Buscando…</p></div>';u=await lookup(g,s.n);if(pl._t!==token)return;if(u)PV[k]=u}
   const im=await artFor(g,s.n,'song');if(pl._t!==token)return;
   if(im)pl.style.backgroundImage=`url("${im}")`;
   pl.innerHTML=u?`<div class="msg" style="background:#0007"><p>Fragmento de 30 s</p><audio controls autoplay src="${u}" style="width:100%;max-width:320px"></audio></div>`:'<div class="msg"><p>No encuentro vídeo ni audio de esta canción.</p></div>';
+  const a2=pl.querySelector('audio');
+  if(a2)a2.onended=()=>{if(AUTO.on&&pl._t===token&&pl._next)pl._next()};
+  else setTimeout(()=>{if(AUTO.on&&pl._t===token&&pl._next)pl._next()},2500);
 }
 async function play(g,s,pl){
   const token=pl._t=Math.random(),wrap=pl.parentNode,first=!wrap.classList.contains('show'),old=pl._p;
@@ -746,17 +824,22 @@ async function play(g,s,pl){
   }
   if(old){try{old.destroy()}catch(e){}pl._p=null}
   pl.style.backgroundImage='none';pl.innerHTML='<div class="msg"><p>Cargando…</p></div>';
+  const pc=wrap.querySelector('.pc'),pr=pc.querySelector('.pr'),bM=pc.querySelector('[data-a=amb]');
+  pr.hidden=true;bM.hidden=true;pl.classList.remove('yt');pl._id='';
   const id=await resolve(g,s);if(pl._t!==token)return;
   const an=prepAnalysis(g,s.n);
   if(id){
     pl.style.backgroundImage=thumb(id);
     if(NOEMBED){fallback(g,s,pl,token);return}
-    pl.innerHTML='<div id="ytp"></div>';pl.classList.remove('out');
+    pl.innerHTML='<div id="ytp"></div>';pl.classList.remove('out');pl.classList.add('yt');pl._id=id;pr.hidden=false;
     try{
       await ytApi();if(pl._t!==token)return;
-      pl._p=new YT.Player(pl.querySelector('#ytp'),{videoId:id,width:'100%',height:'100%',playerVars:{autoplay:1,rel:0,modestbranding:1,playsinline:1},events:{
+      pl._p=new YT.Player(pl.querySelector('#ytp'),{videoId:id,width:'100%',height:'100%',playerVars:{autoplay:1,controls:0,disablekb:1,fs:0,iv_load_policy:3,rel:0,modestbranding:1,playsinline:1},events:{
         onError:()=>{if(pl._t===token)fallback(g,s,pl,token)},
-        onStateChange:e=>{if(pl._t!==token)return;if(e.data===1)beatStart('yt',g,an,pl._p);else if(e.data===0||e.data===2)beatStop()}
+        onStateChange:e=>{if(pl._t!==token)return;const st=e.data;
+          pc.querySelector('[data-a=pp]').textContent=st===1?'⏸':'▶';if(st===1)bM.hidden=false;
+          if(st===1)beatStart('yt',g,an,pl._p);else if(st===0||st===2)beatStop();
+          if(st===0&&AUTO.on&&pl._next)pl._next()}
       }});
     }catch(e){fallback(g,s,pl,token)}
     return;
