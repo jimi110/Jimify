@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>JimiDance</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f3f1ec;--fg:#111114;--mut:#6d6b75;--line:#11111422;--card:#e4e1da;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0b0f;--fg:#f4f2ee;--mut:#9a98a3;--line:#ffffff22;--card:#17171d;color-scheme:dark}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 "Helvetica Neue",Inter,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+body.lock{overflow:hidden}
+[hidden]{display:none!important}
+header{padding:clamp(28px,6vw,72px) clamp(18px,5vw,64px) 8px;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
+h1{font-size:clamp(44px,10vw,120px);font-weight:800;letter-spacing:-.05em;line-height:.9}
+h1 span{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.1,1) both;animation-delay:calc(var(--i)*55ms)}
+h1 span:nth-child(n+7){font-weight:300;font-style:italic}
+.sub{color:var(--mut);letter-spacing:.3em;text-transform:uppercase;font-size:12px;margin-top:14px}
+.btn{cursor:pointer;border:1px solid var(--line);background:none;color:inherit;border-radius:99px;padding:10px 18px;font:inherit;font-size:13px;letter-spacing:.05em;transition:background .3s,transform .3s;text-decoration:none;display:inline-block}
+.btn:hover{background:var(--card);transform:translateY(-2px)}
+@keyframes rise{from{opacity:0;transform:translateY(60%) rotate(6deg)}}
+@keyframes slide{from{opacity:0;transform:translateX(-24px)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:clamp(12px,2vw,24px)}
+main.grid{padding:clamp(18px,4vw,48px) clamp(18px,5vw,64px) 80px}
+.tile{aspect-ratio:1;border:0;padding:0;background:none;color:#fff;cursor:pointer;perspective:900px;text-align:left;animation:pop .8s cubic-bezier(.2,.8,.1,1) both;animation-delay:calc(var(--i)*70ms)}
+@keyframes pop{from{opacity:0;transform:translateY(40px) scale(.96)}}
+.card{position:relative;width:100%;height:100%;border-radius:18px;overflow:hidden;background-size:cover;background-position:center;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out,box-shadow .4s;box-shadow:0 10px 30px #0003;will-change:transform}
+.tile:hover .card{box-shadow:0 24px 60px #0006}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,0%),#ffffff40,transparent 55%);opacity:0;transition:opacity .3s}
+.tile:hover .card::before{opacity:1}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#000a,transparent 55%)}
+.lab{position:absolute;left:16px;right:16px;bottom:14px;z-index:2}
+.lab b{display:block;font-size:20px;letter-spacing:-.02em;line-height:1.1}
+.lab small{opacity:.75;font-size:12px;letter-spacing:.06em}
+.layer{position:fixed;inset:0;z-index:20;color:#fff;overflow:auto;overscroll-behavior:contain;background:linear-gradient(160deg,hsl(var(--h) 55% 14%),#050507 70%)}
+.layer .in{padding:calc(env(safe-area-inset-top,0px) + 40px) clamp(20px,5vw,64px) 60px;max-width:1200px;margin:auto}
+.x{position:fixed;top:calc(env(safe-area-inset-top,0px) + 16px);right:18px;z-index:5;width:46px;height:46px;border-radius:50%;border:1px solid #fff5;background:#0007;color:#fff;font-size:20px;cursor:pointer;backdrop-filter:blur(8px);transition:transform .4s}
+.x:hover{transform:rotate(90deg)}
+.k{letter-spacing:.3em;text-transform:uppercase;font-size:12px;opacity:.65}
+.layer h2{font-size:clamp(34px,7vw,88px);letter-spacing:-.05em;line-height:.95;margin:8px 0 28px;font-weight:800}
+.cols{display:grid;gap:28px;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+@media (max-width:760px){.cols{grid-template-columns:1fr}.pwrap{order:-1}}
+.song{display:flex;width:100%;gap:16px;align-items:baseline;text-align:left;padding:16px 4px;border:0;border-top:1px solid #fff3;background:none;color:inherit;font:inherit;font-size:clamp(17px,2.6vw,24px);cursor:pointer;animation:slide .7s cubic-bezier(.2,.8,.1,1) both;animation-delay:calc(.3s + var(--i)*80ms);transition:padding .3s,color .3s}
+.song i{font-style:normal;font-size:12px;opacity:.5;letter-spacing:.2em}
+.song:hover,.song.on{padding-left:14px;color:hsl(var(--h) 100% 78%)}
+.cov{aspect-ratio:1/1;width:min(100%,280px);border-radius:16px;background-size:cover;background-position:center;margin-bottom:20px;box-shadow:0 20px 50px #0007}
+.pwrap{position:sticky;top:30px;align-self:start}.pwrap .btn{margin-top:12px;border-color:#fff4;font-size:12px;padding:8px 14px}.player{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000 center/cover;box-shadow:0 30px 80px #0008;display:grid;place-items:center;text-align:center}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.msg{position:relative;padding:20px;display:grid;gap:12px;justify-items:center;background:#000b;inset:0;width:100%;height:100%;align-content:center}
+.msg p{font-size:13px;opacity:.8;max-width:34ch}
+.msg .btn{border-color:#fff5;font-size:12px;padding:8px 14px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1 id="t" aria-label="JimiDance"></h1>
+    <p class="sub">Elige un grupo</p>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <label class="btn">＋ Imágenes<input id="up" type="file" accept="image/*" multiple hidden></label>
+    <button class="btn" id="key" hidden>⚙ Generar IDs (admin)</button>
+  </div>
+</header>
+<main class="grid" id="g"></main>
+
+<script>
+/* ===== DATOS: edita libremente. v = ID del vídeo de YouTube (opcional; los 11 caracteres de youtube.com/watch?v=XXXXXXXXXXX) ===== */
+const S=(...n)=>n.map(x=>({n:x,v:""}));
+const DB=[
+ {n:"MEOVV",h:330,al:[
+  {t:"MEOW",y:"Sencillo · 2024",s:S("MEOW")},
+  {t:"TOXIC",y:"Sencillo · 2024",s:S("TOXIC","BODY")},
+  {t:"HANDS UP",y:"Sencillo · 2025",s:S("HANDS UP")},
+  {t:"MY EYES OPEN VVIDE",y:"EP · 2025",s:S("DROP TOP","HANDS UP","MEOW","BODY","TOXIC","LIT RIGHT NOW")},
+  {t:"ME ME ME",y:"Sencillo · 2025",s:S("ME ME ME")},
+  {t:"BURNING UP",y:"Sencillo · 2025",s:S("BURNING UP")},
+  {t:"GO HARD",y:"Sencillo · 2026",s:S("GO HARD")}]},
+ {n:"BLACKPINK",h:335,al:[
+  {t:"SQUARE UP",y:"Mini álbum · 2018",s:S("DDU-DU DDU-DU","Forever Young")},
+  {t:"KILL THIS LOVE",y:"Mini álbum · 2019",s:S("Kill This Love")},
+  {t:"THE ALBUM",y:"Álbum · 2020",s:S("How You Like That","Ice Cream","Lovesick Girls")},
+  {t:"BORN PINK",y:"Álbum · 2022",s:S("Pink Venom","Shut Down","Typa Girl")}]},
+ {n:"LE SSERAFIM",h:200,al:[
+  {t:"FEARLESS",y:"Mini álbum · 2022",s:S("FEARLESS")},
+  {t:"ANTIFRAGILE",y:"Mini álbum · 2022",s:S("ANTIFRAGILE")},
+  {t:"UNFORGIVEN",y:"Álbum · 2023",s:S("UNFORGIVEN","Eve, Psyche & The Bluebeard's Wife")},
+  {t:"EASY",y:"Mini álbum · 2024",s:S("EASY","Smart")}]},
+ {n:"ILLIT",h:290,al:[
+  {t:"SUPER REAL ME",y:"Mini álbum · 2024",s:S("Magnetic","Lucky Girl Syndrome")},
+  {t:"I'LL LIKE YOU",y:"Mini álbum · 2024",s:S("Cherish (My Love)","Tick-Tack")}]},
+ {n:"ALLDAY PROJECT",h:45,al:[
+  {t:"FAMOUS",y:"Sencillo · 2025",s:S("FAMOUS")},
+  {t:"ONE MORE TIME",y:"Sencillo · 2025",s:S("ONE MORE TIME")}]}
+];
+
+/* ===== utilidades ===== */
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const dur=n=>reduce?0:n, EASE='cubic-bezier(.2,.8,.1,1)';
+const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const art=h=>`radial-gradient(circle at 30% 20%,hsl(${h} 90% 62%),transparent 60%),conic-gradient(from 200deg at 70% 80%,hsl(${h+60} 80% 42%),hsl(${h} 70% 14%),hsl(${h+60} 80% 42%))`;
+const thumb=id=>`url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)`;
+/* IDs fijos de los vídeos oficiales. Para rellenar el resto de golpe: abre la página con ?admin al final de la URL (ver instrucciones). */
+const PIN={"MEOVV|MEOW":"jpLHg-AsQV0","BLACKPINK|How You Like That":"ioNng23DkIM"};
+const YT_KEY="";/* opcional: clave de YouTube Data API v3, solo para el modo ?admin */
+const ADMIN=location.search.includes('admin');
+const vid=(g,s)=>PIN[`${g.n}|${s.n}`]||s.v||LS.get(`jd_v:${g.n}|${s.n}`)||"";
+const firstVid=ar=>{for(const a of ar)for(const s of a.s){const v=vid(a.g,s);if(v)return v}return ""};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+DB.forEach(g=>g.al.forEach(a=>a.g=g));
+
+/* ===== imágenes: archivos en la raíz junto a index.html con nombre = slug (ej. meovv.jpg, meovv-toxic.jpg) o botón ＋ Imágenes ===== */
+const slug=(...p)=>p.join('-').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const UP={},TILES={};
+/* Portadas 1:1 originales (SVG) para cada lanzamiento de MEOVV. Tu imagen en la raíz las sustituye. */
+const M={
+ meow:'<path d="M110 300Q200 215 290 300Q200 385 110 300ZM310 300Q400 215 490 300Q400 385 310 300Z" fill="#fff"/><ellipse cx="200" cy="300" rx="15" ry="58" fill="#111"/><ellipse cx="400" cy="300" rx="15" ry="58" fill="#111"/><path d="M60 440H210M75 490L210 465M390 465L525 490M390 440H540" stroke="#fff" stroke-width="7" stroke-linecap="round"/>',
+ toxic:'<path d="M300 110C300 110 185 265 185 365A115 115 0 0 0 415 365C415 265 300 110 300 110Z" fill="hsl(95,95%,62%)"/><circle cx="260" cy="380" r="26" fill="#fff" opacity=".5"/><circle cx="470" cy="470" r="22" fill="hsl(95,95%,62%)"/><circle cx="130" cy="440" r="14" fill="hsl(95,95%,62%)"/>',
+ hands:'<g fill="#fff"><g id="h"><circle cx="190" cy="360" r="52"/><rect x="146" y="190" width="22" height="130" rx="11"/><rect x="178" y="160" width="22" height="160" rx="11"/><rect x="210" y="180" width="22" height="140" rx="11"/><rect x="240" y="215" width="20" height="110" rx="10" transform="rotate(14 250 320)"/></g><use href="#h" transform="translate(220 0)"/></g>',
+ eye:'<path d="M50 300Q300 95 550 300Q300 505 50 300Z" fill="#fff"/><circle cx="300" cy="300" r="98" fill="hsl(200,90%,45%)"/><circle cx="300" cy="300" r="46" fill="#111"/><circle cx="335" cy="265" r="18" fill="#fff"/><path d="M120 200L90 150M200 160L180 105M300 140V80M400 160L420 105M480 200L510 150" stroke="#fff" stroke-width="8" stroke-linecap="round"/>',
+ me:'<g fill="none" stroke="#fff" stroke-width="14"><circle cx="230" cy="300" r="120" opacity=".4"/><circle cx="300" cy="300" r="120" opacity=".7"/><circle cx="370" cy="300" r="120"/></g><circle cx="370" cy="300" r="40" fill="#fff"/>',
+ fire:'<path d="M300 90C345 190 440 235 440 365A140 140 0 0 1 160 365C160 300 205 268 225 220C255 275 280 245 300 90Z" fill="hsl(25,100%,58%)"/><path d="M300 270C330 330 380 345 380 400A80 80 0 0 1 220 400C220 365 250 350 265 320C280 350 292 330 300 270Z" fill="hsl(50,100%,65%)"/>',
+ bolt:'<path d="M350 70L170 340H285L240 530L440 245H322Z" fill="#fff"/>'
+};
+const mk=(h,m)=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${h},85%,58%)"/><stop offset="1" stop-color="hsl(${(h+55)%360},70%,14%)"/></linearGradient></defs><rect width="600" height="600" fill="url(#g)"/><circle cx="480" cy="120" r="190" fill="#fff" opacity=".12"/>${m}</svg>`)}")`;
+const COV={"MEOVV":mk(330,M.meow),"MEOVV|MEOW":mk(335,M.meow),"MEOVV|TOXIC":mk(110,M.toxic),"MEOVV|HANDS UP":mk(40,M.hands),"MEOVV|MY EYES OPEN VVIDE":mk(205,M.eye),"MEOVV|ME ME ME":mk(280,M.me),"MEOVV|BURNING UP":mk(5,M.fire),"MEOVV|GO HARD":mk(255,M.bolt)};
+function useImg(sl,c){
+  (TILES[sl]=TILES[sl]||[]).push(c);
+  const set=u=>{c.style.backgroundImage=`url("${u}")`};
+  if(UP[sl])return set(UP[sl]);
+  const im=new Image();im.onload=()=>set(im.src);
+  im.onerror=()=>{const i2=new Image();i2.onload=()=>set(i2.src);i2.src=`${sl}.webp`};
+  im.src=`${sl}.jpg`;
+}
+
+$('t').innerHTML=[..."JimiDance"].map((c,i)=>`<span style="--i:${i}">${c}</span>`).join('');
+
+function tile(i,bg,title,sub,onclick,sl){
+  const b=document.createElement('button');b.className='tile';b.style.setProperty('--i',i);
+  b.innerHTML=`<div class="card"><div class="lab"><b>${esc(title)}</b><small>${esc(sub)}</small></div></div>`;
+  b.onclick=()=>onclick(b);
+  const c=b.firstChild;c.style.backgroundImage=bg;let raf=0;if(sl)useImg(sl,c);
+  b.addEventListener('pointermove',e=>{
+    if(e.pointerType!=='mouse'||reduce)return;
+    cancelAnimationFrame(raf);
+    raf=requestAnimationFrame(()=>{const r=b.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      c.style.setProperty('--ry',(x-.5)*14+'deg');c.style.setProperty('--rx',(.5-y)*14+'deg');c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')});
+  });
+  b.addEventListener('pointerleave',()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')});
+  return b;
+}
+
+/* ===== capas con zoom desde la tarjeta (clip-path, sin deformar) ===== */
+const stack=[];
+const clip=el=>{const r=el.getBoundingClientRect();return `inset(${r.top}px ${innerWidth-r.right}px ${innerHeight-r.bottom}px ${r.left}px round 18px)`};
+function layer(from,h,fill){
+  const L=document.createElement('div');L.className='layer';L.style.setProperty('--h',h);
+  L.innerHTML='<button class="x" aria-label="Cerrar">✕</button><div class="in"></div>';
+  fill(L.querySelector('.in'));
+  document.body.appendChild(L);document.body.classList.add('lock');
+  L._from=from;stack.push(L);
+  L.animate({clipPath:[clip(from),'inset(0px round 0px)']},{duration:dur(650),easing:EASE});
+  L.querySelector('.x').onclick=closeTop;
+}
+function closeTop(){
+  const L=stack.pop();if(!L)return;
+  const a=L.animate({clipPath:['inset(0px round 0px)',clip(L._from)]},{duration:dur(500),easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'});
+  a.onfinish=()=>{L.remove();if(!stack.length)document.body.classList.remove('lock')};
+}
+addEventListener('keydown',e=>{if(e.key==='Escape')closeTop()});
+
+/* ===== nivel 1: grupos ===== */
+const grid=$('g');
+DB.forEach((g,i)=>{
+  const v=firstVid(g.al);
+  grid.appendChild(tile(i,COV[g.n]||(v?thumb(v):art(g.h)),g.n,`${g.al.length} lanzamientos`,el=>openGroup(g,el),slug(g.n)));
+});
+/* ===== nivel 2: álbumes ===== */
+function openGroup(g,el){
+  layer(el,g.h,box=>{
+    box.innerHTML=`<span class="k">Discografía</span><h2>${esc(g.n)}</h2><div class="grid"></div>`;
+    const gr=box.querySelector('.grid');
+    g.al.forEach((a,i)=>{const v=firstVid([a]);gr.appendChild(tile(i,COV[g.n+'|'+a.t]||(v?thumb(v):art((g.h+i*28)%360)),a.t,a.y,e=>openAlbum(a,e),slug(g.n,a.t)))});
+  });
+}
+/* ===== nivel 3: canciones + vídeo oficial ===== */
+function openAlbum(a,el){
+  const g=a.g;
+  layer(el,g.h,box=>{
+    box.innerHTML=`<span class="k">${esc(g.n)} · ${esc(a.y)}</span><h2>${esc(a.t)}</h2>
+      <div class="cols"><div><div class="cov" id="cv"></div><div id="sl"></div></div><div class="pwrap"><div class="player" id="pl"></div></div></div>`;
+    const sl=box.querySelector('#sl'),pl=box.querySelector('#pl'),cvEl=box.querySelector('#cv');
+    cvEl.style.backgroundImage=COV[g.n+'|'+a.t]||art(g.h);useImg(slug(g.n,a.t),cvEl);
+    a.s.forEach((s,i)=>{
+      const b=document.createElement('button');b.className='song';b.style.setProperty('--i',i);
+      b.innerHTML=`<i>${String(i+1).padStart(2,'0')}</i>${esc(s.n)}`;
+      b.onclick=()=>{sl.querySelectorAll('.song').forEach(x=>x.classList.remove('on'));b.classList.add('on');play(g,s,pl)};
+      sl.appendChild(b);
+    });
+    pl.innerHTML='<div class="msg"><p>Elige una canción para ver su vídeo oficial.</p></div>';
+  });
+}
+async function resolve(g,s,force){
+  let id=vid(g,s);if(id&&!force)return id;
+  id="";
+  const key=YT_KEY||LS.get('jd_key');if(!key)return "";
+  try{
+    const q=encodeURIComponent(`${g.n} ${s.n} official MV`),k=encodeURIComponent(key);
+    const r=await (await fetch(`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=10&q=${q}&key=${k}`)).json();
+    const ids=(r.items||[]).map(i=>i.id.videoId).join(',');if(!ids)return "";
+    const v=await (await fetch(`https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics&id=${ids}&key=${k}`)).json();
+    const bad=/(cover|reaction|lyrics?|dance practice|tutorial|karaoke|slowed|sped|nightcore|8d|live|fancam|instrumental|teaser|behind)/i;
+    const flat=x=>x.toLowerCase().replace(/\s/g,''),gn=flat(g.n),sn=flat(s.n.split(' (')[0]);
+    const best=(v.items||[]).filter(i=>{const t=flat(i.snippet.title);return t.includes(gn)&&t.includes(sn)&&!bad.test(i.snippet.title)})
+      .sort((a,b)=>b.statistics.viewCount-a.statistics.viewCount)[0];
+    id=best?best.id:"";
+  }catch(e){}
+  if(id)LS.set(`jd_v:${g.n}|${s.n}`,id);
+  return id;
+}
+const idFrom=u=>{const m=String(u).match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/)||String(u).match(/^([\w-]{11})$/);return m?m[1]:""};
+/* Error 153: YouTube exige que la página venga de http(s). Con archivo local (file://) o vista previa no se puede incrustar. */
+const NOEMBED=location.protocol==='file:'||location.origin==='null';
+let _yt;const ytApi=()=>_yt||(_yt=new Promise((ok,no)=>{if(window.YT&&YT.Player)return ok();window.onYouTubeIframeAPIReady=ok;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=no;document.head.appendChild(s);setTimeout(no,6000)}));
+function blocked(pl,id){
+  pl.innerHTML=`<div class="msg"><p>${NOEMBED?'YouTube no deja incrustar vídeos desde un archivo abierto en local (error 153). Abre la web con servir.py o súbela a Internet y se reproducirá aquí.':'YouTube no permite reproducir este vídeo dentro de la página (el propietario desactivó la incrustación).'}</p></div>`;
+}
+async function play(g,s,pl){
+  const token=pl._t=Math.random();
+  pl.style.backgroundImage='none';
+  pl.innerHTML='<div class="msg"><p>Buscando vídeo oficial…</p></div>';
+  const id=await resolve(g,s);if(pl._t!==token)return;
+
+  if(id){
+    pl.style.backgroundImage=thumb(id);
+    if(NOEMBED)return blocked(pl,id);
+    pl.innerHTML='<div id="ytp"></div>';
+    try{
+      await ytApi();if(pl._t!==token)return;
+      new YT.Player(pl.querySelector('#ytp'),{videoId:id,width:'100%',height:'100%',playerVars:{autoplay:1,rel:0,modestbranding:1,playsinline:1},events:{onError:()=>blocked(pl,id)}});
+    }catch(e){blocked(pl,id)}
+    return;
+  }
+  const q=encodeURIComponent(`${g.n} ${s.n} official MV`);
+  pl.innerHTML=`<div class="msg"><p>Esta canción aún no tiene vídeo asignado.</p></div>`;
+}
+$('up').onchange=e=>{
+  [...e.target.files].forEach(f=>{
+    const sl=slug(f.name.replace(/\.[^.]+$/,'')),u=URL.createObjectURL(f);
+    UP[sl]=u;(TILES[sl]||[]).forEach(c=>{c.style.backgroundImage=`url("${u}")`});
+  });
+};
+/* Modo ?admin: busca el vídeo más visto de cada canción y te da el bloque PIN listo para pegar */
+if(ADMIN){const b=$('key');b.hidden=false;b.onclick=async()=>{
+  if(!YT_KEY&&!LS.get('jd_key')){const k=prompt('Clave de YouTube Data API v3:');if(!k)return;LS.set('jd_key',k.trim())}
+  const out={};b.disabled=true;
+  for(const g of DB)for(const a of g.al)for(const s of a.s){
+    const k=`${g.n}|${s.n}`;if(k in out)continue;
+    b.textContent=`Buscando ${k}…`;
+    out[k]=PIN[k]||await resolve(g,s,true)||"";
+  }
+  b.textContent='Listo: copia el cuadro de arriba';
+  const ta=document.createElement('textarea');ta.style.cssText='width:100%;height:240px;margin:16px 0;font:12px monospace';
+  ta.value='const PIN='+JSON.stringify(out,null,1)+';';document.body.prepend(ta);ta.select();
+};}
+</script>
+</body>
+</html>
