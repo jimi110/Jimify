@@ -95,7 +95,6 @@ main.grid{position:relative;z-index:1;padding:clamp(12px,2.5vw,28px) clamp(14px,
 <header>
   <div>
     <h1 id="t" aria-label="JimiDance"></h1>
-    <p class="sub">Desliza, toca los lados o usa ← →</p>
   </div>
   <div style="display:flex;gap:10px;flex-wrap:wrap">
     <button class="btn" id="key" hidden>⚙ Generar IDs (admin)</button>
@@ -117,21 +116,162 @@ const DB=[
   {t:"BITE NOW",y:"2.º EP · 2026",s:S("Hit 'Em","DDI RO RI","In my hands","Favorite song","Revenge")},
   {t:"GO HARD",y:"Single · 2026",s:S("GO HARD","Indestructible")}]},
  {n:"BLACKPINK",h:335,al:[
-  {t:"SQUARE UP",y:"Mini álbum · 2018",s:S("DDU-DU DDU-DU","Forever Young")},
-  {t:"KILL THIS LOVE",y:"Mini álbum · 2019",s:S("Kill This Love")},
-  {t:"THE ALBUM",y:"Álbum · 2020",s:S("How You Like That","Ice Cream","Lovesick Girls")},
-  {t:"BORN PINK",y:"Álbum · 2022",s:S("Pink Venom","Shut Down","Typa Girl")}]},
+  {t:"SQUARE ONE",y:"Single album · 2016",s:S("WHISTLE","BOOMBAYAH")},
+  {t:"SQUARE TWO",y:"Single album · 2016",s:S("PLAYING WITH FIRE","STAY","WHISTLE (Acoustic Ver.)")},
+  {t:"AS IF IT'S YOUR LAST",y:"Sencillo · 2017",s:S("AS IF IT'S YOUR LAST")},
+  {t:"SQUARE UP",y:"Mini álbum · 2018",s:S("DDU-DU DDU-DU","Forever Young","Really","See U Later")},
+  {t:"KILL THIS LOVE",y:"Mini álbum · 2019",s:S("Kill This Love","Don't Know What To Do","Kick It","Hope Not","DDU-DU DDU-DU (Remix)")},
+  {t:"THE ALBUM",y:"Álbum · 2020",s:S("How You Like That","Ice Cream (with Selena Gomez)","Pretty Savage","Bet You Wanna (feat. Cardi B)","Lovesick Girls","Crazy Over You","Love To Hate Me","You Never Know")},
+  {t:"Pink Venom",y:"Single / pre-release · 2022",s:S("Pink Venom")},
+  {t:"BORN PINK",y:"Álbum · 2022",s:S("Pink Venom","Shut Down","Typa Girl","Yeah Yeah Yeah","Hard to Love","The Happiest Girl","Tally","Ready For Love")},
+  {t:"JUMP",y:"Sencillo · 2025",s:S("JUMP")},
+  {t:"DEADLINE",y:"Mini álbum · 2026",s:S("JUMP","GO","Me and my","Champion","Fxxxboy")}]},
  {n:"LE SSERAFIM",h:200,al:[
-  {t:"FEARLESS",y:"Mini álbum · 2022",s:S("FEARLESS")},
-  {t:"ANTIFRAGILE",y:"Mini álbum · 2022",s:S("ANTIFRAGILE")},
-  {t:"UNFORGIVEN",y:"Álbum · 2023",s:S("UNFORGIVEN","Eve, Psyche & The Bluebeard's Wife")},
-  {t:"EASY",y:"Mini álbum · 2024",s:S("EASY","Smart")}]},
+  {t:"FEARLESS",y:"1.er mini álbum · 2022",s:S("The World Is My Oyster","FEARLESS","Blue Flame","The Great Mermaid","Sour Grapes")},
+  {t:"ANTIFRAGILE",y:"2.º mini álbum · 2022",s:S("The Hydra","ANTIFRAGILE","Impurities","No Celestial","Good Parts (when the quality is bad but I am)")},
+  {t:"FEARLESS (Japanese ver.)",y:"Single japonés · 2023",s:S("FEARLESS (Japanese ver.)","Blue Flame (Japanese ver.)","Choices")},
+  {t:"UNFORGIVEN",y:"1.er álbum · 2023",s:S("The World Is My Oyster (2023 Ver.)","FEARLESS (2023 Ver.)","Blue Flame","The Great Mermaid","ANTIFRAGILE","Impurities","Burn the Bridge","UNFORGIVEN (feat. Nile Rodgers)","No Return (Into the unknown)","Eve, Psyche & The Bluebeard's wife","FEARNOT (Between you, me and the lamppost)","Flash Forward","Fire in the belly")},
+  {t:"EASY",y:"3.er mini álbum · 2024",s:S("Good Bones","EASY","Swan Song","Smart","We got so much")},
+  {t:"CRAZY",y:"4.º mini álbum · 2024",s:S("Chasing Lightning","CRAZY","Pierrot","1-800-hot-n-fun","Crazier")},
+  {t:"HOT",y:"5.º mini álbum · 2025",s:S("Born Fire","HOT","Come Over","Ash","So Cynical (Badum)")},
+  {t:"SPAGHETTI",y:"Single · 2025",s:S("SPAGHETTI","SPAGHETTI (English ver.)")},
+  {t:"PUREFLOW pt.1",y:"2.º álbum de estudio · 2026",s:S()},
+  {t:"Made My Night",y:"Single japonés · 2026",s:S("Made My Night")},
+  {t:"Perfect Night",y:"Single / OST · 2023",s:S("Perfect Night")},
+  {t:"Choices",y:"Single japonés · 2023",s:S("Choices")},
+  {t:"Jewelry",y:"Single japonés · 2023",s:S("Jewelry")},
+  {t:"Star Signs",y:"Single japonés · 2024",s:S("Star Signs")},
+  {t:"DIFFERENT",y:"Single japonés · 2025",s:S("DIFFERENT","DIFFERENT (English ver.)")},
+  {t:"CELEBRATION",y:"Single · 2026",s:S("CELEBRATION")},
+  {t:"BOOMPALA",y:"Single · 2026",s:S("BOOMPALA")},
+  {t:"ICONIC BY MISTAKE",y:"Colaboración · 2026",s:S("ICONIC BY MISTAKE")}]},
  {n:"ILLIT",h:290,al:[
-  {t:"SUPER REAL ME",y:"Mini álbum · 2024",s:S("Magnetic","Lucky Girl Syndrome")},
-  {t:"I'LL LIKE YOU",y:"Mini álbum · 2024",s:S("Cherish (My Love)","Tick-Tack")}]},
+  {t:"SUPER REAL ME",y:"1.er mini álbum · 2024",s:S("My World","Magnetic","Midnight Fiction","Lucky Girl Syndrome")},
+  {t:"I'LL LIKE YOU",y:"2.º mini álbum · 2024",s:S("I'll Like You","Cherish (My Love)","IYKYK (If You Know You Know)","Pimple","Tick-Tack")},
+  {t:"Almond Chocolate",y:"Single japonés · 2025",s:S("Almond Chocolate")},
+  {t:"bomb",y:"3.er mini álbum · 2025",s:S("little monster","Billyeoon Goyangi (Do the Dance)","jellyous","oops!","bamsopoong")},
+  {t:"Toki Yo Tomare",y:"Single japonés · 2025",s:S("Toki Yo Tomare","Topping")},
+  {t:"NOT CUTE ANYMORE",y:"Single álbum · 2025",s:S("NOT CUTE ANYMORE","NOT ME")},
+  {t:"MAMIHLAPINATAPAI",y:"4.º mini álbum · 2026",s:S("GRWM (Get Ready With Me)","It's Me","paw, paw!","Mamihlapinatapai","Love, older you")},
+  {t:"Bubee",y:"Single / OST · 2026",s:S("Bubee","Bubee (Korean Ver.)")},
+  {t:"Sunday Morning",y:"Single / OST · 2026",s:S("Sunday Morning")},
+  {t:"Secret Quest",y:"Single / OST · 2025",s:S("Secret Quest")},
+  {t:"The Look In Your Eyes",y:"OST (WONHEE) · 2025",s:S("The Look In Your Eyes")},
+  {t:"Love Smile",y:"OST (YUNAH & MINJU) · 2025",s:S("Love Smile")},
+  {t:"See U Tonight",y:"Colaboración · 2025",s:S("See U Tonight (feat. YUNAH & MINJU)")},
+  {t:"jellyous (feat. Sophie Powers)",y:"Single colaboración · 2025",s:S("jellyous (feat. Sophie Powers)")},
+  {t:"Baby It's Both",y:"Single colaboración · 2026",s:S("Baby It's Both (Tick-Tack English Ver.) (feat. Ava Max)")}]},
  {n:"ALLDAY PROJECT",h:45,al:[
-  {t:"FAMOUS",y:"Sencillo · 2025",s:S("FAMOUS")},
-  {t:"ONE MORE TIME",y:"Sencillo · 2025",s:S("ONE MORE TIME")}]}
+  {t:"FAMOUS",y:"Single álbum · 2025",s:S("FAMOUS","WICKED")},
+  {t:"WICKED (Diplo Remix)",y:"Single remix · 2025",s:S("WICKED (Diplo Remix)")},
+  {t:"ONE MORE TIME",y:"Sencillo · 2025",s:S("ONE MORE TIME")},
+  {t:"ALLDAY PROJECT",y:"EP · 2025",s:S("ONE MORE TIME","LOOK AT ME","YOU AND I","WHERE YOU AT","HOT","MEDUSA")},
+  {t:"I DON'T BARGAIN",y:"Sencillo · 2026",s:S("I DON'T BARGAIN")},
+  {t:"CRASH",y:"EP · 2026",s:S("1 TALK","CRASH","DO IT LIKE THIS","NO LIMIT","UP ALL NIGHT")}]},
+ {n:"TWICE",h:20,al:[
+  {t:"THE STORY BEGINS",y:"1.er mini álbum · 2015",s:S("Like OOH-AHH","Do It Again","Going Crazy","Truth","Candy Boy","Like a Fool")},
+  {t:"PAGE TWO",y:"Mini álbum · 2016",s:S("CHEER UP","Precious Love","Touchdown","Tuk Tok","Woohoo","My Headphones On","I'm Gonna Be a Star")},
+  {t:"TWICEcoaster: LANE 1",y:"Mini álbum · 2016",s:S("TT","1 TO 10","PONYTAIL","JELLY JELLY","PIT-A-PAT","NEXT PAGE","ONE IN A MILLION")},
+  {t:"TWICEcoaster: LANE 2",y:"Repackage · 2017",s:S("Knock Knock","Ice Cream")},
+  {t:"SIGNAL",y:"Mini álbum · 2017",s:S("SIGNAL","Three Times a Day","Only You","Hold Me Tight","Eye Eye Eyes","Someone Like Me")},
+  {t:"twicetagram",y:"Álbum · 2017",s:S("LIKEY","Turtle","MISSING U","WOW","FFW","DING DONG","24/7","Look at Me","ROLLIN'","LOVE LINE","Don't Give Up","You In My Heart","JALJAYO GOOD NIGHT")},
+  {t:"Merry & Happy",y:"Repackage · 2017",s:S("Heart Shaker","Merry & Happy")},
+  {t:"What Is Love?",y:"Mini álbum · 2018",s:S("What Is Love?","Sweet Talker","HO!","DEJAVU","Say Yes")},
+  {t:"Summer Nights",y:"Repackage · 2018",s:S("Dance the Night Away","Chillax","Shot thru the heart")},
+  {t:"YES or YES",y:"Mini álbum · 2018",s:S("YES or YES","Say You Love Me","LALALA","Young & Wild","Sunset","After Moon")},
+  {t:"The Year of YES",y:"Repackage · 2018",s:S("The Best Thing I Ever Did")},
+  {t:"FANCY YOU",y:"Mini álbum · 2019",s:S("FANCY","STUCK IN MY HEAD","GIRLS LIKE US","HOT","TURN IT UP","STRAWBERRY")},
+  {t:"Feel Special",y:"Mini álbum · 2019",s:S("Feel Special","RAINBOW","GET LOUD","TRICK IT","LOVE FOOLISH","21:29")},
+  {t:"MORE & MORE",y:"Mini álbum · 2020",s:S("MORE & MORE","OXYGEN","FIREWORK","MAKE ME GO","SHADOW","DON'T CALL ME AGAIN","SWEET SUMMER DAY")},
+  {t:"Eyes wide open",y:"Álbum · 2020",s:S("I CAN'T STOP ME","HELL IN HEAVEN","UP NO MORE","DO WHAT WE LIKE","BRING IT BACK","BELIEVER","QUEEN","GO HARD","SHOT CLOCK","HANDLE IT","DEPEND ON YOU","SAY SOMETHING","BEHIND THE MASK")},
+  {t:"Taste of Love",y:"Mini álbum · 2021",s:S("Alcohol-Free","First Time","Scandal","Conversation","Baby Blue Love","SOS")},
+  {t:"Formula of Love: O+T=<3",y:"Álbum · 2021",s:S("Scientist","Moonlight","Icon","Cruel","Real You","F.I.L.A (Fall In Love Again)","Last Waltz","Espresso","알고 싶지 않아 (Rewind)","Cactus","Push & Pull","Hello","1,3,2","Candy")},
+  {t:"BETWEEN 1&2",y:"Mini álbum · 2022",s:S("Talk that Talk","Queen of Hearts","Basics","Trouble","Brave","Gone","When We Were Kids")},
+  {t:"READY TO BE",y:"Mini álbum · 2023",s:S("Set Me Free","Moonlight Sunrise","Got the Thrills","Blame It on Me","Wallflower","Crazy Stupid Love","Set Me Free (English ver.)")},
+  {t:"With YOU-th",y:"Mini álbum · 2024",s:S("I Got You","ONE SPARK","RUSH","New New","BLOOM","YOU GET ME")},
+  {t:"STRATEGY",y:"Mini álbum · 2024",s:S("Strategy","Kiss My Troubles Away","Like It Like It","Sweetest Obsession","Keeper","Magical","Strategy (feat. Megan Thee Stallion)")},
+  {t:"THIS IS FOR",y:"Álbum · 2025",s:S("FOUR","THIS IS FOR","OPTIONS","MARS","RIGHT HAND GIRL","PEACH GELATO","HI HELLO","BATTITUDE","DAT AHH DAT OOH","LET LOVE GO","G.O.A.T.","TALK","SEESAW","HEARTBREAK AVENUE")},
+  {t:"ENEMY",y:"Álbum japonés · 2025",s:S("Up to you","ENEMY","FINE","One day","Blind in Love","Love is more","The wish","Glow","Like 1")},
+  {t:"TEN: The Story Goes On",y:"Álbum especial · 2025",s:S()}]},
+ {n:"aespa",h:270,al:[
+  {t:"Black Mamba",y:"Single · 2020",s:S("Black Mamba")},
+  {t:"Forever",y:"Single · 2021",s:S("Forever")},
+  {t:"Next Level",y:"Single · 2021",s:S("Next Level")},
+  {t:"Savage",y:"1.er mini álbum · 2021",s:S("ænergy","Savage","I'll Make You Cry","YEPPI YEPPI","ICONIC","Lucid Dream")},
+  {t:"Girls",y:"2.º mini álbum · 2022",s:S("Girls","Illusion","Lingo","Life's Too Short","ICU")},
+  {t:"MY WORLD",y:"3.er mini álbum · 2023",s:S("Welcome To MY World","Spicy","Salty & Sweet","Thirsty","I'm Unhappy","'Til We Meet Again")},
+  {t:"Drama",y:"4.º mini álbum · 2023",s:S("Drama","Trick or Trick","Don't Blink","Hot Air Balloon","YOLO","You")},
+  {t:"Armageddon",y:"Álbum · 2024",s:S("Supernova","Armageddon","Set The Tone","Mine","Licorice","BAHAMA","Long Chat (#♥)","Prologue","Live My Life","Melody")},
+  {t:"Whiplash",y:"5.º mini álbum · 2024",s:S("Whiplash","Kill It","Flights, Not Feelings","Pink Hoodie","Flowers","Just Another Girl")},
+  {t:"Rich Man",y:"6.º mini álbum · 2025",s:S("Rich Man","Drift","Angel #48","To The Girls","Wakey Wakey","Count On Me")},
+  {t:"LEMONADE",y:"2.º álbum · 2026",s:S()},
+  {t:"Hot Mess",y:"Single japonés · 2024",s:S("Hot Mess","Sun and Moon")},
+  {t:"Better Things",y:"Single · 2023",s:S("Better Things")},
+  {t:"ZOOM ZOOM",y:"Single / OST · 2023",s:S("ZOOM ZOOM")},
+  {t:"Dirty Work",y:"Single · 2025",s:S("Dirty Work")},
+  {t:"ATTITUDE",y:"Single · 2026",s:S("ATTITUDE")}]},
+ {n:"NewJeans",h:175,al:[
+  {t:"New Jeans",y:"1.er EP · 2022",s:S("Attention","Hype Boy","Cookie","Hurt")},
+  {t:"Ditto",y:"Single · 2022",s:S("Ditto")},
+  {t:"OMG",y:"Single álbum · 2023",s:S("OMG","Ditto")},
+  {t:"Zero",y:"Single · 2023",s:S("Zero")},
+  {t:"Get Up",y:"2.º EP · 2023",s:S("New Jeans","Super Shy","ETA","Cool With You","Get Up","ASAP")},
+  {t:"Be Who You Are",y:"Colaboración · 2023",s:S("Be Who You Are (Real Magic)")},
+  {t:"GODS",y:"Single / Worlds OST · 2023",s:S("GODS")},
+  {t:"How Sweet",y:"Single álbum · 2024",s:S("How Sweet","Bubble Gum")},
+  {t:"Supernatural",y:"Single álbum japonés · 2024",s:S("Supernatural","Right Now")}]},
+ {n:"BABYMONSTER",h:0,al:[
+  {t:"BATTER UP",y:"Sencillo · 2023",s:S("BATTER UP")},
+  {t:"Stuck In The Middle",y:"Single · 2024",s:S("Stuck In The Middle")},
+  {t:"BABYMONS7ER",y:"1.er mini álbum · 2024",s:S("MONSTERS (Intro)","SHEESH","LIKE THAT","Stuck In The Middle (7 Ver.)","BATTER UP (7 Ver.)","DREAM","Stuck In The Middle (Remix)")},
+  {t:"FOREVER",y:"Sencillo · 2024",s:S("FOREVER")},
+  {t:"DRIP",y:"1.er álbum · 2024",s:S("CLIK CLAK","DRIP","Love, Maybe","Really Like You","BILLIONAIRE","Love In My Heart","Woke Up In Tokyo (RUKA & ASA)","FOREVER","BATTER UP (Remix)")},
+  {t:"HOT SAUCE",y:"Sencillo · 2025",s:S("HOT SAUCE")},
+  {t:"WE GO UP",y:"2.º mini álbum · 2025",s:S("WE GO UP","PSYCHO","SUPA DUPA LUV","WILD")},
+  {t:"춤 (CHOOM)",y:"3.er mini álbum · 2026",s:S("MOON","CHOOM","I LIKE IT","LOCKED IN")},
+  {t:"SUGAR HONEY ICE TEA",y:"Sencillo · 2026",s:S("SUGAR HONEY ICE TEA")},
+  {t:"DESERVE",y:"Sencillo · 2026",s:S("DESERVE")}]},
+ {n:"ITZY",h:150,al:[
+  {t:"IT'z Different",y:"Single álbum · 2019",s:S("DALLA DALLA","WANT IT?")},
+  {t:"IT'z ICY",y:"EP · 2019",s:S("ICY","CHERRY","IT'z SUMMER","DALLA DALLA (DallasK Remix)","WANT IT? (Imad Royal Remix)")},
+  {t:"IT'z ME",y:"EP · 2020",s:S("WANNABE","TING TING TING","THAT'S A NO NO","NOBODY LIKE YOU","YOU MAKE ME","I DON'T WANNA DANCE","24HRS")},
+  {t:"Not Shy",y:"EP · 2020",s:S("Not Shy","Don't Give A What","LouD","iD","SURF","Be In Love")},
+  {t:"GUESS WHO",y:"EP · 2021",s:S("In the morning","Sorry Not Sorry","KIDDING ME","Wild Wild West","SHOOT!","TENNIS (0:0)")},
+  {t:"CRAZY IN LOVE",y:"Álbum · 2021",s:S("LOCO","SWIPE","Sooo LUCKY","#Twenty","B[OO]M-BOXX","Gas Me Up","LOVE is","Chillin' Chillin'","Mirror")},
+  {t:"CHECKMATE",y:"EP · 2022",s:S("SNEAKERS","RACER","WHAT I WANT","Free Fall","365","DOMINO")},
+  {t:"CHESHIRE",y:"EP · 2022",s:S("Cheshire","Snowy","Freaky","Boys Like You")},
+  {t:"KILL MY DOUBT",y:"EP · 2023",s:S("BET ON ME","CAKE","None of My Business","Bratty","Psychic Lover","Kill Shot")},
+  {t:"BORN TO BE",y:"EP · 2024",s:S("BORN TO BE","UNTOUCHABLE","Mr. Vampire","Dynamite","Crown On My Head","Blossom","Run Away","Yet, but","Escalator")},
+  {t:"GOLD",y:"Álbum · 2024",s:S("GOLD","Imaginary Friend","Bad Girls R Us","FIVE","VAY","BLAH")},
+  {t:"AIR",y:"EP · 2025",s:S("AIR","TUNNEL VISION","Nocturne","Flicker")},
+  {t:"Girls Will Be Girls",y:"Single álbum · 2025",s:S("Girls Will Be Girls","Kiss & Tell")},
+  {t:"TUNNEL VISION",y:"EP · 2025",s:S("TUNNEL VISION","Focus","DYT","Flicker")},
+  {t:"Ice Cream",y:"Single · 2026",s:S("Ice Cream")},
+  {t:"Motto",y:"Single · 2026",s:S("Motto")},
+  {t:"Lovesick",y:"Single · 2026",s:S("Lovesick")}]},
+ {n:"KATSEYE",h:100,al:[
+  {t:"SIS (Soft Is Strong)",y:"EP debut · 2024",s:S("Debut","Touch","My Way","I'm Pretty","Tonight I Might")},
+  {t:"Flame",y:"Single / banda sonora · 2024",s:S("Flame")},
+  {t:"Beautiful Chaos",y:"2.º EP · 2025",s:S("Gnarly","Gabriela","Gameboy","Mean Girls","M.I.A")},
+  {t:"Time Lapse",y:"Single / banda sonora · 2025",s:S("Time Lapse")},
+  {t:"Internet Girl",y:"Single · 2026",s:S("Internet Girl")},
+  {t:"PINKY UP",y:"Single · 2026",s:S("PINKY UP")},
+  {t:"ICONIC BY MISTAKE",y:"Colaboración · 2026",s:S("ICONIC BY MISTAKE")},
+  {t:"WILD",y:"3.er EP · 2026",s:S("PINKY UP","Animal","Hootie Frutti","Bel Air","That Way")}]},
+ {n:"IVE",h:235,al:[
+  {t:"ELEVEN",y:"Single álbum · 2021",s:S("ELEVEN","Take It")},
+  {t:"LOVE DIVE",y:"Single álbum · 2022",s:S("LOVE DIVE","Royal")},
+  {t:"After LIKE",y:"Single álbum · 2022",s:S("After LIKE","My Satisfaction")},
+  {t:"I've IVE",y:"Álbum · 2023",s:S("Blue Blood","I AM","Kitsch","Lips","Heroine","Mine","Hypnosis","Not Your Girl","Next Page","Cherish","Shine With Me")},
+  {t:"WAVE",y:"EP japonés · 2023",s:S("WAVE","Classic","After LIKE (Japanese ver.)","LOVE DIVE (Japanese ver.)","ELEVEN (Japanese ver.)")},
+  {t:"I'VE MINE",y:"EP · 2023",s:S("Either Way","Off the Record","Baddie","Holy Moly","OTT","Payback")},
+  {t:"IVE SWITCH",y:"EP · 2024",s:S("HEYA","Accendio","Blue Heart","Ice Queen","WOW","RESET")},
+  {t:"ALIVE",y:"Álbum japonés · 2024",s:S("CRUSH","Will","Dare Me","WOW","I WANT","ALIVE")},
+  {t:"IVE EMPATHY",y:"EP · 2025",s:S("REBEL HEART","FLU","You Wanna Cry","Thank U","ATTITUDE","TKO")},
+  {t:"Be Alright",y:"Álbum japonés · 2025",s:S("Be Alright","Dare Me","Accendio (Japanese ver.)","Rebel Heart (Japanese ver.)")},
+  {t:"IVE SECRET",y:"EP · 2025",s:S("XOXZ","Wild Bird","Dear, My Feelings","GOTCHA","♥beats","Midnight Kiss")},
+  {t:"REVIVE+",y:"Álbum · 2026",s:S("BLACKHOLE","BANG BANG","Hush","Stuck In Your Head","Fireworks","HOT COFFEE","8","Odd","Super ICY","Unreal","In Your Heart","Force")},
+  {t:"Looks Can Kill",y:"Álbum · 2026",s:S()}]}
 ];
 
 /* ===== utilidades ===== */
@@ -170,7 +310,7 @@ const mk=(h,m)=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http:
 const COV={"MEOVV":'url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiOgvT9pNGhi_7U0qdVzfYxUyl6Cco_c5vSZHYufwefhI6whvRZ9LcC20&s=10")',"MEOVV|MEOW":mk(335,M.meow),"MEOVV|TOXIC":mk(110,M.toxic),"MEOVV|HANDS UP":mk(40,M.hands),"MEOVV|MY EYES OPEN VVIDE":mk(205,M.eye),"MEOVV|ME ME ME":mk(280,M.me),"MEOVV|BURNING UP":mk(5,M.fire),"MEOVV|BITE NOW":mk(350,M.bite),"MEOVV|GO HARD":'url("https://i.scdn.co/image/ab67616d0000b27399461420f5e75af93d59f88c")'};
 function useImg(sl,c){
   (TILES[sl]=TILES[sl]||[]).push(c);
-  const set=u=>{c.style.backgroundImage=`url("${u}")`};
+  const set=u=>{c.dataset.l=1;c.style.backgroundImage=`url("${u}")`};
   if(UP[sl])return set(UP[sl]);
   const im=new Image();im.onload=()=>set(im.src);
   im.onerror=()=>{const i2=new Image();i2.onload=()=>set(i2.src);i2.src=`${sl}.webp`};
@@ -207,6 +347,12 @@ function folder(i,bg,title,sub,onclick,sl,g,a){
     el.style.backgroundImage=u?`url("${u}")`:v?`url(https://i.ytimg.com/vi/${v}/mqdefault.jpg)`:'linear-gradient(160deg,#3b3b44,#1d1d23)';
     if(so)useImg(slug(g.n,so.n),el);
   });c.style.backgroundImage=bg;let raf=0;if(sl)useImg(sl,c);
+  if(!COV[g.n+'|'+a.t])artQ(()=>artFor(g,a.t,'album')).then(u=>{if(u&&!c.dataset.l)c.style.backgroundImage=`url("${u}")`});
+  let loaded=false;
+  const loadSheets=()=>{if(loaded)return;loaded=true;[[a.s[1],'.s1'],[a.s[0],'.s2']].forEach(([so,q])=>{
+    const el=b.querySelector(q);if(!so||IMG[`${g.n}|${so.n}`])return;
+    artQ(()=>artFor(g,so.n,'song')).then(u=>{if(u&&!el.dataset.l)el.style.backgroundImage=`url("${u}")`})})};
+  b.addEventListener('pointerenter',loadSheets);b.addEventListener('touchstart',loadSheets,{passive:true});
   b.onclick=()=>{
     if(b.classList.contains('open'))return;
     b.classList.add('open');
@@ -506,6 +652,7 @@ function openAlbum(a,el){
       <div class="cols"><div><div class="cov" id="cv"></div><div id="sl"></div></div><div class="pwrap"><div class="player" id="pl"></div></div></div>`;
     const sl=box.querySelector('#sl'),pl=box.querySelector('#pl'),cvEl=box.querySelector('#cv');
     cvEl.style.backgroundImage=COV[g.n+'|'+a.t]||art(g.h);useImg(slug(g.n,a.t),cvEl);
+    if(!COV[g.n+'|'+a.t])artFor(g,a.t,'album').then(u=>{if(u&&!cvEl.dataset.l)cvEl.style.backgroundImage=`url("${u}")`});
     const bgr=box.parentNode.querySelector('.bgc'),paint=()=>{const im=cvEl.style.backgroundImage;if(!im)return;const l=bgr.querySelector('.bgl');l.style.backgroundImage=im;l.classList.add('on');bgr.classList.add('show')};
     paint();new MutationObserver(paint).observe(cvEl,{attributes:true,attributeFilter:['style']});
     a.s.forEach((s,i)=>{
@@ -516,10 +663,25 @@ function openAlbum(a,el){
     });
   });
 }
+const PIPED=['https://pipedapi.kavin.rocks','https://api.piped.private.coffee','https://pipedapi.adminforge.de'];
+async function resolvePiped(g,s){
+  const bad=/(cover|reaction|lyrics?|dance practice|tutorial|karaoke|slowed|sped|nightcore|8d|live|fancam|instrumental|teaser|behind|color coded)/i;
+  const f2=x=>String(x).toLowerCase().replace(/[^a-z0-9가-힣]/g,''),gn=f2(g.n),sn=f2(s.n.split(' (')[0]);
+  for(const base of PIPED){
+    try{
+      const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),4000);
+      const r=await (await fetch(`${base}/search?q=${encodeURIComponent(g.n+' '+s.n+' official MV')}&filter=videos`,{signal:ac.signal})).json();clearTimeout(tm);
+      const best=(r.items||[]).find(i=>{const t=f2(i.title||'');return t.includes(sn)&&(t.includes(gn)||f2(i.uploaderName||'').includes(gn))&&!bad.test(i.title||'')});
+      if(best){const m=String(best.url).match(/v=([\w-]{11})/);if(m)return m[1]}
+    }catch(e){}
+  }
+  return "";
+}
 async function resolve(g,s,force){
   let id=vid(g,s);if(id&&!force)return id;
   id="";
-  const key=YT_KEY||LS.get('jd_key');if(!key)return "";
+  const key=YT_KEY||LS.get('jd_key');
+  if(!key){id=await resolvePiped(g,s);if(id)LS.set(`jd_v:${g.n}|${s.n}`,id);return id}
   try{
     const q=encodeURIComponent(`${g.n} ${s.n} official MV`),k=encodeURIComponent(key);
     const r=await (await fetch(`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=10&q=${q}&key=${k}`)).json();
@@ -542,12 +704,36 @@ function blocked(pl,id){
   pl.innerHTML=`<div class="msg"><p>${NOEMBED?'YouTube no deja incrustar vídeos desde un archivo abierto en local (error 153). Abre la web con servir.py o súbela a Internet y se reproducirá aquí.':'YouTube no permite reproducir este vídeo dentro de la página (el propietario desactivó la incrustación).'}</p></div>`;
 }
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+/* imágenes reales de iTunes (portada del álbum o de la canción), con caché; cola de 2 en 2 para no pasarse del límite */
+const ART={};
+const artQ=(()=>{let run=0;const q=[];const next=()=>{while(run<2&&q.length){const j=q.shift();run++;j.f().then(j.ok,()=>j.ok('')).finally(()=>{run--;next()})}};return f=>new Promise(ok=>{q.push({f,ok});next()})})();
+async function artFor(g,name,kind){
+  const k=`jd_a:${kind}:${g.n}|${name}`;if(ART[k]!==undefined)return ART[k];
+  let u=LS.get(k);if(u)return ART[k]=u;
+  try{
+    const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),7000);
+    const r=await (await fetch(`https://itunes.apple.com/search?media=music&entity=${kind==='album'?'album':'song'}&limit=15&term=${encodeURIComponent(g.n+' '+name)}`,{signal:ac.signal})).json();clearTimeout(tm);
+    const h=(r.results||[]).find(x=>x.artworkUrl100&&flat(x.artistName).includes(flat(g.n))&&flat(kind==='album'?x.collectionName:x.trackName).includes(flat(name.split(' (')[0])));
+    if(h){u=h.artworkUrl100.replace('100x100bb','600x600bb');LS.set(k,u);return ART[k]=u}
+  }catch(e){}
+  return ART[k]="";
+}
+const ytSearch=(g,s)=>'https://www.youtube.com/results?search_query='+encodeURIComponent(`${g.n} ${s.n} official audio OR official MV`).replace(/%20/g,'+');
 async function prepAnalysis(g,name){
   try{
     const k=g.n+'|'+name;let u=PV[k];
     if(u===undefined){u=await lookup(g,name);if(u)PV[k]=u}
     return u?await analyze(u):null;
   }catch(e){return null}
+}
+async function fallback(g,s,pl,token){
+  if(pl._p){try{pl._p.destroy()}catch(e){}pl._p=null}
+  pl.classList.remove('out');
+  const k=g.n+'|'+s.n;let u=PV[k];
+  if(u===undefined){pl.innerHTML='<div class="msg"><p>Buscando…</p></div>';u=await lookup(g,s.n);if(pl._t!==token)return;if(u)PV[k]=u}
+  const im=await artFor(g,s.n,'song');if(pl._t!==token)return;
+  if(im)pl.style.backgroundImage=`url("${im}")`;
+  pl.innerHTML=u?`<div class="msg" style="background:#0007"><p>Fragmento de 30 s</p><audio controls autoplay src="${u}" style="width:100%;max-width:320px"></audio></div>`:'<div class="msg"><p>No encuentro vídeo ni audio de esta canción.</p></div>';
 }
 async function play(g,s,pl){
   const token=pl._t=Math.random(),wrap=pl.parentNode,first=!wrap.classList.contains('show'),old=pl._p;
@@ -559,24 +745,23 @@ async function play(g,s,pl){
     await sleep(380);if(pl._t!==token)return;
   }
   if(old){try{old.destroy()}catch(e){}pl._p=null}
-  pl.style.backgroundImage='none';pl.innerHTML='';
+  pl.style.backgroundImage='none';pl.innerHTML='<div class="msg"><p>Cargando…</p></div>';
   const id=await resolve(g,s);if(pl._t!==token)return;
   const an=prepAnalysis(g,s.n);
   if(id){
     pl.style.backgroundImage=thumb(id);
-    if(NOEMBED){blocked(pl,id);pl.classList.remove('out');return}
+    if(NOEMBED){fallback(g,s,pl,token);return}
     pl.innerHTML='<div id="ytp"></div>';pl.classList.remove('out');
     try{
       await ytApi();if(pl._t!==token)return;
       pl._p=new YT.Player(pl.querySelector('#ytp'),{videoId:id,width:'100%',height:'100%',playerVars:{autoplay:1,rel:0,modestbranding:1,playsinline:1},events:{
-        onError:()=>blocked(pl,id),
+        onError:()=>{if(pl._t===token)fallback(g,s,pl,token)},
         onStateChange:e=>{if(pl._t!==token)return;if(e.data===1)beatStart('yt',g,an,pl._p);else if(e.data===0||e.data===2)beatStop()}
       }});
-    }catch(e){blocked(pl,id)}
+    }catch(e){fallback(g,s,pl,token)}
     return;
   }
-  pl.innerHTML=`<div class="msg"><p>Esta canción aún no tiene vídeo asignado.</p></div>`;
-  pl.classList.remove('out');
+  fallback(g,s,pl,token);
 }
 /* Modo ?admin: busca el vídeo más visto de cada canción y te da el bloque PIN listo para pegar */
 if(ADMIN){const b=$('key');b.hidden=false;b.onclick=async()=>{
