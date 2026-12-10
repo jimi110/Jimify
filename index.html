@@ -63,7 +63,7 @@ main.grid{position:relative;z-index:1;padding:clamp(0.75rem,2.5vw,1.75rem) clamp
 .fold.open .s1{transform:translateY(-42%) rotate(-5deg);transition-duration:.42s}
 .fold.open .s2{transform:translateY(-28%) rotate(3deg);transition-duration:.42s}
 .fold.open .card{--ro:-26deg;--ty:4%}
-.layer{position:fixed;inset:0;z-index:20;color:#fff;overflow:hidden auto;overscroll-behavior:contain;background:linear-gradient(160deg,hsl(var(--h) 55% 14%),#050507 70%)}
+.layer{position:fixed;inset:0;z-index:20;color:#fff;overflow:hidden auto;overscroll-behavior:contain;background:linear-gradient(160deg,hsl(var(--a,var(--h)) 55% 14%),#050507 70%)}
 .layer .in{position:relative;z-index:1;padding:calc(env(safe-area-inset-top,0px) + 2.5rem) clamp(1.25rem,5vw,4rem) 3.75rem;max-width:75rem;margin:auto}
 .x{position:fixed;top:calc(env(safe-area-inset-top,0px) + 1rem);right:1.125rem;z-index:5;width:2.875rem;height:2.875rem;border-radius:50%;border:1px solid #fff5;background:#0007;color:#fff;font-size:1.25rem;cursor:pointer;backdrop-filter:blur(0.5rem);transition:transform .4s}
 .x:hover{transform:rotate(90deg)}
@@ -87,7 +87,7 @@ main.grid{position:relative;z-index:1;padding:clamp(0.75rem,2.5vw,1.75rem) clamp
 #beat{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none;filter:saturate(1.5) brightness(1.12)}
 .song{display:flex;width:100%;gap:1rem;align-items:baseline;text-align:left;padding:1rem 0.25rem;border:0;border-top:1px solid #fff3;background:none;color:inherit;font:inherit;font-size:clamp(0.875rem,1.8vw,1.125rem);cursor:pointer;animation:slide .7s cubic-bezier(.2,.8,.1,1) both;animation-delay:calc(.3s + var(--i)*80ms);transition:padding .3s,color .3s}
 .song i{font-style:normal;font-size:0.75rem;opacity:.5;letter-spacing:.2em}
-.song:hover,.song.on{padding-left:0.875rem;color:hsl(var(--h) 100% 78%)}
+.song:hover,.song.on{padding-left:0.875rem;color:hsl(var(--a,var(--h)) 100% 78%)}
 .cov{aspect-ratio:1/1;width:min(100%,17.5rem);border-radius:1rem;background-size:cover;background-position:center;margin-bottom:1.25rem;box-shadow:0 1.25rem 3.125rem #0007}
 .pwrap{position:sticky;top:1.875rem;align-self:start}.pwrap .btn{margin-top:0.75rem;border-color:#fff4;font-size:0.75rem;padding:0.5rem 0.875rem}.player{position:relative;aspect-ratio:16/9;border-radius:1.125rem;overflow:hidden;background:#000 center/cover;box-shadow:0 1.875rem 5rem #0008;display:grid;place-items:center;text-align:center}
 .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -102,7 +102,7 @@ main.grid{position:relative;z-index:1;padding:clamp(0.75rem,2.5vw,1.75rem) clamp
 .pb:active{transform:scale(.94)}
 .pb.ic{width:2.75rem;height:2.75rem;padding:0}
 .pb.ic svg{width:1.125rem;height:1.125rem;fill:currentColor}
-.pb.big{width:3.875rem;height:3.875rem;background:#fff;color:#111;border-color:#fff;box-shadow:0 0.5rem 1.875rem hsl(var(--h) 90% 60%/.55)}
+.pb.big{width:3.875rem;height:3.875rem;background:#fff;color:#111;border-color:#fff;box-shadow:0 0.5rem 1.875rem hsl(var(--a,var(--h)) 90% 60%/.55)}
 .pb.big:hover{background:#fff;transform:scale(1.07)}
 .pb.big svg{width:1.5rem;height:1.5rem}
 .pb.pa .i1{display:none}.pb:not(.pa) .i2{display:none}
@@ -110,16 +110,16 @@ main.grid{position:relative;z-index:1;padding:clamp(0.75rem,2.5vw,1.75rem) clamp
 .sb span{font-size:0.6875rem;opacity:.75;font-variant-numeric:tabular-nums;min-width:3.2em}
 .sb span:nth-of-type(2){text-align:right}
 .pb.sm{width:2.125rem;height:2.125rem}
-.sk{flex:1;min-width:0;-webkit-appearance:none;appearance:none;height:0.375rem;border-radius:0.5625rem;cursor:pointer;outline:none;background:linear-gradient(90deg,hsl(var(--h) 100% 78%) var(--p,0%),#ffffff2e var(--p,0%));transition:height .2s}
+.sk{flex:1;min-width:0;-webkit-appearance:none;appearance:none;height:0.375rem;border-radius:0.5625rem;cursor:pointer;outline:none;background:linear-gradient(90deg,hsl(var(--a,var(--h)) 100% 78%) var(--p,0%),#ffffff2e var(--p,0%));transition:height .2s}
 .sk:hover{height:0.5rem}
-.sk::-webkit-slider-thumb{-webkit-appearance:none;width:0.875rem;height:0.875rem;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 0.25rem hsl(var(--h) 100% 70%/.35);transition:transform .2s}
-.sk::-moz-range-thumb{width:0.875rem;height:0.875rem;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 0.25rem hsl(var(--h) 100% 70%/.35)}
+.sk::-webkit-slider-thumb{-webkit-appearance:none;width:0.875rem;height:0.875rem;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 0.25rem hsl(var(--a,var(--h)) 100% 70%/.35);transition:transform .2s}
+.sk::-moz-range-thumb{width:0.875rem;height:0.875rem;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 0.25rem hsl(var(--a,var(--h)) 100% 70%/.35)}
 .sk:hover::-webkit-slider-thumb{transform:scale(1.25)}
 .po{display:flex;gap:0.5rem;flex-wrap:wrap;justify-content:center}
 .po .pb{display:inline-flex;align-items:center}
 .po .pb::before{content:"";width:0.4375rem;height:0.4375rem;border-radius:50%;background:#ffffff55;margin-right:0.5rem;transition:background .25s,box-shadow .25s}
-.pb.on{background:hsl(var(--h) 90% 60%/.4);border-color:hsl(var(--h) 100% 82%)}
-.po .pb.on::before{background:hsl(var(--h) 100% 80%);box-shadow:0 0 0.625rem hsl(var(--h) 100% 70%)}
+.pb.on{background:hsl(var(--a,var(--h)) 90% 60%/.4);border-color:hsl(var(--a,var(--h)) 100% 82%)}
+.po .pb.on::before{background:hsl(var(--a,var(--h)) 100% 80%);box-shadow:0 0 0.625rem hsl(var(--a,var(--h)) 100% 70%)}
 .btn.on{background:var(--card)}
 .amc{position:fixed;left:-6%;top:-6%;width:112%;height:112%;filter:blur(1.4rem) saturate(1.6) brightness(.92);opacity:0;transition:opacity .8s;pointer-events:none}
 .layer.amb .amc.on{opacity:1}
@@ -130,24 +130,24 @@ main.grid{position:relative;z-index:1;padding:clamp(0.75rem,2.5vw,1.75rem) clamp
 .layer.amb .bgl{filter:blur(3.75rem) saturate(1.9);transition:opacity 1.6s}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}}
 
-.x{transition:transform .4s,opacity .4s}
+.x{transition:transform .4s,opacity .22s}
 .layer.fs .cols{display:block}
 .layer.fs .in{padding:0;max-width:none}
 .layer.fs .in>.k,.layer.fs .in>h2,.layer.fs .cov,.layer.fs .amc{display:none}
 .layer.fs .pwrap{position:static;animation:none;transform:none}
 .layer.fs .player{position:fixed;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;box-shadow:none;z-index:2}
 .layer.fs .player.yt iframe{left:calc(50% - max(50vw,88.89vh));width:max(100vw,177.78vh);height:calc(max(56.25vw,100vh)*1.4);top:calc(100vh - max(56.25vw,100vh)*1.2)}
-.layer.fs .pc{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 1.5rem);transform:translateX(-50%);width:min(92vw,40rem);margin:0;z-index:6;padding:0;background:none;border:0;transition:opacity .4s;text-shadow:0 0 .7rem #000c,0 .05rem .2rem #000a}
+.layer.fs .pc{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 1.5rem);transform:translateX(-50%);width:min(92vw,40rem);margin:0;z-index:6;padding:0;background:none;border:0;transition:opacity .22s;text-shadow:0 0 .7rem #000c,0 .05rem .2rem #000a}
 .layer.fs .pc:has(>.pr[hidden]){display:none}
-.layer.fs .cols>div:first-child{position:fixed;left:1.5rem;top:5rem;bottom:1.5rem;width:min(26rem,80vw);overflow:auto;z-index:6;padding:0;background:none;border:0;transition:opacity .4s;text-shadow:0 0 .7rem #000c,0 .05rem .2rem #000a;scrollbar-width:none}
+.layer.fs .cols>div:first-child{position:fixed;left:1.5rem;top:5rem;bottom:1.5rem;width:min(26rem,80vw);overflow:auto;z-index:6;padding:0;background:none;border:0;transition:opacity .22s;text-shadow:0 0 .7rem #000c,0 .05rem .2rem #000a;scrollbar-width:none}
 .layer.fs.idle .pc,.layer.fs.idle .cols>div:first-child,.layer.fs.idle .x{opacity:0;pointer-events:none}
 .layer.fs.idle,.layer.fs.idle *{cursor:none!important}
 html{--h:330}
-.gear{position:fixed;top:calc(env(safe-area-inset-top,0px) + 1rem);right:1.125rem;z-index:70;width:2.875rem;height:2.875rem;display:grid;place-items:center;border-radius:50%;border:1px solid #fff5;background:#0007;color:#fff;cursor:pointer;backdrop-filter:blur(.5rem);transition:transform .5s cubic-bezier(.2,.8,.1,1),right .4s,opacity .4s,background .3s,border-color .3s}
+.gear{position:fixed;top:calc(env(safe-area-inset-top,0px) + 1rem);right:1.125rem;z-index:70;width:2.875rem;height:2.875rem;display:grid;place-items:center;border-radius:50%;border:1px solid #fff5;background:#0007;color:#fff;cursor:pointer;backdrop-filter:blur(.5rem);transition:transform .5s cubic-bezier(.2,.8,.1,1),right .4s,opacity .22s,background .3s,border-color .3s}
 body.lock .gear{right:4.75rem}
 .gear svg{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .gear:hover{background:#000a;transform:rotate(60deg)}
-.gear.open{transform:rotate(90deg);background:#000b;border-color:hsl(var(--h) 100% 80%/.7)}
+.gear.open{transform:rotate(90deg);background:#000b;border-color:hsl(var(--a,var(--h)) 100% 80%/.7)}
 .spanel{position:fixed;z-index:71;top:calc(env(safe-area-inset-top,0px) + 4.25rem);right:1.125rem;width:min(21rem,calc(100vw - 2.25rem));padding:1.1rem 1.2rem .6rem;border-radius:1.4rem;background:#0b0b10d9;color:#fff;border:1px solid #ffffff26;backdrop-filter:blur(1.4rem) saturate(1.4);box-shadow:0 1.6rem 4rem #0009;transform-origin:100% 0;opacity:0;visibility:hidden;transform:translateY(-.5rem) scale(.97);transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.1,1),visibility .25s,right .4s}
 body.lock .spanel{right:4.75rem}
 .spanel.show{opacity:1;visibility:visible;transform:none}
@@ -163,9 +163,9 @@ body.lock .spanel{right:4.75rem}
 .sr small{display:block;margin-top:.15rem;font-size:.7rem;opacity:.6;letter-spacing:.02em}
 .sw{flex:none;position:relative;width:2.5rem;height:1.4rem;border-radius:99px;background:#ffffff2e;transition:background .3s}
 .sw::after{content:"";position:absolute;left:.2rem;top:.2rem;width:1rem;height:1rem;border-radius:50%;background:#fff;transition:transform .35s cubic-bezier(.3,1.35,.5,1)}
-.sr.on .sw{background:hsl(var(--h) 90% 60%/.75)}
+.sr.on .sw{background:hsl(var(--a,var(--h)) 90% 60%/.75)}
 .sr.on .sw::after{transform:translateX(1.1rem)}
-.sr:hover b{color:hsl(var(--h) 100% 82%)}
+.sr:hover b{color:hsl(var(--a,var(--h)) 100% 82%)}
 body:has(.layer.fs.idle) .gear,body:has(.layer.fs.idle) .spanel{opacity:0;pointer-events:none}
 .layer.fs .x,body:has(.layer.fs) .gear{background:#ffffff1f;border-color:#ffffff40}
 .layer.fs .pb:not(.big){background:#ffffff1f;border-color:#ffffff33;backdrop-filter:none}
@@ -195,7 +195,7 @@ body:has(.layer.fs) .spanel .sr{border-top-color:#ffffff30}
 .lyf p{margin:0;font-weight:800;line-height:1.2;color:rgba(255,255,255,.2);-webkit-text-stroke:.035em rgba(255,255,255,.4)}
 .lyf p.c{font-size:clamp(1.5rem,2.6vw,2.8rem);animation:lyin .7s both}
 .lyf p.n{font-size:clamp(1rem,1.5vw,1.6rem);margin-top:.55rem;opacity:.55;font-weight:700}
-.lyf i{font-style:normal;position:relative;display:inline-block;color:rgba(255,255,255,.2);text-shadow:0 .06em 0 rgba(255,255,255,.2),0 -.04em 0 rgba(0,0,0,.2),0 0 .5rem rgba(0,0,0,.25),0 0 var(--g,0rem) hsl(var(--h) 100% 78%/var(--ga,0))}
+.lyf i{font-style:normal;position:relative;display:inline-block;color:rgba(255,255,255,.2);text-shadow:0 .06em 0 rgba(255,255,255,.2),0 -.04em 0 rgba(0,0,0,.2),0 0 .5rem rgba(0,0,0,.25),0 0 var(--g,0rem) hsl(var(--a,var(--h)) 100% 78%/var(--ga,0))}
 .lyf .w{display:inline-block;white-space:nowrap}
 @keyframes lyin{from{opacity:0;transform:translateY(.7rem)}}
 .lfc{display:none}
@@ -225,6 +225,7 @@ body:has(.layer.fs) .spanel .sr{border-top-color:#ffffff30}
   <button class="sr" data-a="amb" role="switch" aria-checked="false"><span><b>Ambient</b></span><i class="sw"></i></button>
   <button class="sr" data-a="sync" role="switch" aria-checked="false"><span><b>Sincronizar en directo</b></span><i class="sw"></i></button>
   <button class="sr" data-a="lyr" role="switch" aria-checked="false"><span><b>Letra</b></span><i class="sw"></i></button>
+  <button class="sr" data-a="ap" role="switch" aria-checked="true"><span><b>Pausas de la letra</b></span><i class="sw"></i></button>
   <button class="sr" data-a="auto" role="switch" aria-checked="false"><span><b>Auto</b></span><i class="sw"></i></button>
 </div>
 
@@ -416,6 +417,7 @@ const IMG={"MEOVV|GO HARD":"https://i.scdn.co/image/ab67616d0000b27399461420f5e7
 const YT_KEY="";/* opcional: clave de YouTube Data API v3, solo para el modo ?admin */
 const ADMIN=location.search.includes('admin');
 const AUTO={on:LS.get('jd_auto')==='1'},AMB={on:LS.get('jd_amb')==='1'},LYS={on:LS.get('jd_lyr')==='1'};
+const AP={on:LS.get('jd_ap')!=='0'};
 let VOLM=1;{const v=parseFloat(LS.get('jd_vol'));if(v>=0&&v<=100)VOLM=v/100}
 const vid=(g,s)=>PIN[`${g.n}|${s.n}`]||s.v||LS.get(`jd_v:${g.n}|${s.n}`)||"";
 const firstVid=ar=>{for(const a of ar)for(const s of a.s){const v=vid(a.g,s);if(v)return v}return ""};
@@ -645,13 +647,30 @@ function detect(ab){
 }
 const beatEl=$('beat'),BEAT={s:0,v:0,on:0,L:0,pk:0,target:0,src:null,an:null,wait:false,oi:0,lastT:0,lastB:-1,bpm:120,ytp:null,tok:0,en:LS.get('jd_beat')!=='0',gh:330,bg:null,dr:0,bands:new Float32Array(32)};
 let beatRaf=0,beatTs=0;
-const kick=a=>{BEAT.v+=22*a;BEAT.pk=Math.max(BEAT.pk,.45+.55*a)};
+const kick=a=>{BEAT.v+=15*a;BEAT.pk=Math.max(BEAT.pk,.45+.55*a)};
 function setBeat(on){BEAT.en=on;LS.set('jd_beat',on?'1':'0');syncSet()}
-const tintFrom=(img,h)=>{BEAT.bg={img,h};document.documentElement.style.setProperty('--h',h)};/* fondo actual: de ahí salen los colores de las ondas */
+/* color de acento = color dominante del fondo de cada momento (portada o, con el vídeo, los colores en directo) */
+const ACC={c:null,t:null,iv:0},HC={};
+const accApply=()=>document.documentElement.style.setProperty('--a',ACC.c.toFixed(1));
+function accStep(){const d=((ACC.t-ACC.c+540)%360)-180;if(Math.abs(d)<.4){ACC.c=ACC.t;accApply();clearInterval(ACC.iv);ACC.iv=0;return}ACC.c=(ACC.c+d*.14+360)%360;accApply()}
+function setAccent(h){if(!isFinite(h))return;h=((h%360)+360)%360;ACC.t=h;if(ACC.c===null){ACC.c=h;accApply();return}if(!ACC.iv)ACC.iv=setInterval(accStep,50)}
+function domHue(d){let x=0,y=0,w=0;const n=d.length/4;
+  for(let i=0;i<d.length;i+=4){const r=d[i]/255,g=d[i+1]/255,b=d[i+2]/255,mx=Math.max(r,g,b),c=mx-Math.min(r,g,b);if(c<.08||mx<.15)continue;
+    let h=mx===r?((g-b)/c)%6:mx===g?(b-r)/c+2:(r-g)/c+4;h*=Math.PI/3;const k=c*mx;x+=Math.cos(h)*k;y+=Math.sin(h)*k;w+=k}
+  return w/n>.03?{h:(Math.atan2(y,x)*180/Math.PI+360)%360}:null}
+function accentFor(img,h){
+  const m=/url\(\"?([^\")]+)\"?\)/.exec(img||'');if(!m){setAccent(h);return}
+  const u=m[1];if(HC[u]!==undefined){setAccent(HC[u]===null?h:HC[u]);return}
+  if(ACC.c===null)setAccent(h);
+  const im=new Image();im.crossOrigin='anonymous';
+  im.onload=()=>{let r=null;try{const c=document.createElement('canvas');c.width=c.height=40;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,40,40);const o=domHue(x.getImageData(0,0,40,40).data);r=o?o.h:null}catch(e){}HC[u]=r;if(BEAT.bg&&BEAT.bg.img===img)setAccent(r===null?h:r)};
+  im.onerror=()=>{HC[u]=null;if(BEAT.bg&&BEAT.bg.img===img)setAccent(h)};
+  im.src=u}
+const tintFrom=(img,h)=>{BEAT.bg={img,h};document.documentElement.style.setProperty('--h',h);accentFor(img,h)};/* fondo actual: de ahí salen los colores de las ondas */
 const hueOf=root=>{const L=root.closest&&root.closest('.layer');return L?+L.style.getPropertyValue('--h'):DB[Math.max(0,curSel)].h};
 function beatStart(kind,g,anP,player){
   const tok=++BEAT.tok;
-  Object.assign(BEAT,{src:kind,an:null,wait:true,oi:0,lastT:0,lastB:-1,ytp:player||null,gh:g.h});
+  Object.assign(BEAT,{src:kind,an:null,wait:false,oi:0,lastT:0,lastB:-1,ytp:player||null,gh:g.h});
   if(!beatRaf){beatTs=performance.now();beatRaf=requestAnimationFrame(beatLoop)}
   const done=an=>{if(BEAT.tok!==tok)return;BEAT.an=an;BEAT.bpm=(an&&an.bpm)||(kind==='yt'?118:120);BEAT.oi=0;BEAT.lastT=-1;BEAT.lastB=-1;BEAT.wait=false};
   Promise.resolve(anP).then(done,()=>done(null));
@@ -687,7 +706,7 @@ function colorMap(){
   if(amc){CS.drawImage(amc,-3.84,-2.16,71.68,40.32);return}
   const bg=BEAT.bg,m=bg&&/url\("([^"]+)"\)/.exec(bg.img||''),im=m&&bgImg(m[1]);
   if(im&&im.complete&&im.naturalWidth){const sc=Math.max(64/im.naturalWidth,36/im.naturalHeight),w=im.naturalWidth*sc,h=im.naturalHeight*sc;CS.drawImage(im,(64-w)/2,(36-h)/2,w,h);return}
-  const h=bg?bg.h:BEAT.gh,g=CS.createLinearGradient(0,0,64,36);g.addColorStop(0,`hsl(${h} 90% 58%)`);g.addColorStop(1,`hsl(${(h+55)%360} 85% 48%)`);CS.fillStyle=g;CS.fillRect(0,0,64,36);
+  const h=ACC.c!==null?ACC.c:bg?bg.h:BEAT.gh,g=CS.createLinearGradient(0,0,64,36);g.addColorStop(0,`hsl(${h} 90% 58%)`);g.addColorStop(1,`hsl(${(h+55)%360} 85% 48%)`);CS.fillStyle=g;CS.fillRect(0,0,64,36);
 }
 function drawBeat(lvl){
   const W=innerWidth,H=innerHeight,bd=BEAT.bands,B=bd.length;
@@ -695,7 +714,7 @@ function drawBeat(lvl){
   let mb=0;for(let b=0;b<B;b++)mb=Math.max(mb,bd[b]);
   if(BEAT.on<.01&&mb<.01){if(BEAT.dr){bx.clearRect(0,0,W,H);BEAT.dr=0}return mb}
   BEAT.dr=1;
-  const m=Math.min(W,H),A=m*.11,D=Math.ceil(m*.26),sc=.2+.8*Math.pow(Math.min(1,BEAT.L*1.25),1.3),tn=performance.now(),ga=BEAT.on*(.16+Math.min(1,Math.abs(lvl))*.5),gd=m*(.025+.07*Math.min(1.2,Math.max(0,lvl)));
+  const m=Math.min(W,H),A=m*.085,D=Math.ceil(m*.26),sc=.2+.8*Math.pow(Math.min(1,BEAT.L*1.25),1.3),tn=performance.now(),ga=BEAT.on*(.16+Math.min(1,Math.abs(lvl))*.5),gd=m*(.02+.05*Math.min(1.2,Math.max(0,lvl)));
   bx.save();bx.beginPath();bx.rect(0,0,W,D);bx.rect(0,H-D,W,D);bx.rect(0,D,D,Math.max(0,H-2*D));bx.rect(W-D,D,D,Math.max(0,H-2*D));bx.clip();
   bx.clearRect(0,0,W,H);
   /* resplandor del beat */
@@ -705,7 +724,7 @@ function drawBeat(lvl){
   const val=u=>{const k=Math.abs(2*u-1)*(B-1),i=Math.min(B-2,Math.floor(k)),f=k-i;return bd[i]*(1-f)+bd[i+1]*f};
   const wave=(len,T)=>{
     const n=Math.max(24,Math.round(len/14)),p=[];
-    for(let i=0;i<=n;i++){const u=i/n,v=val(u),r=1+.2*Math.sin(u*38+tn*.0045*(1+v*2.5))+.12*Math.sin(u*93-tn*.007);p.push(T(u*len,(.01+Math.min(1.15,v*r))*A*sc))}
+    for(let i=0;i<=n;i++){const u=i/n,v=val(u),r=1+.1*Math.sin(u*38+tn*.003*(1+v*1.5))+.06*Math.sin(u*93-tn*.004);p.push(T(u*len,(.01+Math.min(1.15,v*r))*A*sc))}
     bx.beginPath();bx.moveTo(p[0][0],p[0][1]);
     for(let i=1;i<n;i++)bx.quadraticCurveTo(p[i][0],p[i][1],(p[i][0]+p[i+1][0])/2,(p[i][1]+p[i+1][1])/2);
     bx.lineTo(p[n][0],p[n][1]);
@@ -722,16 +741,24 @@ function drawBeat(lvl){
 function beatLoop(ts){
   const dt=Math.min(.05,(ts-beatTs)/1000||.016);beatTs=ts;
   let playing=false,lv=-1,t=0;
-  const live=!!(LIVE.an&&BEAT.en&&!reduce);
+  let live=!!(LIVE.an&&BEAT.en&&!reduce);BEAT.syn=false;
+  /* si la captura no trae audio, no se espera para siempre: se usa el ritmo estimado */
+  if(LIVE.heard)BEAT.sil=0;
+  if(live&&!LIVE.heard){BEAT.sil=(BEAT.sil||0)+dt;if(BEAT.sil>4)live=false}
+  if(!live&&LIVE.an&&!LIVE.heard&&BEAT.en)liveFeatures(ts);
   if(live){lv=liveFeatures(ts);playing=lv>.03}
   else if(BEAT.src&&!BEAT.wait&&!reduce&&BEAT.en){
     if(BEAT.src==='au'){t=au.currentTime;playing=!au.paused}
+    else if(BEAT.src==='el'){const e=BEAT.ytp;t=e.currentTime;playing=!e.paused&&!e.ended}
     else{try{t=BEAT.ytp.getCurrentTime();playing=BEAT.ytp.getPlayerState()===1}catch(e){playing=false}}
     if(playing){
       if(t<BEAT.lastT-.3){BEAT.oi=0;BEAT.lastB=-1}
-      const an=BEAT.an,o=an&&an.onsets,real=an&&(BEAT.src==='au'||an.full);
+      const an=BEAT.an,o=an&&an.onsets,real=an&&(BEAT.src!=='yt'||an.full);
       if(real&&o&&o.length){while(BEAT.oi<o.length&&o[BEAT.oi].t<=t){if(t-o[BEAT.oi].t<.12)kick(o[BEAT.oi].w);BEAT.oi++}}
       if(real&&an.lev&&an.lev.length)lv=an.lev[Math.max(0,Math.min(an.lev.length-1,Math.floor(t*an.fps)))];
+      /* sin análisis real (vídeo de YouTube sin sincronizar): pulso al tempo estimado */
+      BEAT.syn=!real;
+      if(!real){const bt=t*(BEAT.bpm||118)/60,bi=Math.floor(bt);BEAT.ph=bt-bi;if(bi!==BEAT.lastB){if(BEAT.lastB>=0&&bi===BEAT.lastB+1)kick(bi%4===0?.75:.5);BEAT.lastB=bi}lv=.22+.4*Math.pow(1-BEAT.ph,2)}
       BEAT.lastT=t;
     }
   }
@@ -742,14 +769,15 @@ function beatLoop(ts){
   BEAT.on+=(BEAT.target-BEAT.on)*Math.min(1,dt*4);
   BEAT.v+=(-260*BEAT.s-14*BEAT.v)*dt;BEAT.s+=BEAT.v*dt;
   /* bandas: del espectro real si hay análisis; si no, movimiento sintético con el nivel */
-  const bd=BEAT.bands,B=bd.length,an=BEAT.an,sp=playing&&an&&(BEAT.src==='au'||an.full)&&an.spec&&an.spec.B===B?an.spec:null;
+  const bd=BEAT.bands,B=bd.length,an=BEAT.an,sp=playing&&an&&(BEAT.src!=='yt'||an.full)&&an.spec&&an.spec.B===B?an.spec:null;
   for(let b=0;b<B;b++){
     let v=0;
     if(live)v=LIVE.bands[b];
     else if(sp){const x=Math.max(0,t*sp.fps),i0=Math.min(sp.N-2,Math.floor(x)),f=Math.min(1,x-i0);v=(sp.data[i0*B+b]*(1-f)+sp.data[(i0+1)*B+b]*f)/255}
-    bd[b]+=(v-bd[b])*Math.min(1,dt*(v>bd[b]?45:16));
+    else if(BEAT.syn&&playing){const pu=Math.pow(1-BEAT.ph,2.2);v=Math.max(0,.1+.55*pu*Math.exp(-b/9)+.14*(.5+.5*Math.sin(ts*.004*(1+b*.11)+b*2.1))*(.4+.6*Math.exp(-b/20)))}
+    bd[b]+=(v-bd[b])*Math.min(1,dt*(v>bd[b]?26:10));
   }
-  const lvl=Math.min(1.4,BEAT.L*.85+Math.max(-.25,Math.min(1.5,BEAT.s))*.55),mb=drawBeat(lvl);
+  const lvl=Math.min(1.4,BEAT.L*.85+Math.max(-.25,Math.min(1.5,BEAT.s))*.38),mb=drawBeat(lvl);
   if(!BEAT.src&&BEAT.on<.01&&Math.abs(BEAT.s)<.01&&Math.abs(BEAT.v)<.05&&BEAT.L<.01&&mb<.01&&!live){beatRaf=0;BEAT.s=BEAT.v=0;return}
   beatRaf=requestAnimationFrame(beatLoop);
 }
@@ -765,14 +793,22 @@ function streams(id){return STR[id]||(STR[id]=(async()=>{
   }catch(e){}}
   return null})())}
 /* ===== sincronización en directo: captura de esta pestaña (imagen + audio reales del vídeo) ===== */
-const LIVE={on:false,pend:false,st:null,v:null,an:null,fb:null,tb:null,el:false,ed:[],bands:new Float32Array(32),mx:new Float32Array(32).fill(.2),mn:new Float32Array(32).fill(.5),rms:.05,pf:0,fl:[],lastK:0};
+const LIVE={on:false,bad:false,heard:false,pend:false,st:null,v:null,an:null,fb:null,tb:null,el:false,ed:[],bands:new Float32Array(32),mx:new Float32Array(32).fill(.2),mn:new Float32Array(32).fill(.5),rms:.05,pf:0,fl:[],lastK:0};
 async function liveStart(){
   if(LIVE.on||LIVE.pend)return LIVE.on;
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia){note('Tu navegador no permite la sincronización en directo (usa Chrome o Edge)');return false}
-  LIVE.pend=true;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia){note('Tu navegador no permite la sincronización en directo (usa Chrome, Edge o Brave en el PC)');return false}
+  LIVE.pend=true;LIVE.bad=false;LIVE.heard=false;BEAT.sil=0;
   try{
-    const st=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:30},audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},preferCurrentTab:true,selfBrowserSurface:'include',systemAudio:'include',surfaceSwitching:'exclude'});
+    let st;
+    try{st=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:30},audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},preferCurrentTab:true,selfBrowserSurface:'include',systemAudio:'include',surfaceSwitching:'exclude'})}
+    catch(e){
+      /* si no la canceló el usuario, es que el navegador no acepta alguna opción: se reintenta con lo básico */
+      if(e&&(e.name==='NotAllowedError'||e.name==='AbortError'))throw e;
+      st=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true})}
     const vt=st.getVideoTracks()[0],at=st.getAudioTracks();
+    /* en PC hay que elegir la pestaña: con «ventana» o «pantalla» la imagen incluye el navegador y no encaja con el fondo */
+    const ds=vt.getSettings&&vt.getSettings().displaySurface;
+    if(ds&&ds!=='browser'){st.getTracks().forEach(t=>t.stop());LIVE.pend=false;note('En el PC elige la pestaña de JimiDance (no «ventana» ni «pantalla completa») y marca «Compartir audio de la pestaña»');syncSet();return false}
     vt.onended=liveStop;LIVE.st=st;
     const v=document.createElement('video');v.muted=true;v.playsInline=true;v.srcObject=new MediaStream([vt]);v.play().catch(()=>{});LIVE.v=v;
     if(at.length){
@@ -787,7 +823,15 @@ async function liveStart(){
     const L=stack[stack.length-1],pl=L&&L.querySelector('.player');if(pl)liveTarget(pl);
     if(!beatRaf){beatTs=performance.now();beatRaf=requestAnimationFrame(beatLoop)}
     syncSet();return true;
-  }catch(e){LIVE.pend=false;note('No se activó la sincronización en directo');syncSet();return false}
+  }catch(e){LIVE.pend=false;note('No se activó la sincronización en directo'+(e&&e.name&&e.name!=='NotAllowedError'?' ('+e.name+')':''));syncSet();return false}
+}
+/* ¿suena música ahora? 1 = sí (hay graves), 0 = silencio o solo voz hablada, 2 = dudoso */
+function musicNow(){
+  const an=LIVE.an;if(!an||!LIVE.on||!LIVE.ed.length)return 2;
+  const fb=LIVE._mf||(LIVE._mf=new Uint8Array(an.frequencyBinCount)),ed=LIVE.ed;an.getByteFrequencyData(fb);
+  let b=0,m=0;for(let k=ed[0];k<ed[5];k++)b+=fb[k];b/=Math.max(1,ed[5]-ed[0]);
+  for(let k=ed[10];k<ed[20];k++)m+=fb[k];m/=Math.max(1,ed[20]-ed[10]);
+  if(b>=95)return 1;if(m<25||(b<55&&m>=60))return 0;return 2;
 }
 function liveStop(){const s=LIVE.st;LIVE.on=false;LIVE.st=null;LIVE.v=null;LIVE.an=null;try{s&&s.getTracks().forEach(t=>t.stop())}catch(e){}syncSet()}
 async function liveTarget(pl){
@@ -801,6 +845,7 @@ function liveFeatures(ts){
   an.getByteFrequencyData(fb);an.getByteTimeDomainData(tb);
   let s2=0;for(let i=0;i<tb.length;i++){const x=(tb[i]-128)/128;s2+=x*x}
   const rms=Math.sqrt(s2/tb.length);LIVE.rms=Math.max(rms,LIVE.rms*.9995);
+  if(rms>=.004)LIVE.heard=true;
   if(rms<.004){bd.fill(0);LIVE.pf=0;return 0}
   for(let b=0;b<32;b++){let a=0;const z=Math.max(ed[b]+1,ed[b+1]);for(let k=ed[b];k<z;k++)a+=fb[k];a/=(z-ed[b])*255;LIVE.mx[b]=Math.max(a,LIVE.mx[b]*.996);LIVE.mn[b]=Math.min(a,LIVE.mn[b]*1.002+.0003);const rg=Math.max(.1,LIVE.mx[b]-LIVE.mn[b]);bd[b]=Math.pow(Math.max(0,Math.min(1.1,(a-LIVE.mn[b])/rg)),1.1)}
   let bass=0;for(let k=ed[0];k<ed[5];k++)bass+=fb[k];bass/=(ed[5]-ed[0])*255;
@@ -821,7 +866,7 @@ function setVol(x){
   VOLM=Math.max(0,Math.min(1,x));LS.set('jd_vol',String(Math.round(VOLM*100)));
   vr.value=Math.round(VOLM*100);vr.style.setProperty('--p',vr.value+'%');vo.textContent=vr.value+'%';sp.classList.toggle('mute',VOLM===0);applyVol();
 }
-function syncSet(){[['beat',BEAT.en],['amb',AMB.on],['auto',AUTO.on],['sync',LIVE.on],['lyr',LYS.on]].forEach(([k,v])=>{const b=sp.querySelector(`[data-a=${k}]`);if(!b)return;b.classList.toggle('on',v);b.setAttribute('aria-checked',v)})}
+function syncSet(){[['beat',BEAT.en],['amb',AMB.on],['auto',AUTO.on],['sync',LIVE.on],['lyr',LYS.on],['ap',AP.on]].forEach(([k,v])=>{const b=sp.querySelector(`[data-a=${k}]`);if(!b)return;b.classList.toggle('on',v);b.setAttribute('aria-checked',v)})}
 function setAmb(on){AMB.on=on;LS.set('jd_amb',on?'1':'0');document.querySelectorAll('.layer').forEach(L=>L.classList.toggle('amb',on));syncSet()}
 function setLyr(on){LYS.on=on;LS.set('jd_lyr',on?'1':'0');syncSet();document.querySelectorAll('.layer').forEach(L=>{const pl=L.querySelector('.player');if(!pl)return;if(on){if(pl._gs&&pl._p)lyStart(L,pl,pl._gs.g,pl._gs.s)}else lyStop(L)})}
 function setAuto(on){AUTO.on=on;LS.set('jd_auto',on?'1':'0');syncSet()}
@@ -829,8 +874,8 @@ function toggleSet(on){on=on===undefined?!sp.classList.contains('show'):on;sp.cl
 gear.onclick=e=>{e.stopPropagation();toggleSet()};
 sp.onclick=e=>{
   const k=e.target.closest('[data-a]');if(!k)return;const d=k.dataset.a;
-  if(d==='beat')setBeat(!BEAT.en);else if(d==='amb')setAmb(!AMB.on);else if(d==='auto')setAuto(!AUTO.on);else if(d==='lyr')setLyr(!LYS.on);
-  else if(d==='sync'){if(LIVE.on){liveStop();LS.set('jd_sync','0')}else{LS.set('jd_sync','1');liveStart()}}
+  if(d==='beat')setBeat(!BEAT.en);else if(d==='amb')setAmb(!AMB.on);else if(d==='auto')setAuto(!AUTO.on);else if(d==='lyr')setLyr(!LYS.on);else if(d==='ap'){AP.on=!AP.on;LS.set('jd_ap',AP.on?'1':'0');syncSet()}
+  else if(d==='sync'){if(LIVE.on){liveStop();LS.set('jd_sync','0')}else{LS.set('jd_sync','1');liveStart().then(ok=>{if(!ok)LS.set('jd_sync','0')})}}
   else if(d==='mute'){if(VOLM>0){lastVol=VOLM;setVol(0)}else setVol(lastVol||1)}
 };
 vr.oninput=()=>setVol(vr.value/100);setInterval(()=>{if(!document.hidden)applyVol()},1500);
@@ -942,16 +987,16 @@ function openAlbum(a,el){
   layer(el,g.h,box=>{
     box.innerHTML=`<span class="k">${esc(g.n)} · ${esc(a.y)}</span><h2>${esc(a.t)}</h2>
       <div class="cols"><div><div class="cov" id="cv"></div><div id="sl"></div></div><div class="pwrap"><div class="player" id="pl"></div>
-      <div class="lyw" hidden><div class="lyo"><button data-o="-1" title="Retrasar la letra 0,5 s">−</button><span>0.0 s</span><button data-o="1" title="Adelantar la letra 0,5 s">+</button></div><div class="ly"><div class="ly-in"></div></div></div>
+      <div class="lyw" hidden><div class="lyo"><button data-o="-1" title="Retrasar la letra 0,5 s">−</button><span>0.0 s</span><button data-o="1" title="Adelantar la letra 0,5 s">+</button><button data-j="-1" title="La letra va adelantada: volver a la línea anterior">‹</button><button data-j="1" title="La letra va atrasada: saltar a la línea siguiente">›</button><button data-r title="Quitar las correcciones de esta canción">↺</button></div><div class="ly"><div class="ly-in"></div></div></div>
       <div class="lyf" hidden><div class="lb2"></div></div>
-      <div class="pc"><div class="pr" hidden><div class="tr"><button class="pb ic" data-a="prev" title="Anterior" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM20 6v12L9.5 12z"/></svg></button><button class="pb ic big" data-a="pp" title="Pausa / play" aria-label="Pausa / play"><svg class="i1" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="i2" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><button class="pb ic" data-a="next" title="Siguiente" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM4 6l10.5 6L4 18z"/></svg></button></div><div class="sb"><span>0:00</span><input class="sk" type="range" min="0" max="1000" value="0" aria-label="Posición"><span>0:00</span><button class="pb ic sm" data-a="fs" title="Pantalla completa" aria-label="Pantalla completa"><svg class="i1" viewBox="0 0 24 24"><path d="M5 5h5v2H7v3H5zM14 5h5v5h-2V7h-3zM5 14h2v3h3v2H5zM17 14h2v3h-5v-2h3z"/></svg><svg class="i2" viewBox="0 0 24 24"><path d="M9 5h2v6H5V9h4zM13 5h2v4h4v2h-6zM5 13h6v6H9v-4H5zM13 13h6v2h-4v4h-2z"/></svg></button></div><div class="lfc"><button data-o="-1" title="Retrasar la letra 0,5 s">−</button><span>0.0 s</span><button data-o="1" title="Adelantar la letra 0,5 s">+</button><button data-p title="Posición de la letra">Flotante</button></div></div></div></div></div></div>`;
+      <div class="pc"><div class="pr" hidden><div class="tr"><button class="pb ic" data-a="prev" title="Anterior" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM20 6v12L9.5 12z"/></svg></button><button class="pb ic big" data-a="pp" title="Pausa / play" aria-label="Pausa / play"><svg class="i1" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="i2" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><button class="pb ic" data-a="next" title="Siguiente" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM4 6l10.5 6L4 18z"/></svg></button></div><div class="sb"><span>0:00</span><input class="sk" type="range" min="0" max="1000" value="0" aria-label="Posición"><span>0:00</span><button class="pb ic sm" data-a="fs" title="Pantalla completa" aria-label="Pantalla completa"><svg class="i1" viewBox="0 0 24 24"><path d="M5 5h5v2H7v3H5zM14 5h5v5h-2V7h-3zM5 14h2v3h3v2H5zM17 14h2v3h-5v-2h3z"/></svg><svg class="i2" viewBox="0 0 24 24"><path d="M9 5h2v6H5V9h4zM13 5h2v4h4v2h-6zM5 13h6v6H9v-4H5zM13 13h6v2h-4v4h-2z"/></svg></button></div><div class="lfc"><button data-o="-1" title="Retrasar la letra 0,5 s">−</button><span>0.0 s</span><button data-o="1" title="Adelantar la letra 0,5 s">+</button><button data-j="-1" title="La letra va adelantada: volver a la línea anterior">‹ línea</button><button data-j="1" title="La letra va atrasada: saltar a la línea siguiente">línea ›</button><button data-r title="Quitar las correcciones de esta canción">↺</button><button data-p title="Posición de la letra">Flotante</button></div></div></div></div></div></div>`;
     const sl=box.querySelector('#sl'),pl=box.querySelector('#pl'),cvEl=box.querySelector('#cv'),L=box.closest('.layer'),pc=box.querySelector('.pc');
     cvEl.style.backgroundImage=COV[g.n+'|'+a.t]||art(g.h);useImg(slug(g.n,a.t),cvEl);
     if(!COV[g.n+'|'+a.t])artFor(g,a.t,'album').then(u=>{if(u&&!cvEl.dataset.l)cvEl.style.backgroundImage=`url("${u}")`});
     const bgr=L.querySelector('.bgc'),paint=()=>{if(L.classList.contains('amb')&&L._ak)return;const im=cvEl.style.backgroundImage;if(!im)return;if(!L._live)tintFrom(im,g.h);const l=bgr.querySelector('.bgl');l.style.backgroundImage=im;l.classList.add('on');bgr.classList.add('show')};
     paint();new MutationObserver(paint).observe(cvEl,{attributes:true,attributeFilter:['style']});
     let cur=-1,seeking=false;
-    const pick=i=>{if(i<0||i>=a.s.length)return;cur=i;if(!LIVE.on&&LS.get('jd_sync')!=='0'&&navigator.userActivation&&navigator.userActivation.isActive)liveStart().then(ok=>{if(!ok)LS.set('jd_sync','0')});sl.querySelectorAll('.song').forEach((x,k)=>x.classList.toggle('on',k===i));play(g,a.s[i],pl)};
+    const pick=i=>{if(i<0||i>=a.s.length)return;cur=i;if(!LIVE.on&&LS.get('jd_sync')==='1'&&navigator.userActivation&&navigator.userActivation.isActive)liveStart().then(ok=>{if(!ok)LS.set('jd_sync','0')});sl.querySelectorAll('.song').forEach((x,k)=>x.classList.toggle('on',k===i));play(g,a.s[i],pl)};
     pl._next=()=>pick(cur+1);
     a.s.forEach((s,i)=>{
       const b=document.createElement('button');b.className='song';b.style.setProperty('--i',i);
@@ -967,7 +1012,7 @@ function openAlbum(a,el){
     pl.onclick=pp;
     /* pantalla completa: el vídeo ocupa todo, sin fondo borroso; con el ratón quieto se esconde todo */
     const fsOn=()=>L.classList.contains('fs');let it=0;
-    const wake=()=>{L.classList.remove('idle');clearTimeout(it);if(fsOn())it=setTimeout(()=>{if(L.querySelector('.pc:hover,.cols>div:first-child:hover')||document.querySelector('.gear:hover,.spanel:hover'))wake();else L.classList.add('idle')},2800)};
+    const wake=()=>{L.classList.remove('idle');clearTimeout(it);if(fsOn())it=setTimeout(()=>{if(L.querySelector('.pc [data-a=pp]:hover')||document.querySelector('.spanel.show:hover'))wake();else L.classList.add('idle')},1500)};
     const setFs=on=>{L.classList.toggle('fs',on);bF.classList.toggle('pa',on);wake();try{if(pl._p)pl._p.setPlaybackQuality(on?'hd1080':'default')}catch(e){}
       if(on){const r=document.documentElement.requestFullscreen;if(r)try{r.call(document.documentElement).catch(()=>{})}catch(e){}}
       else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})};
@@ -1002,7 +1047,7 @@ function ambLive(L,pl,id){
   const cv=L.querySelector('.amc'),cx=cv.getContext('2d'),CW=cv.width,CH=cv.height,sm=document.createElement('canvas'),sx=sm.getContext('2d',{willReadFrequently:true}),v=document.createElement('video');
   sm.width=64;sm.height=36;sx.imageSmoothingQuality='high';
   v.muted=true;v.playsInline=true;v.crossOrigin='anonymous';v.preload='auto';
-  let raf=0,dead=false,last=0,n=0,fi=null,fk=0,vu='';
+  let raf=0,dead=false,last=0,n=0,fi=null,fk=0,vu='',chk=0,bk=0,acT=0;
   v.onerror=()=>{if(v.crossOrigin&&vu){v.removeAttribute('crossorigin');v.src=vu}};
   L._ax=()=>{dead=true;cancelAnimationFrame(raf);v.removeAttribute('src');v.load()};
   const dr=(a,b,c,d,x,y,w,h)=>{if(w>.5&&h>.5)cx.drawImage(sm,a,b,c,d,x,y,w,h)};
@@ -1012,11 +1057,15 @@ function ambLive(L,pl,id){
     if(!(AMB.on||BEAT.en)||document.hidden){if(!v.paused)v.pause();return}
     const now=performance.now();if(now-last<(L.classList.contains('fs')?66:LIVE.v?33:66))return;last=now;
     const p=pl._p;let t=0,d=0,st=-1;try{t=p.getCurrentTime();d=p.getDuration();st=p.getPlayerState()}catch(e){return}
-    if(st===1){if(vu&&Math.abs(v.currentTime-t)>.45)v.currentTime=t;if(vu&&v.paused)v.play().catch(()=>{})}else if(!v.paused)v.pause();
-    const lv=LIVE.v;
-    if(lv&&lv.readyState>=2){
+    const lv=LIVE.v&&!LIVE.bad?LIVE.v:null;
+    if(st===1&&!lv){if(vu&&Math.abs(v.currentTime-t)>.45)v.currentTime=t;if(vu&&v.paused)v.play().catch(()=>{})}else if(!v.paused)v.pause();
+    if(lv&&lv.readyState>=2&&lv.videoWidth){
       if(LIVE.el)sx.drawImage(lv,0,0,64,36);
-      else{const q=pl.getBoundingClientRect(),k=lv.videoWidth/innerWidth;sx.drawImage(lv,q.left*k,q.top*k,q.width*k,q.height*k,0,0,64,36)}
+      else{const q=pl.getBoundingClientRect(),kx=lv.videoWidth/innerWidth,ky=lv.videoHeight/innerHeight;sx.drawImage(lv,q.left*kx,q.top*ky,q.width*kx,q.height*ky,0,0,64,36)}
+      /* si llegan solo fotogramas negros (pasa en algunos PC), primero se prueba sin recorte del elemento y, si sigue igual, se vuelve al método sin compartir */
+      if(++chk%8===0&&st===1){let sum=0;try{const dd=sx.getImageData(0,0,64,36).data;for(let q=0;q<dd.length;q+=16)sum+=dd[q]+dd[q+1]+dd[q+2];sum/=dd.length/16*3}catch(e){sum=99}
+        bk=sum<2?bk+1:0;
+        if(bk>12){bk=0;if(LIVE.el)LIVE.el=false;else{LIVE.bad=true;note('La captura de pantalla no dio imagen: se usa el fondo sin sincronizar');streams(id).then(x=>{if(!dead&&x&&x.video){vu=x.video;v.src=vu}})}}}
     }else{
       let src=null;
       if(vu&&v.readyState>=2)src=v;
@@ -1024,6 +1073,7 @@ function ambLive(L,pl,id){
       if(!src)return;
       sx.drawImage(src,0,0,64,36);
     }
+    if(now-acT>300){acT=now;try{const o=domHue(sx.getImageData(0,0,64,36).data);if(o)setAccent(o.h)}catch(e){}}
     const r=pl.getBoundingClientRect(),W=innerWidth,H=innerHeight,fx=CW/(1.12*W),fy=CH/(1.12*H),
       x0=(r.left+.06*W)*fx,y0=(r.top+.06*H)*fy,w=r.width*fx,h=r.height*fy,x1=x0+w,y1=y0+h;
     dr(0,0,64,36,-CW*.1,-CH*.1,CW*1.2,CH*1.2);
@@ -1064,12 +1114,20 @@ async function lyStart(L,pl,g,s){
   const html=x=>x.split(' ').map(wd=>`<span class="w">${[...wd].map(c=>`<i>${esc(c)}</i>`).join('')}</span>`).join(' ');
   inn.innerHTML=ln.map((l,i)=>`<p data-i="${i}">${html(l.x)}</p>`).join('');
   w.hidden=false;f.hidden=false;fc.classList.add('on');
-  /* desfase: el guardado de esta canción; si no hay, la diferencia de duración entre el videoclip y la canción (intro hablada) */
-  const ok='jd_off|'+g.n+'|'+s.n,sv=LS.get(ok),diff=dur-(ln.dur||0);
-  L._off=sv!==null&&sv!==''&&isFinite(+sv)?+sv:(ln.dur&&diff>=1.5&&diff<=75?-Math.round(diff*2)/2:-.5);
+  /* correcciones guardadas de esta canción: desfase general (o), pausas del vídeo [desde,hasta] (p) y saltos [en,segundos] (j) */
+  const key='jd_ls|'+g.n+'|'+s.n,okOld='jd_off|'+g.n+'|'+s.n;
+  let sv=null;try{sv=JSON.parse(LS.get(key)||'null')}catch(e){}
+  const old=LS.get(okOld),diff=dur-(ln.dur||0),autoOff=ln.dur&&diff>=1.5&&diff<=75?-Math.round(diff*2)/2:-.5;
+  const okA=q=>Array.isArray(q)&&q.length===2&&isFinite(q[0])&&isFinite(q[1]);
+  const P=sv&&Array.isArray(sv.p)?sv.p.filter(okA):[],J=sv&&Array.isArray(sv.j)?sv.j.filter(okA):[];
+  L._off=sv&&isFinite(sv.o)?+sv.o:(old!==null&&old!==''&&isFinite(+old)?+old:autoOff);
+  const saveS=()=>LS.set(key,JSON.stringify({o:L._off,p:P.map(q=>[+q[0].toFixed(2),+q[1].toFixed(2)]),j:J.map(q=>[+q[0].toFixed(2),+q[1].toFixed(2)])}));
+  /* tiempo de la letra para un instante del vídeo: las pausas congelan la letra y los saltos la mueven desde ese punto */
+  const tlOf=y=>{let t=y+L._off;for(const q of P)t-=Math.max(0,Math.min(y,q[1])-q[0]);for(const q of J)if(y>=q[0])t+=q[1];return t};
   const labs=[w.querySelector('.lyo span'),fc.querySelector('span')],setLab=()=>{const t=(L._off>0?'+':'')+L._off.toFixed(1)+' s';labs.forEach(x=>x.textContent=t)};setLab();
   const ps=[...inn.children],cs=ps.map(p=>[...p.querySelectorAll('i')]);
-  let cur=-2,est=0,lastN=performance.now(),lastY=-1,zi=0,oc=-2,wasFs=false,cf=[];
+  let cur=-2,est=0,lastN=performance.now(),lastY=-1,zi=0,oc=-2,wasFs=false,cf=[],ab=0,aY=0,op=null,pe=-1;
+  const closeP=()=>{if(op){if(op[1]-op[0]<3)P.splice(P.indexOf(op),1);else saveS();op=null}};
   /* letra flotante en pantalla completa */
   const ZN=[[56,18,'left'],[5,56,'left'],[52,62,'left'],[6,18,'left'],[30,40,'center']],W='min(34rem,40vw)';
   let pm=+LS.get('jd_lypos')||0;if(pm<0||pm>3)pm=0;
@@ -1090,7 +1148,14 @@ async function lyStart(L,pl,g,s){
     const dt=(now-lastN)/1000;lastN=now;
     /* reloj suave: avanza solo y se corrige con el del reproductor */
     if(st===1){est+=dt;if(y!==lastY){if(Math.abs(y-est)>.3)est=y;else est+=(y-est)*.2;lastY=y}}else est=y;
-    const t=est+L._off;
+    /* pausas de la música del videoclip (silencio o gente hablando): con la captura en directo se detectan y la letra espera */
+    if(pe>=0&&Math.abs(est-pe)>1.5){ab=0;closeP()}pe=est;
+    if(AP.on&&LIVE.on&&LIVE.an&&st===1&&cur>=0&&cur<ln.length-1){
+      const mu=musicNow();
+      if(mu===0){if(!ab){ab=now;aY=est}if(!op&&now-ab>=3000&&!P.some(q=>q[1]>aY&&q[0]<est+1)){op=[aY,est];P.push(op);cur=-2;oc=-2}if(op)op[1]=est}
+      else if(mu===1){ab=0;closeP()}
+    }else if(st!==1){ab=0;closeP()}
+    const t=tlOf(est);
     let i=-1;for(let k=0;k<ln.length;k++){if(ln[k].t<=t)i=k;else break}
     if(i!==cur){
       if(cur>=0&&cs[cur])cs[cur].forEach(c=>{c.style.cssText=''});
@@ -1107,12 +1172,20 @@ async function lyStart(L,pl,g,s){
       const c=cs[i],n=c.length,gap=(ln[i+1]?ln[i+1].t:ln[i].t+6)-ln[i].t,d=Math.min(Math.max(gap-.08,.4),Math.max(.8,n*.09)),x0=Math.max(0,Math.min(1,(t-ln[i].t)/d))*(n+4);
       for(let k=0;k<n;k++){const lv=Math.max(0,Math.min(1,(x0-k)/4)),cr=Math.sin(Math.PI*lv);
         if(fsN){const o=cf[k];if(o)o.style.cssText=`color:rgba(255,255,255,${(.2+.6*lv).toFixed(3)});--g:${(.9*cr).toFixed(2)}rem;--ga:${(cr*.9).toFixed(2)};top:${(-.07*cr).toFixed(3)}em`}
-        else c[k].style.cssText=`color:rgba(255,255,255,${(.3+.7*lv).toFixed(3)});text-shadow:0 0 ${(.9*cr).toFixed(2)}rem hsl(var(--h) 100% 78%/${(cr*.9).toFixed(2)});top:${(-.07*cr).toFixed(3)}em`}
+        else c[k].style.cssText=`color:rgba(255,255,255,${(.3+.7*lv).toFixed(3)});text-shadow:0 0 ${(.9*cr).toFixed(2)}rem hsl(var(--a,var(--h)) 100% 78%/${(cr*.9).toFixed(2)});top:${(-.07*cr).toFixed(3)}em`}
     }
   };
   L._lyR=requestAnimationFrame(frame);
-  const adj=b=>{L._off+=(+b.dataset.o)*.5;LS.set(ok,L._off);setLab();cur=-2;oc=-2};
-  inn.onclick=e=>{const p=e.target.closest('p');if(p)try{pl._p.seekTo(ln[+p.dataset.i].t-L._off,true)}catch(_){}};
+  const redo=()=>{setLab();cur=-2;oc=-2};
+  /* ‹ › : «ahora suena otra línea»; la corrección se guarda desde este punto del vídeo */
+  const jump=dir=>{const t=tlOf(est);let i=-1;for(let k=0;k<ln.length;k++){if(ln[k].t<=t)i=k;else break}
+    const k=Math.max(0,Math.min(ln.length-1,i+dir)),d=ln[k].t+.05-t,q=J.find(x=>Math.abs(x[0]-est)<.8);
+    if(q){q[1]+=d;q[0]=est}else J.push([est,d]);J.sort((a,b)=>a[0]-b[0]);saveS();redo()};
+  const adj=b=>{
+    if(b.dataset.j)jump(+b.dataset.j);
+    else if(b.dataset.r!==undefined){P.length=0;J.length=0;L._off=autoOff;op=null;LS.set(key,'');LS.set(okOld,'');redo()}
+    else if(b.dataset.o){L._off+=(+b.dataset.o)*.5;saveS();redo()}};
+  inn.onclick=e=>{const p=e.target.closest('p');if(p)try{pl._p.seekTo(ln[+p.dataset.i].t-(tlOf(est)-est),true)}catch(_){}};
   w.querySelector('.lyo').onclick=e=>{const b=e.target.closest('button');if(b)adj(b)};
   fc.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p!==undefined){pm=(pm+1)%4;LS.set('jd_lypos',pm);pb.textContent=LYPOS[pm];place()}else adj(b)};
 }
@@ -1188,7 +1261,7 @@ async function fallback(g,s,pl,token){
   const im=await artFor(g,s.n,'song');if(pl._t!==token)return;
   if(im)pl.style.backgroundImage=`url("${im}")`;
   pl.innerHTML=u?`<div class="msg" style="background:#0007"><p>Fragmento de 30 s</p><audio controls autoplay src="${u}" style="width:100%;max-width:320px"></audio></div>`:'<div class="msg"><p>No encuentro vídeo ni audio de esta canción.</p></div>';
-  const a2=pl.querySelector('audio');if(a2)a2.volume=VOLM;
+  const a2=pl.querySelector('audio');if(a2)a2.volume=VOLM;if(a2&&u)beatStart('el',g,analyze(u),a2);
   if(a2)a2.onended=()=>{if(AUTO.on&&pl._t===token&&pl._next)pl._next()};
   else setTimeout(()=>{if(AUTO.on&&pl._t===token&&pl._next)pl._next()},2500);
 }
