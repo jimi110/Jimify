@@ -28,9 +28,9 @@ h1 span:nth-child(n+7){font-weight:300;font-style:italic}
 .btn{cursor:pointer;border:1px solid var(--line);background:none;color:inherit;border-radius:6.1875rem;padding:0.375rem 0.75rem;font:inherit;font-size:0.6875rem;letter-spacing:.05em;transition:background .3s,transform .3s;text-decoration:none;display:inline-block}
 .btn:hover{background:var(--card);transform:translateY(-2px)}
 /* fondo borroso del grupo (hover) */
-.bgc{position:fixed;inset:0;z-index:0;overflow:hidden;opacity:0;transition:opacity .6s;pointer-events:none}
+.bgc{position:fixed;inset:0;z-index:0;overflow:hidden;opacity:0;transition:opacity .6s;pointer-events:none;background:#050507}
 .bgc::after{content:"";position:absolute;inset:0;background:#0009}
-.bgl{position:absolute;inset:-5rem;background-size:cover;background-position:center;filter:blur(2.5rem) saturate(1.3);opacity:0;transition:opacity .7s;transform:scale(1.1)}
+.bgl{position:absolute;inset:-6rem;background-size:cover;background-position:center;filter:blur(2.5rem) saturate(1.3);opacity:0;transition:opacity .7s;transform:scale(1.1) translateZ(0);backface-visibility:hidden;will-change:opacity}
 .bgl.on{opacity:1}
 .bgc.show{opacity:1}
 body.hasbg{--fg:#f4f2ee;--mut:#cfcdd6;--line:#ffffff44;--card:#ffffff22}
@@ -175,7 +175,7 @@ body:has(.layer.fs.idle) .gear,body:has(.layer.fs.idle) .spanel{opacity:0;pointe
 body:has(.layer.fs) .spanel{background:none;border-color:transparent;backdrop-filter:none;box-shadow:none;text-shadow:0 0 .7rem #000c,0 .05rem .2rem #000a}
 body:has(.layer.fs) .spanel .sr{border-top-color:#ffffff30}
 .layer.fs .bgc{visibility:hidden}
-.lyw{position:relative;margin-top:1.1rem}
+.lyw{position:relative;margin-top:1.1rem;display:flex;flex-direction:column}
 .lyw[hidden]{display:none}
 .ly{height:clamp(9rem,24vh,17rem);overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
 .ly-in{position:absolute;left:0;right:0;top:0;transition:transform .7s cubic-bezier(.2,.8,.1,1)}
@@ -184,9 +184,13 @@ body:has(.layer.fs) .spanel .sr{border-top-color:#ffffff30}
 .ly-in i{font-style:normal;position:relative;display:inline-block}
 .ly-in p.on{transform:scale(1.04)}
 .ly-in p:hover{opacity:.9!important}
-.lyo{position:absolute;right:0;top:-.2rem;z-index:2;display:flex;align-items:center;gap:.3rem;font-size:.65rem;opacity:0;transition:opacity .3s}
-.lyw:hover .lyo{opacity:.85}
-.lyo button{width:1.4rem;height:1.4rem;border-radius:50%;border:1px solid #ffffff33;background:#ffffff14;color:#fff;cursor:pointer;line-height:1;font:inherit;font-size:.8rem}
+.lyo,.lfc{display:flex;align-items:center;justify-content:center;gap:.4rem;font-size:.68rem;font-variant-numeric:tabular-nums}
+.lyo{order:2;margin-top:.5rem;opacity:.75;transition:opacity .25s}.lyo:hover{opacity:1}
+.lyo button,.lfc button{flex:none;width:1.65rem;height:1.65rem;min-width:0;padding:0;margin:0;border-radius:50%;border:1px solid #ffffff2e;background:#ffffff14;color:#fff;cursor:pointer;display:grid;place-items:center;line-height:0;transition:background .2s,transform .15s}
+.lyo button:hover,.lfc button:hover{background:#ffffff2e}.lyo button:active,.lfc button:active{transform:scale(.92)}
+.lyo button[hidden],.lfc button[hidden]{display:none}
+.lyo svg,.lfc svg{display:block;width:.8rem;height:.8rem;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.lyo span,.lfc span{min-width:3rem;text-align:center;opacity:.85;white-space:nowrap}
 .layer.fs .lyw{display:none}
 /* letra translúcida sobre el vídeo en pantalla completa */
 .lyf{display:none;position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden}
@@ -199,8 +203,7 @@ body:has(.layer.fs) .spanel .sr{border-top-color:#ffffff30}
 .lyf .w{display:inline-block;white-space:nowrap}
 @keyframes lyin{from{opacity:0;transform:translateY(.7rem)}}
 .lfc{display:none}
-.layer.fs .lfc.on{display:flex;align-items:center;justify-content:center;gap:.4rem;margin-top:.7rem;font-size:.7rem}
-.lfc button{min-width:1.4rem;height:1.4rem;border-radius:1rem;border:1px solid #ffffff33;background:#ffffff14;color:#fff;cursor:pointer;font:inherit;font-size:.8rem;line-height:1;padding:0 .5rem}
+.layer.fs .lfc.on{display:flex;margin-top:.7rem}
 </style>
 </head>
 <body>
@@ -222,10 +225,9 @@ body:has(.layer.fs) .spanel .sr{border-top-color:#ffffff30}
 <div class="spanel" id="sp" role="dialog" aria-label="Ajustes"><span class="k">Ajustes</span>
   <div class="vol"><button class="mu" data-a="mute" title="Silenciar" aria-label="Silenciar"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><input class="sk" id="vr" type="range" min="0" max="100" value="100" aria-label="Volumen"><output id="vo">100%</output></div>
   <button class="sr" data-a="beat" role="switch" aria-checked="true"><span><b>Beat</b></span><i class="sw"></i></button>
-  <button class="sr" data-a="amb" role="switch" aria-checked="false"><span><b>Ambient</b></span><i class="sw"></i></button>
+  <button class="sr" data-a="amb" role="switch" aria-checked="true"><span><b>Ambient</b></span><i class="sw"></i></button>
   <button class="sr" data-a="sync" role="switch" aria-checked="false"><span><b>Sincronizar en directo</b></span><i class="sw"></i></button>
-  <button class="sr" data-a="lyr" role="switch" aria-checked="false"><span><b>Letra</b></span><i class="sw"></i></button>
-  <button class="sr" data-a="ap" role="switch" aria-checked="true"><span><b>Pausas de la letra</b></span><i class="sw"></i></button>
+  <button class="sr" data-a="lyr" role="switch" aria-checked="true"><span><b>Letra</b></span><i class="sw"></i></button>
   <button class="sr" data-a="auto" role="switch" aria-checked="false"><span><b>Auto</b></span><i class="sw"></i></button>
 </div>
 
@@ -233,6 +235,9 @@ body:has(.layer.fs) .spanel .sr{border-top-color:#ffffff30}
 <script>if("serviceWorker"in navigator&&/^https?:/.test(location.protocol))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <script>
 /* ===== DATOS: edita libremente. v = ID del vídeo de YouTube (opcional; los 11 caracteres de youtube.com/watch?v=XXXXXXXXXXX) ===== */
+/* AÑADIR UN ÁLBUM: copia una línea {t:"Título",y:"Tipo · año",s:S("Canción 1","Canción 2")} dentro de "al" del grupo (o un grupo nuevo {n:"NOMBRE",h:matiz 0-360,al:[...]}).
+   Todo lo demás es automático: el vídeo se busca solo, la portada sale de iTunes (o un archivo grupo-album.jpg en la raíz), la letra viene de LRCLIB
+   y se sincroniza sola con los subtítulos de YouTube del videoclip. Si una canción tiene el vídeo equivocado, fija su ID en PIN más abajo. */
 const S=(...n)=>n.map(x=>({n:x,v:""}));
 const DB=[
  {n:"MEOVV",h:330,al:[
@@ -413,11 +418,13 @@ const thumb=id=>`url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)`;
 /* IDs fijos de los vídeos oficiales. Para rellenar el resto de golpe: abre la página con ?admin al final de la URL (ver instrucciones). */
 const PIN={"MEOVV|MEOW":"jpLHg-AsQV0","BLACKPINK|How You Like That":"ioNng23DkIM"};
 /* Imágenes de canciones (hojas de la carpeta): "GRUPO|CANCIÓN":"URL de la imagen". Ej: "MEOVV|TOXIC":"https://.../toxic.jpg" */
+/* Correcciones fijas de letra (opcional): "GRUPO|CANCIÓN":{o:desfase en s,p:[[desde,hasta]],j:[[en,s]]}.
+   Normalmente NO hacen falta: la letra se alinea sola con los subtítulos de YouTube. Para volcar las que hayas ajustado a mano: abre la web con ?admin y pulsa «Copiar correcciones de letra». */
+const SYNC={};
 const IMG={"MEOVV|GO HARD":"https://i.scdn.co/image/ab67616d0000b27399461420f5e75af93d59f88c"};
 const YT_KEY="";/* opcional: clave de YouTube Data API v3, solo para el modo ?admin */
 const ADMIN=location.search.includes('admin');
-const AUTO={on:LS.get('jd_auto')==='1'},AMB={on:LS.get('jd_amb')==='1'},LYS={on:LS.get('jd_lyr')==='1'};
-const AP={on:LS.get('jd_ap')!=='0'};
+const AUTO={on:LS.get('jd_auto')==='1'},AMB={on:LS.get('jd_amb')!=='0'},LYS={on:LS.get('jd_lyr')!=='0'};
 let VOLM=1;{const v=parseFloat(LS.get('jd_vol'));if(v>=0&&v<=100)VOLM=v/100}
 const vid=(g,s)=>PIN[`${g.n}|${s.n}`]||s.v||LS.get(`jd_v:${g.n}|${s.n}`)||"";
 const firstVid=ar=>{for(const a of ar)for(const s of a.s){const v=vid(a.g,s);if(v)return v}return ""};
@@ -520,32 +527,62 @@ function layer(from,h,fill){
 }
 function closeTop(){
   const L=stack.pop();if(!L)return;hoverOut();if(L.classList.contains('fs')&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});if(!stack.length)resumeSel();
-  const a=L.animate({clipPath:['inset(0px round 0px)',clip(L._from)]},{duration:dur(500),easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'});
+  /* 1.º se compacta hasta el tamaño de la portada; 2.º (ya compactado) se funde con ella, sin salto */
+  const full='inset(0px round 0px)',small=clip(L._from);L.style.pointerEvents='none';
+  const a=L.animate([{clipPath:full,opacity:1,easing:'cubic-bezier(.7,0,.2,1)'},{clipPath:small,opacity:1,offset:.68},{clipPath:small,opacity:0}],{duration:dur(760),fill:'forwards'});
   a.onfinish=()=>{L.remove();if(!stack.length)document.body.classList.remove('lock')};
 }
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(sp.classList.contains('show')){toggleSet(false);return}const L=stack[stack.length-1];if(L&&L.classList.contains('fs')){L.querySelector('[data-a=fs]').click();return}closeTop()});
 
 /* ===== hover (grupos y álbumes): canción random (previsualización iTunes / Deezer) + fondo borroso ===== */
 const PV={};let lt=0,hTok=0,curRoot=null,fadeRaf=0,hintT=0,needGesture=false;
-const au=new Audio();au.preload='auto';au.loop=true;au.volume=0;
+const AUS=[new Audio(),new Audio()];AUS.forEach(a=>{a.preload='auto';a.loop=true;a.volume=0});let au=AUS[0];/* dos reproductores: el nuevo entra mientras sale el anterior */
+let xfRaf=0,xfRun=false;
 const hint=$('hint'),VOL=.6,flat=x=>String(x).toLowerCase().replace(/[^a-z0-9]/g,'');
 const note=(m,ms)=>{hint.textContent=m;hint.hidden=false;clearTimeout(hintT);hintT=setTimeout(()=>{hint.hidden=true},ms||4000)};
 let AUT=0;
+/* fundido cruzado (potencia constante): sube el nuevo mientras baja el anterior, sin corte ni hueco */
+function xfade(old,nx,vTo,ms){
+  cancelAnimationFrame(fadeRaf);cancelAnimationFrame(xfRaf);AUT=vTo;xfRun=true;const v0=old.volume,t0=performance.now();
+  (function st(now){const k=Math.min(1,(now-t0)/ms),h=k*Math.PI/2;nx.volume=Math.max(0,Math.min(1,vTo*Math.sin(h)));old.volume=Math.max(0,Math.min(1,v0*Math.cos(h)));
+    if(k<1)xfRaf=requestAnimationFrame(st);else{old.pause();old.volume=0;xfRun=false}})(t0);
+}
 function fadeTo(v,ms,done){
+  if(xfRun){cancelAnimationFrame(xfRaf);xfRun=false;const o=au===AUS[0]?AUS[1]:AUS[0];o.pause();o.volume=0}
   AUT=v;cancelAnimationFrame(fadeRaf);const v0=au.volume,t0=performance.now();
   (function step(now){const k=Math.min(1,(now-t0)/Math.max(ms,1));au.volume=Math.max(0,Math.min(1,v0+(v-v0)*k));
     if(k<1)fadeRaf=requestAnimationFrame(step);else if(done)done()})(t0);
 }
+/* Fondo con dos capas: la imagen nueva se funde ENCIMA de la anterior, que sigue opaca hasta que termina el fundido.
+   Así nunca se transparenta lo de debajo (antes, con las dos capas a medio fundir, asomaban líneas del fondo anterior).
+   Si llega otra imagen en pleno fundido, se espera y se aplica solo la última. */
+function bgPut(root,img){
+  if(!root||!img||img==='none')return;
+  root.classList.add('show');if(root.id==='bg')document.body.classList.add('hasbg');
+  const cur=root._top;
+  if(cur&&cur.dataset.img===img){root._pend=null;return}
+  if(root._busy){root._pend=img;return}
+  const ls=[...root.querySelectorAll('.bgl')],nx=ls.find(x=>x!==cur)||ls[0];
+  nx.style.transition='none';nx.classList.remove('on');nx.style.backgroundImage=img;nx.dataset.img=img;nx.style.zIndex=2;
+  if(cur)cur.style.zIndex=1;
+  void nx.offsetWidth;nx.style.transition='';nx.classList.add('on');root._top=nx;
+  if(!cur)return;
+  root._busy=true;
+  const ms=(parseFloat(getComputedStyle(nx).transitionDuration)||.7)*1000+80;
+  setTimeout(()=>{
+    root._busy=false;
+    if(root._top!==cur){cur.style.transition='none';cur.classList.remove('on');cur.style.zIndex='';void cur.offsetWidth;cur.style.transition=''}
+    const p=root._pend;root._pend=null;if(p)bgPut(root,p)
+  },ms);
+}
 function setBg(card,root){
   const img=getComputedStyle(card).backgroundImage;if(!img||img==='none'||!root)return;
-  tintFrom(img,hueOf(root));
-  const ls=root.querySelectorAll('.bgl'),nx=ls[0].classList.contains('on')?1:0;
-  ls[nx].style.backgroundImage=img;ls[nx].classList.add('on');ls[1-nx].classList.remove('on');
-  root.classList.add('show');if(root.id==='bg')document.body.classList.add('hasbg');
+  tintFrom(img,hueOf(root));bgPut(root,img);
 }
 function bgOff(root){
   if(!root)return;root.classList.remove('show');
-  root.querySelectorAll('.bgl').forEach(x=>x.classList.remove('on'));
+  root.querySelectorAll('.bgl').forEach(x=>{x.classList.remove('on');x.style.zIndex='';delete x.dataset.img});
+  root._top=null;root._pend=null;root._busy=false;
   if(root.id==='bg')document.body.classList.remove('hasbg');
 }
 const jsonp=u=>new Promise((ok,no)=>{
@@ -574,30 +611,31 @@ async function hoverIn(card,root,g,pool){
   clearTimeout(lt);const t=++hTok;beatStop();
   if(curRoot&&curRoot!==root)bgOff(curRoot);curRoot=root;
   setBg(card,root);
-  fadeTo(0,200);
   const names=[...new Set(pool)].sort(()=>Math.random()-.5).slice(0,4);
   for(const n of names){
     const k=g.n+'|'+n;let u=PV[k];
     if(u===undefined){
       u=await lookup(g,n);if(t!==hTok)return;
-      if(u===null){note('No pude cargar el audio: sin conexión o bloqueado por el navegador',5000);return}
+      if(u===null){fadeTo(0,400);note('No pude cargar el audio: sin conexión o bloqueado por el navegador',5000);return}
       if(u)PV[k]=u;
     }
     if(!u)continue;
-    au.pause();au.src=u;au.volume=0;
-    try{await au.play()}catch(e){
+    const nx=au===AUS[0]?AUS[1]:AUS[0];nx.pause();nx.src=u;nx.volume=0;
+    try{await nx.play()}catch(e){
       if(t!==hTok)return;
       if(e&&e.name==='NotAllowedError'){needGesture=true;note('🔊 Haz clic una vez en la página para activar el audio',6000);return}
       continue;
     }
-    if(t!==hTok){au.pause();return}
-    fadeTo(VOL*VOLM,500);beatStart('au',g,analyze(u));return;
+    if(t!==hTok){nx.pause();return}
+    const old=au;au=nx;
+    if(!old.paused&&old.volume>.01)xfade(old,nx,VOL*VOLM,1100);else{old.pause();fadeTo(VOL*VOLM,600)}
+    beatStart('au',g,analyze(u));return;
   }
-  if(t===hTok)note('No encontré audio de '+g.n,3500);
+  if(t===hTok){fadeTo(0,500);note('No encontré audio de '+g.n,3500)}
 }
 function hoverOut(){
   hTok++;beatStop();clearTimeout(lt);bgOff(curRoot);curRoot=null;
-  fadeTo(0,300,()=>au.pause());
+  fadeTo(0,600,()=>{au.pause()});
 }
 function bindHover(t,g,pool){
   const root=()=>{const L=t.closest('.layer');return (L&&L.querySelector('.bgc'))||$('bg')};
@@ -672,7 +710,7 @@ function beatStart(kind,g,anP,player){
   const tok=++BEAT.tok;
   Object.assign(BEAT,{src:kind,an:null,wait:false,oi:0,lastT:0,lastB:-1,ytp:player||null,gh:g.h});
   if(!beatRaf){beatTs=performance.now();beatRaf=requestAnimationFrame(beatLoop)}
-  const done=an=>{if(BEAT.tok!==tok)return;BEAT.an=an;BEAT.bpm=(an&&an.bpm)||(kind==='yt'?118:120);BEAT.oi=0;BEAT.lastT=-1;BEAT.lastB=-1;BEAT.wait=false};
+  const done=an=>{if(BEAT.tok!==tok)return;/* un análisis «completo» sin señal (audio mudo o ilegible) no vale: se usa el pulso estimado */if(an&&an.full){let mx=0;const lv=an.lev||[];for(let i=0;i<lv.length;i++)if(lv[i]>mx)mx=lv[i];if(mx<.05)an.full=false}BEAT.an=an;BEAT.bpm=(an&&an.bpm)||(kind==='yt'?118:120);BEAT.oi=0;BEAT.lastT=-1;BEAT.lastB=-1;BEAT.wait=false};
   Promise.resolve(anP).then(done,()=>done(null));
 }
 function beatStop(){BEAT.tok++;BEAT.src=null;BEAT.wait=false}
@@ -714,7 +752,7 @@ function drawBeat(lvl){
   let mb=0;for(let b=0;b<B;b++)mb=Math.max(mb,bd[b]);
   if(BEAT.on<.01&&mb<.01){if(BEAT.dr){bx.clearRect(0,0,W,H);BEAT.dr=0}return mb}
   BEAT.dr=1;
-  const m=Math.min(W,H),A=m*.085,D=Math.ceil(m*.26),sc=.2+.8*Math.pow(Math.min(1,BEAT.L*1.25),1.3),tn=performance.now(),ga=BEAT.on*(.16+Math.min(1,Math.abs(lvl))*.5),gd=m*(.02+.05*Math.min(1.2,Math.max(0,lvl)));
+  const m=Math.min(W,H),A=m*.042,D=Math.ceil(m*.13),sc=.2+.8*Math.pow(Math.min(1,BEAT.L*1.25),1.3),tn=performance.now(),ga=BEAT.on*(.1+Math.min(1,Math.abs(lvl))*.32),gd=m*(.01+.026*Math.min(1.2,Math.max(0,lvl)));
   bx.save();bx.beginPath();bx.rect(0,0,W,D);bx.rect(0,H-D,W,D);bx.rect(0,D,D,Math.max(0,H-2*D));bx.rect(W-D,D,D,Math.max(0,H-2*D));bx.clip();
   bx.clearRect(0,0,W,H);
   /* resplandor del beat */
@@ -728,8 +766,8 @@ function drawBeat(lvl){
     bx.beginPath();bx.moveTo(p[0][0],p[0][1]);
     for(let i=1;i<n;i++)bx.quadraticCurveTo(p[i][0],p[i][1],(p[i][0]+p[i+1][0])/2,(p[i][1]+p[i+1][1])/2);
     bx.lineTo(p[n][0],p[n][1]);
-    bx.strokeStyle='rgba(255,255,255,.95)';bx.lineWidth=Math.max(2,m*.0028);bx.lineJoin='round';bx.stroke();
-    const a=T(len,0),b=T(0,0);bx.lineTo(a[0],a[1]);bx.lineTo(b[0],b[1]);bx.fillStyle='rgba(255,255,255,.5)';bx.fill();
+    bx.strokeStyle='rgba(255,255,255,.95)';bx.lineWidth=Math.max(1.5,m*.002);bx.lineJoin='round';bx.stroke();
+    const a=T(len,0),b=T(0,0);bx.lineTo(a[0],a[1]);bx.lineTo(b[0],b[1]);bx.fillStyle='rgba(255,255,255,.4)';bx.fill();
   };
   wave(W,(s,h)=>[s,h]);wave(W,(s,h)=>[s,H-h]);wave(H,(s,h)=>[h,s]);wave(H,(s,h)=>[W-h,s]);
   /* colorear con lo que hay debajo */
@@ -789,7 +827,7 @@ function streams(id){return STR[id]||(STR[id]=(async()=>{
     const j=await (await fetch(`${base}/streams/${id}`,{signal:ac.signal})).json();clearTimeout(tm);
     const vs=(j.videoStreams||[]).filter(x=>x.videoOnly&&/mp4/i.test(x.mimeType||'')&&/avc1/i.test(x.codec||x.mimeType||'')).sort((a,b)=>a.height-b.height)[0],
       as=(j.audioStreams||[]).filter(x=>/mp4|m4a/i.test((x.mimeType||'')+(x.format||''))).sort((a,b)=>a.bitrate-b.bitrate)[0];
-    if(vs||as)return{video:vs&&vs.url,audio:as&&as.url};
+    if(vs||as||(j.subtitles&&j.subtitles.length))return{video:vs&&vs.url,audio:as&&as.url,subs:j.subtitles||[]};
   }catch(e){}}
   return null})())}
 /* ===== sincronización en directo: captura de esta pestaña (imagen + audio reales del vídeo) ===== */
@@ -858,15 +896,15 @@ function liveFeatures(ts){
 let lastVol=1;
 const gear=$('gear'),sp=$('sp'),vr=$('vr'),vo=$('vo');
 function applyVol(){
-  if(AUT>0)fadeTo(VOL*VOLM,120);
-  document.querySelectorAll('.player').forEach(p=>{try{if(p._p)p._p.setVolume(Math.round(VOLM*100))}catch(e){}});
+  if(AUT>0&&!xfRun)fadeTo(VOL*VOLM,120);
+  document.querySelectorAll('.player').forEach(p=>{try{if(p._p&&!p._xf)p._p.setVolume(Math.round(VOLM*100))}catch(e){}});
   document.querySelectorAll('.player audio').forEach(a=>{a.volume=VOLM});
 }
 function setVol(x){
   VOLM=Math.max(0,Math.min(1,x));LS.set('jd_vol',String(Math.round(VOLM*100)));
   vr.value=Math.round(VOLM*100);vr.style.setProperty('--p',vr.value+'%');vo.textContent=vr.value+'%';sp.classList.toggle('mute',VOLM===0);applyVol();
 }
-function syncSet(){[['beat',BEAT.en],['amb',AMB.on],['auto',AUTO.on],['sync',LIVE.on],['lyr',LYS.on],['ap',AP.on]].forEach(([k,v])=>{const b=sp.querySelector(`[data-a=${k}]`);if(!b)return;b.classList.toggle('on',v);b.setAttribute('aria-checked',v)})}
+function syncSet(){[['beat',BEAT.en],['amb',AMB.on],['auto',AUTO.on],['sync',LIVE.on],['lyr',LYS.on]].forEach(([k,v])=>{const b=sp.querySelector(`[data-a=${k}]`);if(!b)return;b.classList.toggle('on',v);b.setAttribute('aria-checked',v)})}
 function setAmb(on){AMB.on=on;LS.set('jd_amb',on?'1':'0');document.querySelectorAll('.layer').forEach(L=>L.classList.toggle('amb',on));syncSet()}
 function setLyr(on){LYS.on=on;LS.set('jd_lyr',on?'1':'0');syncSet();document.querySelectorAll('.layer').forEach(L=>{const pl=L.querySelector('.player');if(!pl)return;if(on){if(pl._gs&&pl._p)lyStart(L,pl,pl._gs.g,pl._gs.s)}else lyStop(L)})}
 function setAuto(on){AUTO.on=on;LS.set('jd_auto',on?'1':'0');syncSet()}
@@ -874,7 +912,7 @@ function toggleSet(on){on=on===undefined?!sp.classList.contains('show'):on;sp.cl
 gear.onclick=e=>{e.stopPropagation();toggleSet()};
 sp.onclick=e=>{
   const k=e.target.closest('[data-a]');if(!k)return;const d=k.dataset.a;
-  if(d==='beat')setBeat(!BEAT.en);else if(d==='amb')setAmb(!AMB.on);else if(d==='auto')setAuto(!AUTO.on);else if(d==='lyr')setLyr(!LYS.on);else if(d==='ap'){AP.on=!AP.on;LS.set('jd_ap',AP.on?'1':'0');syncSet()}
+  if(d==='beat')setBeat(!BEAT.en);else if(d==='amb')setAmb(!AMB.on);else if(d==='auto')setAuto(!AUTO.on);else if(d==='lyr')setLyr(!LYS.on);
   else if(d==='sync'){if(LIVE.on){liveStop();LS.set('jd_sync','0')}else{LS.set('jd_sync','1');liveStart().then(ok=>{if(!ok)LS.set('jd_sync','0')})}}
   else if(d==='mute'){if(VOLM>0){lastVol=VOLM;setVol(0)}else setVol(lastVol||1)}
 };
@@ -923,7 +961,7 @@ function loopW(ts){
 /* el seleccionado: fondo borroso al instante y música tras una pausa corta (para no lanzar una por cada paso al girar rápido) */
 function selectChange(k){
   curSel=k;const g=DB[k],card=items[k].querySelector('.card');
-  hTok++;beatStop();fadeTo(0,200);
+  hTok++;beatStop();/* la música anterior sigue hasta que la nueva esté lista y se funden */
   curRoot=$('bg');setBg(card,curRoot);
   clearTimeout(selT);selT=setTimeout(()=>{if(!stack.length)hoverIn(card,$('bg'),g,pool(g))},240);
 }
@@ -967,7 +1005,8 @@ addEventListener('keydown',e=>{
   if(needGesture&&!stack.length){needGesture=false;hint.hidden=true;resumeSel()}
 },true));
 addEventListener('resize',size);
-size();render();selectChange(0);
+pos=target=Math.floor(Math.random()*N);/* al recargar sale un grupo al azar */
+size();render();selectChange(mod(Math.round(pos)));
 /* ===== nivel 2: álbumes ===== */
 function openGroup(g,el){
   layer(el,g.h,box=>{
@@ -987,13 +1026,13 @@ function openAlbum(a,el){
   layer(el,g.h,box=>{
     box.innerHTML=`<span class="k">${esc(g.n)} · ${esc(a.y)}</span><h2>${esc(a.t)}</h2>
       <div class="cols"><div><div class="cov" id="cv"></div><div id="sl"></div></div><div class="pwrap"><div class="player" id="pl"></div>
-      <div class="lyw" hidden><div class="lyo"><button data-o="-1" title="Retrasar la letra 0,5 s">−</button><span>0.0 s</span><button data-o="1" title="Adelantar la letra 0,5 s">+</button><button data-j="-1" title="La letra va adelantada: volver a la línea anterior">‹</button><button data-j="1" title="La letra va atrasada: saltar a la línea siguiente">›</button><button data-r title="Quitar las correcciones de esta canción">↺</button></div><div class="ly"><div class="ly-in"></div></div></div>
+      <div class="lyw" hidden><div class="ly"><div class="ly-in"></div></div><div class="lyo">${LCB}</div></div>
       <div class="lyf" hidden><div class="lb2"></div></div>
-      <div class="pc"><div class="pr" hidden><div class="tr"><button class="pb ic" data-a="prev" title="Anterior" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM20 6v12L9.5 12z"/></svg></button><button class="pb ic big" data-a="pp" title="Pausa / play" aria-label="Pausa / play"><svg class="i1" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="i2" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><button class="pb ic" data-a="next" title="Siguiente" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM4 6l10.5 6L4 18z"/></svg></button></div><div class="sb"><span>0:00</span><input class="sk" type="range" min="0" max="1000" value="0" aria-label="Posición"><span>0:00</span><button class="pb ic sm" data-a="fs" title="Pantalla completa" aria-label="Pantalla completa"><svg class="i1" viewBox="0 0 24 24"><path d="M5 5h5v2H7v3H5zM14 5h5v5h-2V7h-3zM5 14h2v3h3v2H5zM17 14h2v3h-5v-2h3z"/></svg><svg class="i2" viewBox="0 0 24 24"><path d="M9 5h2v6H5V9h4zM13 5h2v4h4v2h-6zM5 13h6v6H9v-4H5zM13 13h6v2h-4v4h-2z"/></svg></button></div><div class="lfc"><button data-o="-1" title="Retrasar la letra 0,5 s">−</button><span>0.0 s</span><button data-o="1" title="Adelantar la letra 0,5 s">+</button><button data-j="-1" title="La letra va adelantada: volver a la línea anterior">‹ línea</button><button data-j="1" title="La letra va atrasada: saltar a la línea siguiente">línea ›</button><button data-r title="Quitar las correcciones de esta canción">↺</button><button data-p title="Posición de la letra">Flotante</button></div></div></div></div></div></div>`;
+      <div class="pc"><div class="pr" hidden><div class="tr"><button class="pb ic" data-a="prev" title="Anterior" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM20 6v12L9.5 12z"/></svg></button><button class="pb ic big" data-a="pp" title="Pausa / play" aria-label="Pausa / play"><svg class="i1" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="i2" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><button class="pb ic" data-a="next" title="Siguiente" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM4 6l10.5 6L4 18z"/></svg></button></div><div class="sb"><span>0:00</span><input class="sk" type="range" min="0" max="1000" value="0" aria-label="Posición"><span>0:00</span><button class="pb ic sm" data-a="fs" title="Pantalla completa" aria-label="Pantalla completa"><svg class="i1" viewBox="0 0 24 24"><path d="M5 5h5v2H7v3H5zM14 5h5v5h-2V7h-3zM5 14h2v3h3v2H5zM17 14h2v3h-5v-2h3z"/></svg><svg class="i2" viewBox="0 0 24 24"><path d="M9 5h2v6H5V9h4zM13 5h2v4h4v2h-6zM5 13h6v6H9v-4H5zM13 13h6v2h-4v4h-2z"/></svg></button></div><div class="lfc">${LCB}${LCP}</div></div></div></div></div></div>`;
     const sl=box.querySelector('#sl'),pl=box.querySelector('#pl'),cvEl=box.querySelector('#cv'),L=box.closest('.layer'),pc=box.querySelector('.pc');
     cvEl.style.backgroundImage=COV[g.n+'|'+a.t]||art(g.h);useImg(slug(g.n,a.t),cvEl);
     if(!COV[g.n+'|'+a.t])artFor(g,a.t,'album').then(u=>{if(u&&!cvEl.dataset.l)cvEl.style.backgroundImage=`url("${u}")`});
-    const bgr=L.querySelector('.bgc'),paint=()=>{if(L.classList.contains('amb')&&L._ak)return;const im=cvEl.style.backgroundImage;if(!im)return;if(!L._live)tintFrom(im,g.h);const l=bgr.querySelector('.bgl');l.style.backgroundImage=im;l.classList.add('on');bgr.classList.add('show')};
+    const bgr=L.querySelector('.bgc'),paint=()=>{if(L.classList.contains('amb')&&L._ak)return;const im=cvEl.style.backgroundImage;if(!im)return;if(!L._live)tintFrom(im,g.h);bgPut(bgr,im)};
     paint();new MutationObserver(paint).observe(cvEl,{attributes:true,attributeFilter:['style']});
     let cur=-1,seeking=false;
     const pick=i=>{if(i<0||i>=a.s.length)return;cur=i;if(!LIVE.on&&LS.get('jd_sync')==='1'&&navigator.userActivation&&navigator.userActivation.isActive)liveStart().then(ok=>{if(!ok)LS.set('jd_sync','0')});sl.querySelectorAll('.song').forEach((x,k)=>x.classList.toggle('on',k===i));play(g,a.s[i],pl)};
@@ -1030,7 +1069,9 @@ function openAlbum(a,el){
       if(!L.isConnected){clearInterval(tick);return}
       const p=pl._p;if(!p||!p.getDuration||pr.hidden)return;
       try{const d=p.getDuration()||0,t=p.getCurrentTime()||0;
-        if(d){if(!seeking){sk.value=t/d*1000;sk.style.setProperty('--p',t/d*100+'%')}t0.textContent=fmt(t);t1.textContent=fmt(d)}}catch(e){}
+        if(d){if(!seeking){sk.value=t/d*1000;sk.style.setProperty('--p',t/d*100+'%')}t0.textContent=fmt(t);t1.textContent=fmt(d)}
+        /* modo Auto: la siguiente empieza 2,4 s antes del final para fundirse con esta */
+        if(AUTO.on&&d>12&&d-t<2.4&&pl._ahead!==pl._t&&p.getPlayerState()===1&&cur<a.s.length-1){pl._ahead=pl._t;pick(cur+1)}}catch(e){}
     },300);
     flags();
   });
@@ -1104,6 +1145,10 @@ function lyricsFor(g,s,dur){
     const l=lrcParse(near[0].syncedLyrics);l.dur=near[0].duration||0;return l.length>3?l:null})())}
 function lyStop(L){if(!L)return;cancelAnimationFrame(L._lyR);L._lyR=0;const w=L.querySelector('.lyw');if(w){w.hidden=true;w.querySelector('.ly-in').innerHTML=''}const f=L.querySelector('.lyf');if(f){f.hidden=true;f.firstElementChild.innerHTML=''}const fc=L.querySelector('.lfc');if(fc)fc.classList.remove('on')}
 const LYPOS=['Flotante','Derecha','Centro','Abajo'];
+/* controles de la letra: pocos, redondos y con iconos centrados · ‹ › cambian de línea · − + ajustan 0,5 s · ↺ resincroniza (solo aparece si hay algo que deshacer) */
+const lcI=d=>`<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`;
+const LCB=`<button data-j="-1" title="Línea anterior" aria-label="Línea anterior">${lcI('M14.5 6l-6 6 6 6')}</button><button data-o="-1" title="Retrasar 0,5 s" aria-label="Retrasar 0,5 s">${lcI('M6 12h12')}</button><span>0.0 s</span><button data-o="1" title="Adelantar 0,5 s" aria-label="Adelantar 0,5 s">${lcI('M12 6v12M6 12h12')}</button><button data-j="1" title="Línea siguiente" aria-label="Línea siguiente">${lcI('M9.5 6l6 6-6 6')}</button><button data-r hidden title="Resincronizar" aria-label="Resincronizar">${lcI('M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4 4v4.5h4.5')}</button>`;
+const LCP=`<button data-p title="Posición de la letra" aria-label="Posición de la letra">${lcI('M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3')}</button>`;
 async function lyStart(L,pl,g,s){
   lyStop(L);if(!LYS.on)return;
   const w=L.querySelector('.lyw'),ly=w.querySelector('.ly'),inn=w.querySelector('.ly-in'),f=L.querySelector('.lyf'),fb=f.firstElementChild,fc=L.querySelector('.lfc'),tok=pl._t;
@@ -1117,21 +1162,31 @@ async function lyStart(L,pl,g,s){
   /* correcciones guardadas de esta canción: desfase general (o), pausas del vídeo [desde,hasta] (p) y saltos [en,segundos] (j) */
   const key='jd_ls|'+g.n+'|'+s.n,okOld='jd_off|'+g.n+'|'+s.n;
   let sv=null;try{sv=JSON.parse(LS.get(key)||'null')}catch(e){}
+  if(!sv)sv=SYNC[g.n+'|'+s.n]||null;/* correcciones fijas del código (ver SYNC), si no hay propias */
   const old=LS.get(okOld),diff=dur-(ln.dur||0),autoOff=ln.dur&&diff>=1.5&&diff<=75?-Math.round(diff*2)/2:-.5;
   const okA=q=>Array.isArray(q)&&q.length===2&&isFinite(q[0])&&isFinite(q[1]);
   const P=sv&&Array.isArray(sv.p)?sv.p.filter(okA):[],J=sv&&Array.isArray(sv.j)?sv.j.filter(okA):[];
   L._off=sv&&isFinite(sv.o)?+sv.o:(old!==null&&old!==''&&isFinite(+old)?+old:autoOff);
-  const saveS=()=>LS.set(key,JSON.stringify({o:L._off,p:P.map(q=>[+q[0].toFixed(2),+q[1].toFixed(2)]),j:J.map(q=>[+q[0].toFixed(2),+q[1].toFixed(2)])}));
+  const saveS=()=>LS.set(key,JSON.stringify({o:L._off,n:L._nudge,p:P.map(q=>[+q[0].toFixed(2),+q[1].toFixed(2)]),j:J.map(q=>[+q[0].toFixed(2),+q[1].toFixed(2)])}));
   /* tiempo de la letra para un instante del vídeo: las pausas congelan la letra y los saltos la mueven desde ese punto */
-  const tlOf=y=>{let t=y+L._off;for(const q of P)t-=Math.max(0,Math.min(y,q[1])-q[0]);for(const q of J)if(y>=q[0])t+=q[1];return t};
-  const labs=[w.querySelector('.lyo span'),fc.querySelector('span')],setLab=()=>{const t=(L._off>0?'+':'')+L._off.toFixed(1)+' s';labs.forEach(x=>x.textContent=t)};setLab();
+  L._dyn=0;L._lock=false;L._caps=null;L._nudge=+(sv&&sv.n)||0;/* _nudge = lo que el usuario toca con − + (0.0 s = sincronía automática) *//* _dyn = ajuste automático según los subtítulos de YouTube; _lock = el usuario corrigió a mano */
+  const tlOf=y=>{let t=y+L._off+L._dyn+L._nudge;for(const q of P)t-=Math.max(0,Math.min(y,q[1])-q[0]);for(const q of J)if(y>=q[0])t+=q[1];return t};
+  const labs=[w.querySelector('.lyo span'),fc.querySelector('span')],rsB=[w,fc].map(x=>x.querySelector('[data-r]')),
+    setLab=()=>{const n=L._nudge,t=(n>0?'+':'')+n.toFixed(1)+' s';labs.forEach(x=>x.textContent=t);const sh=!!(n||L._lock||P.length||J.length);rsB.forEach(b=>{if(b)b.hidden=!sh})};setLab();
   const ps=[...inn.children],cs=ps.map(p=>[...p.querySelectorAll('i')]);
-  let cur=-2,est=0,lastN=performance.now(),lastY=-1,zi=0,oc=-2,wasFs=false,cf=[],ab=0,aY=0,op=null,pe=-1;
+  let cur=-2,est=0,lastN=performance.now(),lastY=-1,zi=0,oc=-2,wasFs=false,cf=[],ab=0,aY=0,op=null,pe=-1,lastChk=0;
+  /* cada ~2,5 s: se compara la letra con los subtítulos del vídeo y, si hay un desfase claro, se corrige solo */
+  const autoSync=y=>{
+    const rest=tlOf(y)-y-L._dyn-L._nudge,d0=rest+L._dyn,f=capFit(ln,L._caps,y,d0);
+    if(!f||f.n<3||f.s<2)return;
+    const dl=f.d-d0;if(Math.abs(dl)<.25||f.s<f.s0*1.2+.8)return;
+    L._dyn=(Math.abs(dl)<1.5?d0+dl*.7:f.d)-rest;setLab();cur=-2;oc=-2};
+  captionsFor(pl._id,ln).then(c=>{if(!c||pl._t!==tok||!L.isConnected)return;L._caps=c;lastChk=0;setLab()});
   const closeP=()=>{if(op){if(op[1]-op[0]<3)P.splice(P.indexOf(op),1);else saveS();op=null}};
   /* letra flotante en pantalla completa */
   const ZN=[[56,18,'left'],[5,56,'left'],[52,62,'left'],[6,18,'left'],[30,40,'center']],W='min(34rem,40vw)';
   let pm=+LS.get('jd_lypos')||0;if(pm<0||pm>3)pm=0;
-  const pb=fc.querySelector('[data-p]');pb.textContent=LYPOS[pm];
+  const pb=fc.querySelector('[data-p]'),pbl=()=>{pb.title='Posición de la letra: '+LYPOS[pm];pb.setAttribute('aria-label',pb.title)};pbl();
   const place=()=>{let l,t,a='left';
     if(pm===0){const z=ZN[zi%ZN.length];l=z[0]+'vw';t=z[1]+'vh';a=z[2]}
     else if(pm===1){l=`calc(95vw - ${W})`;t='38vh';a='right'}
@@ -1150,11 +1205,12 @@ async function lyStart(L,pl,g,s){
     if(st===1){est+=dt;if(y!==lastY){if(Math.abs(y-est)>.3)est=y;else est+=(y-est)*.2;lastY=y}}else est=y;
     /* pausas de la música del videoclip (silencio o gente hablando): con la captura en directo se detectan y la letra espera */
     if(pe>=0&&Math.abs(est-pe)>1.5){ab=0;closeP()}pe=est;
-    if(AP.on&&LIVE.on&&LIVE.an&&st===1&&cur>=0&&cur<ln.length-1){
+    if(LIVE.on&&LIVE.an&&st===1&&cur>=0&&cur<ln.length-1){
       const mu=musicNow();
       if(mu===0){if(!ab){ab=now;aY=est}if(!op&&now-ab>=3000&&!P.some(q=>q[1]>aY&&q[0]<est+1)){op=[aY,est];P.push(op);cur=-2;oc=-2}if(op)op[1]=est}
       else if(mu===1){ab=0;closeP()}
     }else if(st!==1){ab=0;closeP()}
+    if(L._caps&&!L._lock&&st===1&&now-lastChk>2500){lastChk=now;autoSync(est)}
     const t=tlOf(est);
     let i=-1;for(let k=0;k<ln.length;k++){if(ln[k].t<=t)i=k;else break}
     if(i!==cur){
@@ -1182,12 +1238,68 @@ async function lyStart(L,pl,g,s){
     const k=Math.max(0,Math.min(ln.length-1,i+dir)),d=ln[k].t+.05-t,q=J.find(x=>Math.abs(x[0]-est)<.8);
     if(q){q[1]+=d;q[0]=est}else J.push([est,d]);J.sort((a,b)=>a[0]-b[0]);saveS();redo()};
   const adj=b=>{
-    if(b.dataset.j)jump(+b.dataset.j);
-    else if(b.dataset.r!==undefined){P.length=0;J.length=0;L._off=autoOff;op=null;LS.set(key,'');LS.set(okOld,'');redo()}
-    else if(b.dataset.o){L._off+=(+b.dataset.o)*.5;saveS();redo()}};
+    if(b.dataset.r!==undefined){P.length=0;J.length=0;L._off=autoOff;L._dyn=0;L._nudge=0;L._lock=false;lastChk=0;op=null;LS.set(key,'');LS.set(okOld,'');redo();return}
+    /* − + afinan sobre la sincronía automática; cambiar de línea es una corrección a mano: el automático se pausa hasta pulsar ↺ */
+    if(b.dataset.j){L._lock=true;jump(+b.dataset.j)}
+    else if(b.dataset.o){L._nudge=Math.round((L._nudge+(+b.dataset.o)*.5)*10)/10;saveS();redo()}};
   inn.onclick=e=>{const p=e.target.closest('p');if(p)try{pl._p.seekTo(ln[+p.dataset.i].t-(tlOf(est)-est),true)}catch(_){}};
   w.querySelector('.lyo').onclick=e=>{const b=e.target.closest('button');if(b)adj(b)};
-  fc.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p!==undefined){pm=(pm+1)%4;LS.set('jd_lypos',pm);pb.textContent=LYPOS[pm];place()}else adj(b)};
+  fc.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p!==undefined){pm=(pm+1)%4;LS.set('jd_lypos',pm);pbl();place()}else adj(b)};
+}
+/* ===== subtítulos de YouTube del propio videoclip = reloj de referencia para la letra =====
+   La letra (LRCLIB) está sincronizada con la canción de estudio, pero el videoclip suele traer intro, diálogos o cortes y se descuadra.
+   Los subtítulos de YouTube SÍ van con el vídeo: se comparan sus tiempos con los de la letra y, cada pocos segundos, se recalcula el desfase.
+   No hace falta texto igual (vale cualquier idioma): se busca el desfase en el que los inicios de línea de la letra coinciden con los de los subtítulos. */
+const nrm=x=>String(x).toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+const bg2=x=>{const r=new Set();for(let i=0;i<x.length-1;i++)r.add(x.slice(i,i+2));return r};
+const dice=(a,b)=>{if(!a.size||!b.size)return 0;let n=0;for(const k of a)if(b.has(k))n++;return 2*n/(a.size+b.size)};
+const tf=async(u,ms)=>{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),ms||6000);try{const r=await fetch(u,{signal:ac.signal});if(!r.ok)throw new Error(r.status);return await r.text()}finally{clearTimeout(tm)}};
+/* VTT, SRT, TTML/XML y JSON3 → [{t:inicio,x:texto,g:bigramas}] (sin líneas repetidas de los subtítulos automáticos «rodantes») */
+function capParse(raw){
+  raw=String(raw||'').trim();const cues=[];
+  const T=x=>{const m=String(x).trim().match(/^(?:(\d+):)?(\d+):(\d+)(?:[.,](\d+))?/);return m?(+(m[1]||0))*3600+ +m[2]*60+ +m[3]+ +('0.'+(m[4]||0)):NaN};
+  const TT=v=>{v=String(v||'').trim();return /:/.test(v)?T(v):/^[\d.]+m?s?$/.test(v)?(/ms$/.test(v)?parseFloat(v)/1e3:parseFloat(v)):NaN};
+  const clean=h=>h.replace(/<[^>]*>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/\s+/g,' ').trim();
+  if(raw[0]==='{'){try{(JSON.parse(raw).events||[]).forEach(e=>{if(!e.segs)return;const l=e.segs.map(g=>g.utf8||'').join('\n').split('\n').map(clean).filter(Boolean);if(l.length)cues.push({t:e.tStartMs/1e3,l})})}catch(e){}}
+  else if(/<tt[\s>]|<transcript/i.test(raw)){
+    try{new DOMParser().parseFromString(raw,'text/xml').querySelectorAll('p,text').forEach(p=>{
+      const t=TT(p.getAttribute('begin')||p.getAttribute('start')),l=clean((p.innerHTML||p.textContent||'').replace(/<br\s*\/?>/gi,'\n')).split('\n').map(clean).filter(Boolean);
+      if(isFinite(t)&&l.length)cues.push({t,l})})}catch(e){}}
+  else raw.split(/\r?\n\s*\r?\n/).forEach(b=>{
+    const r=b.split(/\r?\n/),k=r.findIndex(z=>z.includes('-->'));if(k<0)return;
+    const t=T(r[k].split('-->')[0]),l=r.slice(k+1).map(clean).filter(Boolean);if(isFinite(t)&&l.length)cues.push({t,l})});
+  cues.sort((a,b)=>a.t-b.t);
+  const out=[];let seen=new Set();
+  for(const c of cues){const nw=c.l.filter(z=>!seen.has(z));seen=new Set(c.l);if(!nw.length)continue;const x=nw.join(' ');out.push({t:c.t,x,g:bg2(nrm(x))})}
+  return out;
+}
+const CAP={},INVID=['https://inv.nadeko.net','https://yewtu.be','https://invidious.nerdvpn.de'];
+function captionsFor(id,ln){
+  if(!id)return Promise.resolve(null);
+  return CAP[id]||(CAP[id]=(async()=>{
+    const all=ln.map(l=>l.x).join(''),want=(all.match(HG)||[]).length>5?'ko':/[\u3040-\u30ff]/.test(all)?'ja':'en';
+    const rank=x=>(x.a?10:0)+(x.l.slice(0,2)===want?0:3),byRank=(a,b)=>rank(a)-rank(b);
+    const get=async x=>{try{const c=capParse(await tf(x.u,7000));return c.length>=6?c:null}catch(e){return null}};
+    const st=await streams(id).catch(()=>null);
+    const tr=((st&&st.subs)||[]).filter(x=>x&&x.url).map(x=>({u:x.url,l:String(x.code||x.language||'').toLowerCase(),a:!!x.autoGenerated})).sort(byRank);
+    for(const x of tr.slice(0,3)){const c=await get(x);if(c)return c}
+    for(const b of INVID){try{
+      const j=JSON.parse(await tf(`${b}/api/v1/captions/${id}`,5000));
+      const t2=(j.captions||[]).map(x=>({u:b+x.url,l:String(x.language_code||'').toLowerCase(),a:/auto/i.test(x.label||'')})).sort(byRank);
+      for(const x of t2.slice(0,2)){const c=await get(x);if(c)return c}
+    }catch(e){}}
+    return null;
+  })().then(c=>{if(!c)delete CAP[id];return c}));
+}
+/* ¿qué desfase (tiempo de la letra − tiempo del vídeo) encaja mejor con los subtítulos de este tramo (de y−20 s a y+30 s)? */
+function capFit(ln,caps,y,d0){
+  const cs=caps.filter(c=>c.t>=y-20&&c.t<=y+30);if(cs.length<3)return null;
+  const lt=ln.map(l=>l.t),tol=.7,R=90,step=.25;
+  const near=t=>{let a=0,b=lt.length-1;while(a<b){const m=(a+b)>>1;if(lt[m]<t)a=m+1;else b=m}return a>0&&Math.abs(lt[a-1]-t)<Math.abs(lt[a]-t)?a-1:a};
+  const sc=d=>{let s=0,n=0;for(const c of cs){const k=near(c.t+d),e=Math.abs(lt[k]-(c.t+d));if(e<tol){const q=1-e/tol;s+=q*q*(.5+1.5*dice(c.g,ln[k].g));n++}}return[s,n]};
+  let best=null;
+  for(let d=d0-R;d<=d0+R+1e-6;d+=step){const[s,n]=sc(d),v=s-.012*Math.abs(d-d0);if(!best||v>best.v)best={d,s,n,v}}
+  return{d:best.d,s:best.s,n:best.n,s0:sc(d0)[0]};
 }
 const PIPED=['https://pipedapi.kavin.rocks','https://api.piped.private.coffee','https://pipedapi.adminforge.de'];
 async function resolvePiped(g,s){
@@ -1252,7 +1364,15 @@ async function prepAnalysis(g,name){
     return u?await analyze(u):null;
   }catch(e){return null}
 }
+/* fundido entre canciones: el vídeo anterior sigue sonando (y visible) debajo mientras entra el nuevo; al terminar se destruye */
+function killGhost(pl,done){
+  const G=pl._ghost;if(!G)return;clearInterval(G.iv);clearTimeout(G.to);pl._ghost=null;
+  try{G.p.destroy()}catch(e){}
+  const o=pl.querySelector('#ytg');if(o)o.remove();
+  pl._xf=false;if(done){try{if(pl._p)pl._p.setVolume(Math.round(VOLM*100))}catch(e){}}
+}
 async function fallback(g,s,pl,token){
+  killGhost(pl);
   if(pl._p){try{pl._p.destroy()}catch(e){}pl._p=null}
   pl.classList.remove('out','yt');
   const pc0=pl.parentNode.querySelector('.pc');if(pc0){pc0.querySelector('.pr').hidden=true}
@@ -1268,28 +1388,43 @@ async function fallback(g,s,pl,token){
 async function play(g,s,pl){
   const token=pl._t=Math.random(),wrap=pl.parentNode,first=!wrap.classList.contains('show'),old=pl._p;
   beatStop();ambStop(wrap.closest('.layer'));lyStop(wrap.closest('.layer'));pl._amb=0;pl._gs={g,s};
-  if(first)wrap.classList.add('show');
+  killGhost(pl);let ghost=null;
+  if(!first&&old&&pl.classList.contains('yt')){let ps=-1;try{ps=old.getPlayerState()}catch(e){}if(ps===1)ghost=old}
+  if(ghost){
+    try{const f=ghost.getIframe();f.id='ytg'}catch(e){}
+    pl._ghost={p:ghost,iv:0,to:0};pl._p=null;pl._xf=true;
+  }else if(first)wrap.classList.add('show');
   else{
     pl.classList.add('out');
     if(old){let v=100;const iv=setInterval(()=>{v-=12;try{if(v>0)old.setVolume(Math.round(v*VOLM));else clearInterval(iv)}catch(e){clearInterval(iv)}},40)}
     await sleep(380);if(pl._t!==token)return;
   }
-  if(old){try{old.destroy()}catch(e){}pl._p=null}
-  pl.style.backgroundImage='none';pl.innerHTML='<div class="msg"><p>Cargando…</p></div>';
   const pc=wrap.querySelector('.pc'),pr=pc.querySelector('.pr');
-  pr.hidden=true;pl.classList.remove('yt','end');pl._id='';
+  if(!ghost){
+    if(old){try{old.destroy()}catch(e){}pl._p=null}
+    pl.style.backgroundImage='none';pl.innerHTML='<div class="msg"><p>Cargando…</p></div>';
+    pr.hidden=true;pl.classList.remove('yt','end');pl._id='';
+  }else pl.classList.remove('end');
   const id=await resolve(g,s);if(pl._t!==token)return;
   const an=id?trackAnalysis(g,s,id):prepAnalysis(g,s.n);
   if(id){
     pl.style.backgroundImage=thumb(id);
     if(NOEMBED){fallback(g,s,pl,token);return}
-    pl.innerHTML='<div id="ytp"></div>';pl.classList.remove('out');pl.classList.add('yt');pl._id=id;pr.hidden=false;
+    if(ghost)pl.insertAdjacentHTML('afterbegin','<div id="ytp"></div>');else pl.innerHTML='<div id="ytp"></div>';
+    pl.classList.remove('out');pl.classList.add('yt');pl._id=id;pr.hidden=false;
+    const startX=()=>{const G=pl._ghost;if(!G||G.iv)return;const t0=performance.now(),D=1500,v0=VOLM*100,f=pl.querySelector('#ytg');
+      if(f){f.style.transition='opacity '+D+'ms linear';f.style.opacity='0'}
+      G.iv=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/D),h=k*Math.PI/2;
+        try{G.p.setVolume(Math.round(v0*Math.cos(h)))}catch(e){}
+        try{if(pl._p&&pl._t===token)pl._p.setVolume(Math.round(v0*Math.sin(h)))}catch(e){}
+        if(k>=1)killGhost(pl,true)},60)};
+    if(ghost&&pl._ghost)pl._ghost.to=setTimeout(()=>killGhost(pl,true),9000);
     try{
       await ytApi();if(pl._t!==token)return;
       pl._p=new YT.Player(pl.querySelector('#ytp'),{videoId:id,width:'100%',height:'100%',playerVars:{autoplay:1,controls:0,disablekb:1,fs:0,iv_load_policy:3,rel:0,modestbranding:1,playsinline:1},events:{
-        onReady:e=>{try{e.target.unMute();e.target.setVolume(Math.round(VOLM*100))}catch(_){}},
+        onReady:e=>{try{e.target.unMute();e.target.setVolume(ghost?0:Math.round(VOLM*100))}catch(_){}},
         onError:()=>{if(pl._t===token)fallback(g,s,pl,token)},
-        onStateChange:e=>{if(pl._t!==token)return;const st=e.data;if(st===1)applyVol();
+        onStateChange:e=>{if(pl._t!==token)return;const st=e.data;if(st===1&&ghost)startX();else if(st===1)applyVol();
           pc.querySelector('[data-a=pp]').classList.toggle('pa',st===1);pl.classList.toggle('end',st===0);if(st===1){beatStart('yt',g,an,pl._p);if(!LIVE.on)Promise.resolve(an).then(a=>{if(!(a&&a.full)&&pl._t===token)note('Activa «Sincronizar en directo» en ajustes para que el beat siga la canción')});if(!pl._amb){pl._amb=1;ambLive(wrap.closest('.layer'),pl,id);lyStart(wrap.closest('.layer'),pl,g,s)}}else if(st===0||st===2)beatStop();
           if(st===0&&AUTO.on&&pl._next)pl._next()}
       }});
@@ -1299,7 +1434,11 @@ async function play(g,s,pl){
   fallback(g,s,pl,token);
 }
 /* Modo ?admin: busca el vídeo más visto de cada canción y te da el bloque PIN listo para pegar */
-if(ADMIN){const b=$('key');b.hidden=false;b.onclick=async()=>{
+if(ADMIN){const lb=document.createElement('button');lb.textContent='Copiar correcciones de letra';lb.style.cssText='position:fixed;left:12px;bottom:12px;z-index:99;padding:8px 12px;border-radius:10px;border:0;font:600 12px system-ui;cursor:pointer';
+  lb.onclick=()=>{const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('jd_ls|')){const v=JSON.parse(localStorage.getItem(k)||'null');if(v)o[k.slice(6)]=v}}}catch(e){}
+    const ta=document.createElement('textarea');ta.style.cssText='position:fixed;left:12px;right:12px;bottom:56px;height:180px;z-index:99;font:12px monospace';ta.value='const SYNC='+JSON.stringify(o,null,1)+';';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}};
+  document.body.appendChild(lb);
+  const b=$('key');b.hidden=false;b.onclick=async()=>{
   if(!YT_KEY&&!LS.get('jd_key')){const k=prompt('Clave de YouTube Data API v3:');if(!k)return;LS.set('jd_key',k.trim())}
   const out={};b.disabled=true;
   for(const g of DB)for(const a of g.al)for(const s of a.s){
