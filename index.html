@@ -270,9 +270,10 @@ body:has(.layer.fs.idle) .np,body:has(.layer.fs.idle) .npp{opacity:0;pointer-eve
 #bgp.on{opacity:1}
 #bgp::after{content:"";position:absolute;inset:0;background:#0006}
 #bgpi{position:absolute;inset:-6rem;background-size:cover;background-position:center;filter:blur(2.5rem) saturate(1.3);transform:scale(1.1)}
-#bgp .player,#bgp .player.yt{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;box-shadow:none;background:none;overflow:hidden;opacity:0;transition:opacity 1.4s;filter:blur(var(--bbl,10px));transform:scale(1.1)}
+#bgp .player,#bgp .player.yt{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;box-shadow:none;background:none;overflow:hidden;opacity:0;transition:opacity 1.4s}
+#bgpb{position:absolute;inset:-3rem;backdrop-filter:blur(var(--bbl,10px));-webkit-backdrop-filter:blur(var(--bbl,10px))}/* el desenfoque va en una capa del tamaño de la pantalla (no sobre el iframe gigante, que en móvil se dibujaba cortado) */
 #bgp.v .player{opacity:1}
-#bgp .player iframe{position:absolute!important;left:50%!important;top:50%!important;width:max(100vw,177.78vh)!important;height:max(56.25vw,100vh)!important;transform:translate(-50%,-50%)!important;pointer-events:none}
+#bgp .player iframe{position:absolute!important;left:50%!important;top:50%!important;width:max(100vw,177.78vh)!important;height:max(56.25vw,100vh)!important;transform:translate(-50%,-50%)!important;pointer-events:none;border:0}
 .np .npa{flex:none;width:2.2rem;height:2.2rem;display:grid;place-items:center;border-radius:50%;background:#ffffff26;transition:background .25s,transform .2s}
 .np .npa:hover{background:#ffffff3d}.np .npa:active{transform:scale(.92)}
 .np .npa svg{fill:currentColor;stroke:none}
@@ -310,12 +311,12 @@ body:has(.layer.fs.idle) .np,body:has(.layer.fs.idle) .npp{opacity:0;pointer-eve
   <button class="sr" data-a="lyr" role="switch" aria-checked="true"><span><b>Letra</b></span><i class="sw"></i></button>
   <button class="sr" data-a="auto" role="switch" aria-checked="false"><span><b>Auto</b></span><i class="sw"></i></button>
   <div class="ql" role="group" aria-label="Calidad del vídeo"><b>Calidad del vídeo</b><div><button data-a="q" data-q="720">720p</button><button data-a="q" data-q="1080">1080p</button><button data-a="q" data-q="1440">1440p</button><button data-a="q" data-q="2160">4K</button></div></div>
-  <div class="bbq"><b>Desenfoque del fondo</b><div class="bbw"><input class="sk" id="bbr" type="range" min="0" max="40" value="10" aria-label="Desenfoque del fondo"><output id="bbo">10 px</output></div></div>
+  <div class="bbq"><b>Desenfoque del fondo</b><div class="bbw"><input class="sk" id="bbr" type="range" min="0" max="100" value="25" aria-label="Desenfoque del fondo"><output id="bbo">25 %</output></div></div>
 </div>
 
 
 <div class="np idle" id="np"><button class="npa" id="npa" aria-label="Reproducir o pausar" title="Reproducir / pausar"><svg viewBox="0 0 24 24"><path id="npai" d="M8 5v14l11-7z"/></svg></button><button class="npt" id="npt" title="Ir a la canción"><span class="npn"><b id="npb">Nada sonando</b><small id="nps"></small></span></button><button class="npr" id="npr" title="Reproducción aleatoria" aria-label="Aleatorio" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button><button class="npq" id="npq" title="Cola" aria-label="Cola"><svg viewBox="0 0 24 24"><path d="M4 6h12M4 12h12M4 18h7M17 14l5 3-5 3z"/></svg></button></div>
-<div id="bgp" class="pwrap"><div id="bgpi"></div><div class="player" id="bgpl"></div><div class="pc"><div class="pr" hidden><button class="pb" data-a="pp"></button></div></div></div>
+<div id="bgp"><div id="bgpi"></div><div class="player" id="bgpl"></div><div id="bgpb"></div><div class="pc"><div class="pr" hidden><button class="pb" data-a="pp"></button></div></div></div>
 <div class="npp" id="npp" role="dialog" aria-label="Cola"><div class="nph"><span class="k" id="nph">Cola</span><span><button id="npg">Siguiente ›</button><button id="npz" title="Detener y volver a las previsualizaciones" aria-label="Detener">■</button></span></div><input class="nps" id="npi" type="search" placeholder="Buscar canciones para añadir a la cola" autocomplete="off" aria-label="Buscar canciones"><div id="npl"></div></div>
 
 <script>if("serviceWorker"in navigator&&/^https?:/.test(location.protocol))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
@@ -1722,7 +1723,7 @@ async function play(g,s,pl){
         onReady:e=>{try{e.target.unMute();e.target.setVolume(ghost?0:Math.round(VOLM*100))}catch(_){}try{if(HAND&&!pl._bg&&HAND.k===g.n+'|'+s.n&&Date.now()<HAND.u){e.target.seekTo(HAND.t,true);HAND=null}}catch(_){}},
         onError:()=>{if(pl._t===token)fallback(g,s,pl,token)},
         onStateChange:e=>{if(pl._t!==token)return;const st=e.data;if(st===1&&!pl._bg&&BGA.on)bgStop();if(st===1&&pl._bg)$('bgp').classList.add('v');if(st===1&&ghost)startX();else if(st===1)applyVol();
-          pc.querySelector('[data-a=pp]').classList.toggle('pa',st===1);pl.classList.toggle('end',st===0);if(st===1){beatStart('yt',g,an,pl._p);if(!LIVE.on)Promise.resolve(an).then(a=>{if(!(a&&a.full)&&pl._t===token)note('Activa «Sincronizar en directo» en ajustes para que el beat siga la canción')});if(!pl._amb){pl._amb=1;if(!pl._bg){ambLive(wrap.closest('.layer'),pl,id);lyStart(wrap.closest('.layer'),pl,g,s)}}}else if(st===0||st===2)beatStop();
+          pc.querySelector('[data-a=pp]').classList.toggle('pa',st===1);pl.classList.toggle('end',st===0);if(st===1){beatStart('yt',g,an,pl._p);if(!pl._amb){pl._amb=1;if(!pl._bg){ambLive(wrap.closest('.layer'),pl,id);lyStart(wrap.closest('.layer'),pl,g,s)}}}else if(st===0||st===2)beatStop();
           if(st===0&&(AUTO.on||SH.on||pl._bg)&&pl._next)pl._next()}
       }});
     }catch(e){fallback(g,s,pl,token)}
@@ -1785,8 +1786,8 @@ $('npa').onclick=e=>{e.stopPropagation();npToggle()};
 setInterval(npIcon,400);
 $('npi').oninput=()=>{npp._sig='';npList()};
 $('npz').onclick=()=>{if(BGA.on)bgStop();BGA.pu=false;try{au.pause()}catch(e){}npRender();setTimeout(npIcon,100)};
-const BBR=$('bbr'),BBO=$('bbo');let BBL=LS.get('jd_bgb');BBL=BBL===null||BBL===''?10:+BBL;
-const setBBL=v=>{BBL=Math.max(0,Math.min(40,+v||0));LS.set('jd_bgb',String(BBL));BBR.value=BBL;BBO.textContent=BBL+' px';BBR.style.setProperty('--p',BBL/40*100+'%');$('bgp').style.setProperty('--bbl',BBL+'px')};
+const BBR=$('bbr'),BBO=$('bbo');let BBL=LS.get('jd_bgp');BBL=BBL===null||BBL===''?25:+BBL;/* porcentaje: 0 % = nítido, 100 % = máximo desenfoque (40 px) */
+const setBBL=v=>{BBL=Math.max(0,Math.min(100,Math.round(+v)||0));LS.set('jd_bgp',String(BBL));BBR.value=BBL;BBO.textContent=BBL+' %';BBR.style.setProperty('--p',BBL+'%');$('bgp').style.setProperty('--bbl',(BBL*.4).toFixed(1)+'px')};
 BBR.oninput=()=>setBBL(BBR.value);setBBL(BBL);
 function npRender(){
   const c=curNow();npb.textContent=c?c.s.n:'Nada sonando';nps.textContent=c?c.g.n+' · '+c.a.t:'';
