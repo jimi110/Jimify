@@ -1,0 +1,3 @@
+numpy
+yt-dlp
+faster-whisper
