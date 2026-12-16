@@ -138,10 +138,12 @@ def lrc_parse(t):
 def lrclib(group, song, dur):
     name = song.split(" (")[0].replace("[", "").replace("]", "")
     cands = []
-    for q in ("track_name=%s&artist_name=%s" % (urllib.parse.quote(name), urllib.parse.quote(group)), "q=" + urllib.parse.quote(group + " " + name)):
+    for q in ("track_name=%s&artist_name=%s" % (urllib.parse.quote(name), urllib.parse.quote(group)), "q=" + urllib.parse.quote(group + " " + name), "q=" + urllib.parse.quote(name)):
         try:
             r = http_json("https://lrclib.net/api/search?" + q)
             if isinstance(r, list):
+                for x in r:
+                    x["_q3"] = q == "q=" + urllib.parse.quote(name)
                 cands += r
         except Exception:
             pass
@@ -157,7 +159,9 @@ def lrclib(group, song, dur):
     nz = lambda z: re.sub(r"[^a-z0-9가-힣ぁ-んァ-ン一-龥]", "", str(z or "").lower())
     ga = nz(group)
     f = [x for x in c if nz(x.get("artistName")) and (nz(x.get("artistName")) in ga or ga in nz(x.get("artistName")))]
-    pool = f or c
+    pool = f or [x for x in c if not x.get("_q3") or (dur and abs((x.get("duration") or 0) - dur) <= 4)]
+    if not pool:
+        return None
     df = lambda x: abs((x.get("duration") or 0) - dur) if dur else 0
     pool.sort(key=lambda x: (0 if x.get("syncedLyrics") else 1, df(x)))
     best = pool[0]
@@ -475,12 +479,40 @@ def transcribe(model, path, lines, lang=None):
     segs, info = model.transcribe(path, language=lang, word_timestamps=True, beam_size=5, vad_filter=False,
                                   condition_on_previous_text=False, initial_prompt=prompt)
     words = []
+    halluc = re.compile(r"(subt[ií]tulos|amara\.org|gracias por ver|thanks for watching|suscr[ií]be|subscribe|sottotitoli|字幕|ご視聴)", re.I)
     for sg in segs:
+        if (getattr(sg, "no_speech_prob", 0) or 0) > 0.7 and (getattr(sg, "avg_logprob", 0) or 0) < -0.8:
+            continue
+        if (getattr(sg, "avg_logprob", 0) or 0) < -1.5 or halluc.search(sg.text or ""):
+            continue
         for w in (sg.words or []):
             t = (w.word or "").strip()
             if t:
                 words.append((float(w.start), float(w.end), t))
     return words, getattr(info, "language", lang)
+
+def asr_lines(words, maxw=9, gap=0.9):
+    """Sin letra en LRCLIB: la propia transcripción de Whisper hace de letra (con los tiempos reales de cada palabra)."""
+    groups, cur = [], []
+    for w in words:
+        if cur and (w[0] - cur[-1][1] > gap or len(cur) >= maxw):
+            groups.append(cur)
+            cur = []
+        cur.append(w)
+    if cur:
+        groups.append(cur)
+    out = []
+    for ln in groups:
+        cs = []
+        for s, e, t in ln:
+            n = max(1, len(t))
+            cs += [s + (e - s) * z / n for z in range(n)]
+        t0 = cs[0]
+        out.append([round(t0, 2), " ".join(t for _, _, t in ln), [max(0, int(round((c - t0) * 100))) for c in cs], round(ln[-1][1], 2)])
+    for z in range(1, len(out)):
+        if out[z - 1][3] > out[z][0]:
+            out[z - 1][3] = out[z][0]
+    return out
 
 # ───────────────────────── principal ─────────────────────────
 def main():
@@ -493,6 +525,7 @@ def main():
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--force", action="store_true", help="rehacer también lo ya guardado")
     ap.add_argument("--no-lyrics", action="store_true")
+    ap.add_argument("--no-asr", action="store_true", help="si LRCLIB no tiene la letra, NO usar la transcripción de Whisper como letra")
     ap.add_argument("--no-audio", action="store_true")
     ap.add_argument("--no-colors", action="store_true")
     ap.add_argument("--cookies-from-browser", default=None, help="chrome, firefox, edge… (si YouTube pide iniciar sesión)")
@@ -547,7 +580,7 @@ def main():
             if a.limit and done >= a.limit:
                 break
             old = idx["songs"].get(key)
-            need_l = not a.no_lyrics and (a.force or not old or "l" not in old and not old.get("nl"))
+            need_l = not a.no_lyrics and (a.force or not old or ("l" not in old and (not old.get("nl") or (not a.no_asr and not old.get("at")))))
             need_a = not a.no_audio and (a.force or not old or "a" not in old)
             need_c = not a.no_colors and (a.force or not old or "c" not in old)
             if not (need_l or need_a or need_c):
@@ -564,8 +597,8 @@ def main():
                 ent["id"], ent["d"] = vid, round(dur, 2)
                 if need_l:
                     L = lrclib(s["g"], s["s"], dur)
+                    res, words, lang = None, None, None
                     if not L:
-                        ent["nl"] = 1
                         print("    · LRCLIB no tiene letra")
                     else:
                         words, lang = transcribe(model, path, [x for _, x in L["lines"]], a.lang)
@@ -574,10 +607,22 @@ def main():
                         if res:
                             ent["l"], ent["cov"] = res, round(cov, 2)
                             ent.pop("nl", None)
+                            ent.pop("asr", None)
                             print("    · letra alineada: %d líneas, %d %% de palabras (%s)" % (len(res), round(cov * 100), lang))
                         else:
+                            print("    · la voz no encaja con la letra (%d %%)" % round(cov * 100))
+                    if not res:
+                        ent["at"] = 1
+                        if not a.no_asr:
+                            if words is None:
+                                words, lang = transcribe(model, path, [], a.lang)
+                            al = asr_lines(words) if words else []
+                            if len(al) >= 6:
+                                ent["l"], ent["asr"] = al, 1
+                                ent.pop("nl", None)
+                                print("    · sin letra de LRCLIB: se usa lo que Whisper oye (%d líneas, %s)" % (len(al), lang))
+                        if "l" not in ent:
                             ent["nl"] = 1
-                            print("    · la voz no encaja con la letra (%d %%): se usará el método normal de la web" % round(cov * 100))
                 chunks = []
                 if need_a:
                     ap_ = audio_pack(decode_mono(path))
