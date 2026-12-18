@@ -241,48 +241,34 @@ body:has(.layer.fs) .spanel .sr{border-top-color:#ffffff30}
 @keyframes lyflick2{0%,100%{opacity:1}47%{opacity:1}48%{opacity:.5}50%{opacity:1}73%{opacity:.8}75%{opacity:1}}
 @keyframes lypop{0%{opacity:0;transform:scale(.55)}60%{opacity:1;transform:scale(1.08)}100%{transform:scale(1)}}
 @keyframes lyslide{from{opacity:0;transform:translateX(2.5rem)}}
+@keyframes lyup2{from{opacity:0;transform:translateY(.5em)}}
 @keyframes lyzoom{from{opacity:0;transform:scale(1.5);filter:blur(.4em)}}
 @keyframes lysway{0%,100%{transform:perspective(800px) rotateY(-13deg) rotateX(5deg)}50%{transform:perspective(800px) rotateY(13deg) rotateX(2deg)}}
 @keyframes lyholo{0%,90%,100%{transform:translateY(0)}92%{transform:translateX(.12em) skewX(-8deg)}94%{transform:translateX(-.1em) skewX(6deg)}96%{transform:translateY(-.04em)}}
 @keyframes lyghost{from{opacity:0;filter:blur(.5em);letter-spacing:.3em}}
 @keyframes lydrift{0%,100%{transform:translateY(0)}50%{transform:translateY(-.25em)}}
-.lyf[data-ls=neon] p,.lyf[data-ls=three] p,.lyf[data-ls=gold] p,.lyf[data-ls=karaoke] p,.lyf[data-ls=hacker] p,.lyf[data-ls=holo] p,.lyf[data-ls=ghost] p,.lyf[data-ls=pop] p,.lyf[data-ls=wave] p{-webkit-text-stroke:0}
-.lyf[data-ls=neon] i,.lyf[data-ls=three] i,.lyf[data-ls=gold] i,.lyf[data-ls=karaoke] i,.lyf[data-ls=hacker] i,.lyf[data-ls=holo] i,.lyf[data-ls=ghost] i{text-shadow:none}
+.lyf[data-ls=neon] p,.lyf[data-ls=three] p,.lyf[data-ls=gold] p,.lyf[data-ls=invert] p,.lyf[data-ls=pop] p,.lyf[data-ls=wave] p{-webkit-text-stroke:0}
+.lyf[data-ls=neon] i,.lyf[data-ls=three] i,.lyf[data-ls=gold] i,.lyf[data-ls=invert] i{text-shadow:none}
 .lyf[data-ls=three] i{text-shadow:0 .02em 0 var(--x1),0 .04em 0 var(--x1),0 .06em 0 var(--x2),0 .08em 0 var(--x2),0 .1em 0 var(--x3),0 .12em 0 var(--x3),0 .14em 0 var(--x4),0 .16em 0 var(--x4),0 .2em .12em rgba(0,0,0,.45)}
 /* neón: tubo de luz con su regleta */
 .lyf[data-ls=neon] p{font-family:'Trebuchet MS','Segoe UI',sans-serif;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
-.lyf[data-ls=neon] p.c{font-size:clamp(1.5rem,2.9vw,3.1rem);animation:lyflick 1s both,lyflick2 5s 1s infinite}
+.lyf[data-ls=neon] p.c{font-size:clamp(1.5rem,2.9vw,3.1rem);animation:lyflick .4s both,lyflick2 5s .4s infinite}
 .lyf[data-ls=neon] p.c::after{content:"";display:block;height:.11em;margin:.45em auto 0;width:78%;border-radius:1em;background:hsl(var(--a,var(--h)) 100% 70%);box-shadow:0 0 .35em hsl(var(--a,var(--h)) 100% 65%),0 0 1.1em hsl(var(--a,var(--h)) 100% 55%),0 0 2.4em hsl(var(--a,var(--h)) 100% 50%)}
 .lyf[data-ls=neon] p.n{display:none}
+/* invertido: letras enormes que muestran el vídeo en negativo (mezcla «diferencia»), como un edit */
+.lyf[data-ls=invert]{mix-blend-mode:difference}
+.lyf[data-ls=invert] p{font-family:Impact,Haettenschweiler,'Arial Black','Helvetica Neue',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.005em;line-height:.92;text-align:center}
+.lyf[data-ls=invert] p.c{font-size:clamp(3rem,9.5vw,10.5rem);color:#fff;animation:lyup2 .22s ease-out both}
+.lyf[data-ls=invert] p.n{display:none}
 /* 3D: letras con volumen que flotan girando sobre el vídeo */
 .lyf[data-ls=three]{--x1:hsl(var(--a,var(--h)) 70% 52%);--x2:hsl(var(--a,var(--h)) 70% 42%);--x3:hsl(var(--a,var(--h)) 70% 34%);--x4:hsl(var(--a,var(--h)) 70% 26%)}
 .lyf[data-ls=three] p{font-family:'Arial Black','Helvetica Neue',Impact,sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:.02em}
-.lyf[data-ls=three] p.c{font-size:clamp(1.8rem,3.6vw,3.8rem);transform-origin:50% 60%;animation:lyzoom .6s cubic-bezier(.2,.9,.2,1) both,lysway 9s ease-in-out .6s infinite;filter:drop-shadow(0 .35em .35em rgba(0,0,0,.45))}
+.lyf[data-ls=three] p.c{font-size:clamp(1.8rem,3.6vw,3.8rem);transform-origin:50% 60%;animation:lyup2 .25s ease-out both,lysway 9s ease-in-out .25s infinite;filter:drop-shadow(0 .35em .35em rgba(0,0,0,.45))}
 .lyf[data-ls=three] p.n{display:none}
 /* oro: metal con brillo que recorre las letras */
 .lyf[data-ls=gold] p{font-family:Georgia,'Times New Roman',serif;font-weight:900;text-transform:uppercase;letter-spacing:.07em}
-.lyf[data-ls=gold] p.c{font-size:clamp(1.7rem,3.3vw,3.5rem);animation:lyzoom .7s cubic-bezier(.2,.9,.2,1) both;filter:drop-shadow(0 .06em .03em rgba(70,35,0,.85)) drop-shadow(0 .3em .5em rgba(0,0,0,.5))}
+.lyf[data-ls=gold] p.c{font-size:clamp(1.7rem,3.3vw,3.5rem);animation:lyup2 .25s ease-out both;filter:drop-shadow(0 .06em .03em rgba(70,35,0,.85)) drop-shadow(0 .3em .5em rgba(0,0,0,.5))}
 .lyf[data-ls=gold] p.n{display:none}
-/* karaoke: cada palabra es una pastilla que se rellena de color mientras se canta */
-.lyf[data-ls=karaoke] p{font-family:'Segoe UI',Roboto,Arial,sans-serif;font-weight:800}
-.lyf[data-ls=karaoke] p.c{font-size:clamp(1.4rem,2.6vw,2.8rem);line-height:1.6;animation:lyup .55s cubic-bezier(.2,.9,.2,1) both}
-.lyf[data-ls=karaoke] .w{border-radius:.4em;overflow:hidden;margin:0 .05em;box-shadow:0 .3em .9em rgba(0,0,0,.35)}
-.lyf[data-ls=karaoke] i{padding:.08em 0}
-.lyf[data-ls=karaoke] p.n{opacity:.5;font-size:clamp(1rem,1.6vw,1.7rem)}
-/* hacker: terminal verde con un único cursor que va escribiendo */
-.lyf[data-ls=hacker] p{font-family:'Courier New',ui-monospace,Menlo,Consolas,monospace;font-weight:700}
-.lyf[data-ls=hacker] p.c{font-size:clamp(1.25rem,2.2vw,2.3rem);animation:none;padding:.45em .75em;background:rgba(0,12,4,.58);border:1px solid rgba(60,255,120,.35);border-radius:.4em;box-shadow:0 0 1.4em rgba(40,255,100,.18),inset 0 0 1.4em rgba(40,255,100,.08);filter:drop-shadow(0 .4em .5em rgba(0,0,0,.5))}
-.lyf[data-ls=hacker] p.c::before{content:"> ";color:#37ff7b}
-.lyf[data-ls=hacker] p.n{display:none}
-/* holograma: aberración de color, líneas de escaneo y parpadeo */
-.lyf[data-ls=holo] p{font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif;font-weight:300;text-transform:uppercase;letter-spacing:.2em}
-.lyf[data-ls=holo] p.c{position:relative;font-size:clamp(1.3rem,2.4vw,2.6rem);animation:lyin .6s both,lyholo 6s ease-in-out .6s infinite;filter:drop-shadow(0 0 .6em rgba(0,229,255,.45))}
-.lyf[data-ls=holo] p.c::after{content:"";position:absolute;inset:-.2em;background:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 1px,transparent 1px 4px);pointer-events:none}
-.lyf[data-ls=holo] p.n{display:none}
-/* fantasma: las letras se enfocan saliendo de la niebla */
-.lyf[data-ls=ghost] p{font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif;font-weight:200;letter-spacing:.06em}
-.lyf[data-ls=ghost] p.c{font-size:clamp(1.8rem,3.4vw,3.6rem);animation:lyghost 1s ease-out both,lydrift 8s ease-in-out 1s infinite;filter:drop-shadow(0 .2em .6em rgba(0,0,0,.5))}
-.lyf[data-ls=ghost] p.n{display:none}
 .lyf[data-ls=pop] p{font-weight:900;text-transform:uppercase;letter-spacing:.02em}.lyf[data-ls=pop] p.c{font-size:clamp(1.7rem,3.4vw,3.6rem);animation:lypop .45s cubic-bezier(.2,1.4,.3,1) both}.lyf[data-ls=pop] p.n{display:none}
 .lyf[data-ls=pop] i{text-shadow:0 .08em 0 #0006}
 .lyf[data-ls=wave] p{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:600}.lyf[data-ls=wave] p.c{font-size:clamp(1.6rem,2.9vw,3rem);animation:lyslide .7s cubic-bezier(.2,.8,.1,1) both}.lyf[data-ls=wave] p.n{opacity:.4}
@@ -1719,13 +1705,10 @@ const LSTY=[
  {id:'pop',n:'Arcoíris',pos:['calc(50vw - 24rem)','40vh','center','48rem'],c:(lv,cr,k,t)=>`color:${lv>0?`hsl(${((k*29+t*70)%360)|0} 95% 72%)`:'rgba(255,255,255,.26)'};transform:scale(${(1+.6*cr+(lv>0&&lv<1?.1*BEAT.pk:0)).toFixed(3)}) rotate(${(cr*(k%2?-6:6)).toFixed(1)}deg)`},
  {id:'wave',n:'Estético',pos:['calc(95vw - 36rem)','40vh','right','36rem'],c:(lv,cr,k,t)=>`color:rgba(255,255,255,${(.3+.7*lv).toFixed(3)});transform:translateY(${((-.45*cr)+(lv>0?Math.sin(t*4.5+k*.55)*.1:0)).toFixed(3)}em)`},
 
- {id:'neon',n:'Neón',pos:['calc(50vw - 24rem)','30vh','center','48rem'],c:(lv,cr,k,t)=>`color:rgba(255,255,255,${(lv*.95).toFixed(2)});-webkit-text-stroke:.025em hsl(var(--a,var(--h)) 100% ${(58+14*lv).toFixed(0)}%);text-shadow:0 0 ${(.1+.25*lv).toFixed(2)}em hsl(var(--a,var(--h)) 100% 78%/${lv.toFixed(2)}),0 0 ${(.4+.9*lv+BEAT.pk*.5).toFixed(2)}em hsl(var(--a,var(--h)) 100% 58%/${(lv*.9).toFixed(2)}),0 0 ${(1.3*lv).toFixed(2)}em hsl(var(--a,var(--h)) 100% 50%/${(lv*.7).toFixed(2)})`},
- {id:'three',n:'3D',pos:['6vw','42vh','left','min(52rem,70vw)'],c:(lv,cr)=>`color:hsl(0 0% ${(48+52*lv).toFixed(0)}%);opacity:${(.5+.5*lv).toFixed(2)};transform:translateY(${(-.07*cr).toFixed(3)}em) scale(${(1+.1*cr).toFixed(3)})`},
- {id:'gold',n:'Oro',pos:['calc(50vw - 25rem)','36vh','center','50rem'],c:(lv,cr,k,t)=>`background-image:linear-gradient(180deg,#fff8d6 0%,#f9d56a 26%,#b9801c 50%,#ffe39a 68%,#8a5808 100%);background-size:100% 240%;background-position:0 ${(50+50*Math.sin(t*1.6+k*.45)).toFixed(0)}%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;opacity:${(.3+.7*lv).toFixed(2)};transform:scale(${(1+.14*cr).toFixed(3)})`},
- {id:'karaoke',n:'Karaoke',pos:['calc(50vw - 25rem)','72vh','center','50rem'],c:lv=>{const p=(lv*100).toFixed(1);return `color:#fff;background:linear-gradient(90deg,hsl(var(--a,var(--h)) 92% 56%) ${p}%,rgba(10,10,22,.62) ${p}%)`}},
- {id:'hacker',n:'Hacker',pos:['5vw','64vh','left','min(46rem,72vw)'],c:(lv,cr,k,t,n,cu)=>`opacity:${lv>0?1:0};color:#7dff9a;text-shadow:0 0 .4em #2dff6e99;${k===cu?`border-right:.14em solid rgba(125,255,154,${(Math.floor(t*2.4)%2)?1:.12});margin-right:-.14em`:''}`},
- {id:'holo',n:'Holograma',pos:['6vw','20vh','left','min(46rem,70vw)'],c:(lv,cr,k,t)=>{const j=.03+BEAT.pk*.05+cr*.02;return `color:rgba(255,255,255,${(.1+.9*lv).toFixed(2)});text-shadow:${(-j).toFixed(3)}em 0 0 rgba(255,40,214,${(.85*lv).toFixed(2)}),${j.toFixed(3)}em 0 0 rgba(0,229,255,${(.85*lv).toFixed(2)})`}},
- {id:'ghost',n:'Fantasma',pos:['calc(50vw - 25rem)','60vh','center','50rem'],c:lv=>`color:#fff;opacity:${(.12+.88*lv).toFixed(2)};filter:${lv<1?`blur(${((1-lv)*.22).toFixed(3)}em)`:'none'};transform:translateY(${((1-lv)*.3).toFixed(3)}em);text-shadow:0 0 ${(.2+.7*lv).toFixed(2)}em rgba(255,255,255,${(.5*lv).toFixed(2)})`}
+ {id:'gold',n:'Oro',pos:['calc(50vw - 25rem)','36vh','center','50rem'],c:(lv,cr,k,t)=>`background-image:linear-gradient(180deg,#fff8d6 0%,#f9d56a 26%,#b9801c 50%,#ffe39a 68%,#8a5808 100%);background-size:100% 240%;background-position:0 ${(50+50*Math.sin(t*1.6+k*.45)).toFixed(0)}%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;opacity:${(.6+.4*lv).toFixed(2)};transform:scale(${(1+.14*cr).toFixed(3)})`},
+ {id:'invert',n:'Invertido',pos:['5vw','24vh','center','90vw'],c:(lv,cr)=>`color:rgba(255,255,255,${lv.toFixed(2)});-webkit-text-stroke:.03em #fff;transform:scale(${(1+.05*cr).toFixed(3)})`},
+ {id:'neon',n:'Neón',pos:['calc(50vw - 24rem)','30vh','center','48rem'],c:(lv,cr,k,t)=>`color:rgba(255,255,255,${(lv*.95).toFixed(2)});-webkit-text-stroke:.025em hsl(var(--a,var(--h)) 100% ${(62+12*lv).toFixed(0)}%);text-shadow:0 0 ${(.1+.25*lv).toFixed(2)}em hsl(var(--a,var(--h)) 100% 78%/${lv.toFixed(2)}),0 0 ${(.4+.9*lv+BEAT.pk*.5).toFixed(2)}em hsl(var(--a,var(--h)) 100% 58%/${(lv*.9).toFixed(2)}),0 0 ${(1.3*lv).toFixed(2)}em hsl(var(--a,var(--h)) 100% 50%/${(lv*.7).toFixed(2)})`},
+ {id:'three',n:'3D',pos:['6vw','42vh','left','min(52rem,70vw)'],c:(lv,cr)=>`color:hsl(0 0% ${(58+42*lv).toFixed(0)}%);opacity:${(.7+.3*lv).toFixed(2)};transform:translateY(${(-.07*cr).toFixed(3)}em) scale(${(1+.1*cr).toFixed(3)})`}
 ];
 const LCP=`<button data-st title="Estilos de letra" aria-label="Estilos de letra">${lcI('M4 19 9.5 5 15 19M6.2 14h6.6M18 8v11M18 8l-2 2')}</button>`;
 async function lyStart(L,pl,g,s){
@@ -1764,7 +1747,7 @@ async function lyStart(L,pl,g,s){
   const closeP=()=>{if(op){if(op[1]-op[0]<3)P.splice(P.indexOf(op),1);else saveS();op=null}};
   /* letra flotante en pantalla completa */
   const ZN=[[56,18,'left'],[5,56,'left'],[52,62,'left'],[6,18,'left'],[30,40,'center']],W='min(34rem,40vw)';
-  let lst=+LS.get('jd_lysty2')||0;if(!(lst>=0&&lst<LSTY.length))lst=0;
+  let lst=+LS.get('jd_lysty3')||0;if(!(lst>=0&&lst<LSTY.length))lst=0;
   const sb=fc.querySelector('[data-st]'),sbl=()=>{sb.title='Estilo de letra: '+LSTY[lst].n+' (pulsa para cambiar)';sb.setAttribute('aria-label',sb.title)};sbl();
   const place=()=>{const S=LSTY[lst];f.dataset.ls=S.id;
     if(S.pos){fb.style.width=S.pos[3];fb.style.left=S.pos[0];fb.style.top=S.pos[1];fb.style.textAlign=S.pos[2]}
@@ -1827,7 +1810,7 @@ async function lyStart(L,pl,g,s){
     else if(b.dataset.o){L._nudge=Math.round((L._nudge+(+b.dataset.o)*.5)*10)/10;saveS();redo()}};
   inn.onclick=e=>{const p=e.target.closest('p');if(p)try{pl._p.seekTo(ln[+p.dataset.i].t-(tlOf(est)-est),true)}catch(_){}};
   w.querySelector('.lyo').onclick=e=>{const b=e.target.closest('button');if(b)adj(b)};
-  fc.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.st!==undefined){lst=(lst+1)%LSTY.length;LS.set('jd_lysty2',String(lst));sbl();place();oc=-2;note('Estilo de letra: '+LSTY[lst].n,1500)}else adj(b)};
+  fc.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.st!==undefined){lst=(lst+1)%LSTY.length;LS.set('jd_lysty3',String(lst));sbl();place();oc=-2;note('Estilo de letra: '+LSTY[lst].n,1500)}else adj(b)};
 }
 /* ===== alineado por TEXTO: cada línea de la letra se empareja con el subtítulo del videoclip que dice lo mismo =====
    Así los intros, los diálogos y los silencios del vídeo no descuadran la letra: la letra solo avanza donde los subtítulos dicen lo que ella dice.
