@@ -340,16 +340,12 @@ body.simple #sbg{display:block}
 #sbg::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%,transparent 40%,rgba(0,0,0,.55))}
 @keyframes sbgm{0%{transform:translate3d(-3%,-2%,0) rotate(0deg) scale(1)}50%{transform:translate3d(3%,2%,0) rotate(6deg) scale(1.1)}100%{transform:translate3d(-2%,3%,0) rotate(-5deg) scale(1.04)}}
 /* listas (Favoritas / Escuchadas recientemente) */
-.lbt{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:0 0 1rem}
-.lbp{display:flex;align-items:center;gap:.45rem;height:2.4rem;padding:0 1rem;border:1px solid #ffffff2e;border-radius:1.2rem;background:#ffffff14;color:#fff;font:inherit;font-size:.8rem;font-weight:600;cursor:pointer;transition:background .2s,transform .15s}
-.lbp svg{width:.9rem;height:.9rem;fill:currentColor}.lbp:hover{background:#ffffff2e}.lbp:active{transform:scale(.95)}.lbp.lbd{color:#ffb4b4}
-.lbs{flex:1;min-width:9rem;height:2.4rem;padding:0 1rem;border:1px solid #ffffff26;border-radius:1.2rem;background:#00000040;color:#fff;font:inherit;font-size:.82rem;outline:0}.lbs:focus{border-color:#ffffff66}
-.lbl{display:flex;flex-direction:column;gap:.3rem}
-.lbr{display:flex;align-items:center;gap:.3rem}
-.lbn{flex:none;width:1.7rem;text-align:right;font-size:.7rem;opacity:.45}
-.lbm{flex:1;min-width:0;display:flex;align-items:center;gap:.8rem;padding:.45rem .6rem;border:0;border-radius:.9rem;background:#ffffff0d;color:#fff;font:inherit;text-align:left;cursor:pointer;transition:background .2s}
-.lbm:hover{background:#ffffff1f}.lbm i{flex:none;width:3rem;height:3rem;border-radius:.6rem;background:#222 center/cover}
-.lbm span{min-width:0;display:flex;flex-direction:column}.lbm b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.lbm small{opacity:.6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.72rem}
+.lbhd{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 .9rem;min-height:2.3rem}
+.lbc{opacity:.6;font-size:.8rem}
+.lbpl{display:flex;align-items:center;gap:.45rem;height:2.3rem;padding:0 1rem;border:1px solid #ffffff2e;border-radius:1.15rem;background:#ffffff14;color:#fff;font:inherit;font-size:.78rem;font-weight:600;cursor:pointer;transition:background .2s,transform .15s}
+.lbpl svg{width:.85rem;height:.85rem;fill:currentColor}.lbpl:hover{background:#ffffff2e}.lbpl:active{transform:scale(.95)}
+.lbl{display:flex;flex-direction:column;gap:.1rem}.lbl .sro:hover{background:#ffffff14}
+.lbx{display:block;margin:1.6rem auto 0;background:none;border:0;color:#ffffff80;font:inherit;font-size:.72rem;text-decoration:underline;cursor:pointer}.lbx:hover{color:#fff}
 .lbh,.lbq{flex:none;width:2.3rem;height:2.3rem;border:0;border-radius:50%;background:transparent;color:#ffffffa8;display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s,transform .15s}
 .lbh:hover,.lbq:hover{background:#ffffff1f;color:#fff}.lbh:active,.lbq:active{transform:scale(.85)}
 .lbh svg,.lbq svg{width:1.1rem;height:1.1rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.lbh.on{color:#ff5c7a}.lbh.on svg{fill:#ff5c7a}
@@ -2136,7 +2132,21 @@ function entDes(r){
     if(i>=0)return{g,a,s:a.s[i],i};
     const f=ALLS.find(z=>z.g===g&&z.s.n===r[3]);return f?{g:f.g,a:f.a,s:f.s,i:f.i}:null}catch(e){return null}}
 (function libLoad(){for(const k of['fav','rec']){try{const r=JSON.parse(LS.get(LIBK[k])||'[]');LIBS[k]=(Array.isArray(r)?r:[]).map(entDes).filter(Boolean).slice(0,k==='rec'?RECMAX:500)}catch(e){}}})();
-const libSave=k=>LS.set(LIBK[k],JSON.stringify(LIBS[k].map(entSer)));
+/* copia de seguridad en IndexedDB (por si el navegador vacía localStorage) */
+const IDBK={db:null,open(){if(this.db)return this.db;return this.db=new Promise(res=>{try{if(typeof indexedDB==='undefined')return res(null);const r=indexedDB.open('jimidance',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);r.onblocked=()=>res(null)}catch(e){res(null)}})},
+  async get(k){const db=await this.open();if(!db)return null;return new Promise(res=>{try{const q=db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)}catch(e){res(null)}})},
+  async set(k,v){const db=await this.open();if(!db)return false;return new Promise(res=>{try{const t=db.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>res(true);t.onerror=()=>res(false);t.onabort=()=>res(false)}catch(e){res(false)}})}};
+const libSave=k=>{let j='[]';try{j=JSON.stringify(LIBS[k].map(x=>{try{return entSer(x)}catch(e){return null}}).filter(Boolean))}catch(e){}LS.set(LIBK[k],j);IDBK.set(LIBK[k],j)};
+/* si localStorage estaba vacío pero la copia existe, se recupera; y se pide almacenamiento persistente */
+(async function libRestore(){try{
+  for(const k of['fav','rec']){
+    if(LIBS[k].length){IDBK.set(LIBK[k],LS.get(LIBK[k])||'[]');continue}
+    const j=await IDBK.get(LIBK[k]);if(!j)continue;
+    const l=(JSON.parse(j)||[]).map(entDes).filter(Boolean);if(l.length){LIBS[k]=l;LS.set(LIBK[k],j);if(VGUP)VGUP()}}
+}catch(e){}})();
+document.addEventListener('pointerdown',()=>{try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}},{once:true,capture:true});
+addEventListener('pagehide',()=>{libSave('fav');libSave('rec')});document.addEventListener('visibilitychange',()=>{if(document.hidden){libSave('fav');libSave('rec')}});
+try{localStorage.setItem('jd_t','1');localStorage.removeItem('jd_t')}catch(e){setTimeout(()=>note('Tu navegador no deja guardar datos (¿modo privado?): Favoritas y Recientes se perderán al cerrar la app',9000),2500)}
 const isFav=x=>!!x&&LIBS.fav.some(y=>same(y,x));
 let VGUP=null;/* se rellena cuando hay una lista abierta, para refrescarla */
 function favToggle(x){
@@ -2165,23 +2175,21 @@ function libAll(list,shuffle){
   if(shuffle)l.sort(()=>Math.random()-.5);
   PLM.list=l;PLM.on=l.length>1;while(stack.length)closeTop(true);playEntry(l[0]);note(shuffle?'Reproduciendo en aleatorio':'Reproduciendo todo',2200)}
 function openList(g,el,soft){
-  const rec=g.vg==='rec',title=rec?'Escuchadas recientemente':'Favoritas',ICON={fav:'<svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>',rec:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'};
+  const rec=g.vg==='rec',title=rec?'Escuchadas recientemente':'Favoritas',
+    ICON={fav:'<svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>',rec:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'},
+    HEART='<svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
   layer(el,g.h,box=>{
-    box.innerHTML=`<span class="k">Mi biblioteca</span><h2>${title}</h2>
-      <div class="lbt"><button class="lbp" data-a="all"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Reproducir todo</button><button class="lbp" data-a="shuf"><svg viewBox="0 0 24 24"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Aleatorio</button>${rec?'<button class="lbp lbd" data-a="clr">Borrar historial</button>':''}<input class="lbs" type="search" placeholder="Buscar en ${rec?'recientes':'favoritas'}" autocomplete="off" aria-label="Buscar en la lista"></div><div class="lbl"></div>`;
-    const lb=box.querySelector('.lbl'),inp=box.querySelector('.lbs');
-    const draw=()=>{const q=nz(inp.value),all=LIBS[g.vg],list=q?all.filter(x=>nz(x.s.n+' '+x.g.n+' '+x.a.t).includes(q)):all;
-      if(!list.length){lb.innerHTML=`<div class="lbe">${ICON[g.vg]}<div>${all.length?'Nada con esas letras':(rec?'Aquí aparecerán las últimas 100 canciones que escuches, de la más reciente a la más antigua.':'Todavía no tienes favoritas.<br>Pulsa el corazón ♥ del reproductor de arriba mientras suena una canción.')}</div></div>`;return}
-      lb.innerHTML=list.map((x,i)=>`<div class="lbr" data-i="${i}"><span class="lbn">${i+1}</span><button class="lbm"><i style="background-image:${covS(x.g,x.a,x.s).replace(/"/g,'&quot;')}"></i><span><b>${esc(x.s.n)}</b><small>${esc(x.g.n)}${x.yt?' · YouTube':' · '+esc(x.a.t)}</small></span></button><button class="lbh${isFav(x)?' on':''}" aria-label="Favorita" title="Favorita"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button><button class="lbq" aria-label="Reproducir a continuación" title="Reproducir a continuación"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>`).join('');
-      lb._list=list};
-    draw();inp.addEventListener('input',draw);
-    lb.addEventListener('click',e=>{const r=e.target.closest('.lbr');if(!r)return;const x=lb._list[+r.dataset.i];if(!x)return;
-      if(e.target.closest('.lbh')){favToggle(x);return}
-      if(e.target.closest('.lbq')){const k=playNext(x);note(k==='now'?'Suena ahora: '+x.s.n:'Suena a continuación: '+x.s.n,2200);return}
-      libPlay(x,lb._list)});
-    box.querySelector('.lbt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-      if(b.dataset.a==='all')libAll(LIBS[g.vg],false);else if(b.dataset.a==='shuf')libAll(LIBS[g.vg],true);
-      else if(b.dataset.a==='clr'&&LIBS.rec.length&&confirmClear()){LIBS.rec=[];libSave('rec');draw()}});
+    box.innerHTML=`<span class="k">Mi biblioteca</span><h2>${title}</h2><div class="lbhd"><span class="lbc"></span><button class="lbpl"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Reproducir todo</button></div><div class="lbl"></div>${rec?'<button class="lbx">Borrar historial</button>':''}`;
+    const lb=box.querySelector('.lbl'),cnt=box.querySelector('.lbc'),pb=box.querySelector('.lbpl'),cl=box.querySelector('.lbx');
+    const draw=()=>{const list=LIBS[g.vg].slice();lb._list=list;
+      cnt.textContent=list.length?`${list.length} ${list.length===1?'canción':'canciones'}`:'';pb.style.display=list.length?'':'none';if(cl)cl.style.display=list.length?'':'none';
+      if(!list.length){lb.innerHTML=`<div class="lbe">${ICON[g.vg]}<div>${rec?'Aquí aparecerán las últimas 100 canciones que escuches, de la más reciente a la más antigua.':'Todavía no tienes favoritas.<br>Pulsa el corazón ♥ del reproductor mientras suena una canción.'}</div></div>`;return}
+      lb.innerHTML=list.map((x,i)=>`<div class="srw"><button class="sro s" data-i="${i}"><i style="background-image:${covS(x.g,x.a,x.s).replace(/"/g,'&quot;')}"></i><span><b>${esc(x.s.n)}</b><small>${esc(x.g.n)}${x.yt?' · YouTube':' · '+esc(x.a.t)}</small></span></button><button class="lbh${isFav(x)?' on':''}" data-i="${i}" aria-label="Favorita" title="Favorita">${HEART}</button></div>`).join('')};
+    draw();
+    lb.addEventListener('click',e=>{const h=e.target.closest('.lbh');if(h){const x=lb._list[+h.dataset.i];if(x)favToggle(x);return}
+      const r=e.target.closest('.sro');if(!r)return;const x=lb._list[+r.dataset.i];if(x)libPlay(x,lb._list)});
+    pb.onclick=()=>libAll(LIBS[g.vg],false);
+    if(cl)cl.onclick=()=>{if(LIBS.rec.length&&confirmClear()){LIBS.rec=[];libSave('rec');draw()}};
     VGUP=()=>{if(box.isConnected)draw();else VGUP=null};
   },soft)}
 let _cc=0;function confirmClear(){const n=Date.now();if(n-_cc<3500){_cc=0;return true}_cc=n;note('Pulsa otra vez «Borrar historial» para confirmar',3200);return false}
