@@ -192,6 +192,7 @@ body.lock .spanel{right:4.75rem}
 .vol .mu svg{width:1.1rem;height:1.1rem}
 .vol output{flex:none;min-width:2.9em;text-align:right;font-size:.75rem;font-variant-numeric:tabular-nums;opacity:.8}
 .spanel.mute .w{display:none}
+.svv{font-style:normal;font-size:.8rem;opacity:.7;white-space:nowrap}
 .sr{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;padding:.85rem 0;border:0;border-top:1px solid #ffffff1f;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .sr b{display:block;font-size:.9rem;letter-spacing:-.01em;transition:color .25s}
 .sr small{display:block;margin-top:.15rem;font-size:.7rem;opacity:.6;letter-spacing:.02em}
@@ -330,6 +331,7 @@ body.simple #g,body.simple #bg{display:none}
 #bgL{position:fixed;inset:0;z-index:3;pointer-events:none;display:none}
 body.simple #bgL{display:block}
 #bgL .lyw,#bgL .lfc{display:none!important}
+#bgL .lb2{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #bgL.fs .lyf:not([hidden]){display:block}
 #sbg{display:none;position:fixed;inset:0;z-index:0;overflow:hidden;background:#07070d}
 body.simple #sbg{display:block}
@@ -397,6 +399,7 @@ body.simple #sbg{display:block}
   <button class="sr" data-a="beat" role="switch" aria-checked="true"><span><b>Beat</b></span><i class="sw"></i></button>
   <button class="sr" data-a="amb" role="switch" aria-checked="true"><span><b>Ambient</b></span><i class="sw"></i></button>
   <button class="sr" data-a="lyr" role="switch" aria-checked="true"><span><b>Letra</b></span><i class="sw"></i></button>
+  <button class="sr" data-a="lysty"><span><b>Estilo de letra</b></span><em class="svv" id="lystv"></em></button>
   <button class="sr" data-a="simple" role="switch" aria-checked="false"><span><b>Modo simple</b></span><i class="sw"></i></button>
   <div class="ql" role="group" aria-label="Calidad del vídeo"><b>Calidad del vídeo</b><div><button data-a="q" data-q="720">720p</button><button data-a="q" data-q="1080">1080p</button><button data-a="q" data-q="1440">1440p</button><button data-a="q" data-q="2160">4K</button></div></div>
   <div class="bbq"><b>Desenfoque del fondo</b><div class="bbw"><input class="sk" id="bbr" type="range" min="0" max="100" value="25" aria-label="Desenfoque del fondo"><output id="bbo">25 %</output></div></div>
@@ -1235,7 +1238,7 @@ function fitQ(){document.querySelectorAll('.layer').forEach(L=>{const pl=L.query
 setInterval(()=>fitQ(),1200);
 addEventListener('resize',()=>fitQ());
 function setQual(q){QUAL=q;LS.set('jd_q',String(q));fitQ();syncSet()}
-function syncSet(){sp.querySelectorAll('[data-q]').forEach(b=>{b.classList.toggle('on',+b.dataset.q===QUAL);b.setAttribute('aria-pressed',+b.dataset.q===QUAL)});[['beat',BEAT.en],['fast',FAST.on],['simple',SIMPLE.on],['prv',PRV.on],['amb',AMB.on],['auto',AUTO.on],['sync',LIVE.on],['lyr',LYS.on]].forEach(([k,v])=>{const b=sp.querySelector(`[data-a=${k}]`);if(!b)return;b.classList.toggle('on',v);b.setAttribute('aria-checked',v)})}
+function syncSet(){try{const v=document.getElementById('lystv');if(v)v.textContent=LSTY[lyStyleIdx()].n}catch(e){}sp.querySelectorAll('[data-q]').forEach(b=>{b.classList.toggle('on',+b.dataset.q===QUAL);b.setAttribute('aria-pressed',+b.dataset.q===QUAL)});[['beat',BEAT.en],['fast',FAST.on],['simple',SIMPLE.on],['prv',PRV.on],['amb',AMB.on],['auto',AUTO.on],['sync',LIVE.on],['lyr',LYS.on]].forEach(([k,v])=>{const b=sp.querySelector(`[data-a=${k}]`);if(!b)return;b.classList.toggle('on',v);b.setAttribute('aria-checked',v)})}
 /* previsualización automática: apagada, la rueda y los álbumes no ponen audio ni cambian el fondo; solo se ve y se oye lo que tú pongas a sonar */
 function setSimple(on){SIMPLE.on=on;LS.set('jd_simple',on?'1':'0');document.body.classList.toggle('simple',on);syncSet();try{bgLyrics()}catch(e){}
   if(on){try{hoverOut()}catch(e){}}else{try{size()}catch(e){}if(!stack.length&&!BGA.on)try{resumeSel()}catch(e){}}}
@@ -1249,7 +1252,7 @@ function toggleSet(on){on=on===undefined?!sp.classList.contains('show'):on;sp.cl
 gear.onclick=e=>{e.stopPropagation();toggleSet()};
 sp.onclick=e=>{
   const k=e.target.closest('[data-a]');if(!k)return;const d=k.dataset.a;
-  if(d==='beat')setBeat(!BEAT.en);else if(d==='amb')setAmb(!AMB.on);else if(d==='auto')setAuto(!AUTO.on);else if(d==='prv')setPrv(!PRV.on);else if(d==='simple')setSimple(!SIMPLE.on);else if(d==='fast'){FAST.on=!FAST.on;LS.set('jd_fast',FAST.on?'1':'0');syncSet()}else if(d==='lyr')setLyr(!LYS.on);
+  if(d==='beat')setBeat(!BEAT.en);else if(d==='amb')setAmb(!AMB.on);else if(d==='auto')setAuto(!AUTO.on);else if(d==='prv')setPrv(!PRV.on);else if(d==='simple')setSimple(!SIMPLE.on);else if(d==='fast'){FAST.on=!FAST.on;LS.set('jd_fast',FAST.on?'1':'0');syncSet()}else if(d==='lyr')setLyr(!LYS.on);else if(d==='lysty')setLyStyle((lyStyleIdx()+1)%LSTY.length);
   else if(d==='sync'){if(LIVE.on){liveStop();LS.set('jd_sync','0')}else{LS.set('jd_sync','1');liveStart().then(ok=>{if(!ok)LS.set('jd_sync','0')})}}
   else if(d==='q')setQual(+k.dataset.q);
   else if(d==='mute'){if(VOLM>0){lastVol=VOLM;setVol(0)}else setVol(lastVol||.25)}
@@ -1700,7 +1703,9 @@ const LSTY=[
  {id:'halo',n:'Halo',pos:['calc(50vw - 25rem)','38vh','center','50rem'],c:(lv,cr,k,t)=>`color:rgba(255,255,255,${(.55+.45*lv).toFixed(2)});text-shadow:0 0 ${(.3+.5*lv+BEAT.pk*.4).toFixed(2)}em hsl(var(--a,var(--h)) 100% 72%/${(.45+.4*lv).toFixed(2)}),0 0 ${(.9+1.1*lv).toFixed(2)}em hsl(var(--a,var(--h)) 100% 60%/${(.3+.3*lv).toFixed(2)})`}
 ];
 /* subtítulos también sobre el vídeo de fondo de la pantalla principal (solo en modo simple y si las letras están activadas) */
-const bgLinit=()=>{const L=document.getElementById('bgL');if(L&&!L.firstChild)L.innerHTML='<div class="lyw" hidden><div class="ly"><div class="ly-in"></div></div><div class="lyo">'+LCB+'</div></div><div class="lyf" hidden><div class="lb2"></div></div><div class="lfc">'+LCB+LCP+'</div>'};
+const bgLinit=()=>{const L=document.getElementById('bgL');if(L&&!L.firstChild){L.addEventListener('click',e=>{if(e.target.closest('.lb2'))setLyStyle((lyStyleIdx()+1)%LSTY.length)});L.innerHTML='<div class="lyw" hidden><div class="ly"><div class="ly-in"></div></div><div class="lyo">'+LCB+'</div></div><div class="lyf" hidden><div class="lb2"></div></div><div class="lfc">'+LCB+LCP+'</div>'}};
+function lyStyleIdx(){const i=+LS.get('jd_lysty3')||0;return i>=0&&i<LSTY.length?i:0}
+function setLyStyle(i){LS.set('jd_lysty3',String(i));document.querySelectorAll('.layer,#bgL').forEach(L=>{try{L._setSty&&L._setSty(i)}catch(e){}});try{syncSet()}catch(e){}note('Estilo de letra: '+LSTY[i].n,1500)}
 function bgLyrics(){
   bgLinit();const L=document.getElementById('bgL');if(!L)return;lyStop(L);
   const bp=bgPl();if(!(SIMPLE.on&&LYS.on&&BGA.on&&bp._p&&bp._cx))return;
@@ -1805,7 +1810,8 @@ async function lyStart(L,pl,g,s){
     else if(b.dataset.o){L._nudge=Math.round((L._nudge+(+b.dataset.o)*.5)*10)/10;saveS();redo()}};
   inn.onclick=e=>{const p=e.target.closest('p');if(p)try{pl._p.seekTo(ln[+p.dataset.i].t-(tlOf(est)-est),true)}catch(_){}};
   w.querySelector('.lyo').onclick=e=>{const b=e.target.closest('button');if(b)adj(b)};
-  fc.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.st!==undefined){lst=(lst+1)%LSTY.length;LS.set('jd_lysty3',String(lst));sbl();place();oc=-2;note('Estilo de letra: '+LSTY[lst].n,1500)}else adj(b)};
+  L._setSty=i=>{lst=i;sbl();place();oc=-2};
+  fc.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.st!==undefined){setLyStyle((lst+1)%LSTY.length)}else adj(b)};
 }
 /* ===== alineado por TEXTO: cada línea de la letra se empareja con el subtítulo del videoclip que dice lo mismo =====
    Así los intros, los diálogos y los silencios del vídeo no descuadran la letra: la letra solo avanza donde los subtítulos dicen lo que ella dice.
