@@ -272,7 +272,7 @@ body:has(.layer.fs) .spanel .sr{border-top-color:#ffffff30}
 /* fondo del álbum sin fundido al entrar */
 .bgc.now,.bgc.now .bgl{transition:none!important}
 /* calidad elegida: el reproductor se dibuja al tamaño de esa calidad y se escala al hueco */
-.player.yt iframe{width:calc(110% * var(--k,1));height:calc(150% * var(--k,1));transform:scale(calc(1/var(--k,1)));transform-origin:0 0}
+.player.yt iframe{width:calc(110% * var(--k,1));height:calc(150% * var(--k,1));transform:scale(calc(1/var(--k,1))) translateZ(0);transform-origin:0 0;will-change:transform;backface-visibility:hidden;outline:1px solid transparent;border:0}
 .layer.fs .player.yt iframe{width:calc(max(100vw,177.78vh)*var(--k,1));height:calc(max(56.25vw,100vh)*1.4*var(--k,1))}
 .ql{padding:.85rem 0 .6rem;border-top:1px solid #ffffff1f}.ql b{display:block;font-size:.9rem;margin-bottom:.6rem}
 .ql div{display:grid;grid-template-columns:repeat(4,1fr);gap:.35rem}
@@ -282,6 +282,10 @@ body:has(.layer.fs) .spanel .sr{border-top-color:#ffffff30}
 /* ===== mini menú: ahora suena + aleatorio + cola ===== */
 .np{position:fixed;z-index:72;top:calc(env(safe-area-inset-top,0px) + 1rem);left:50%;transform:translateX(-50%);display:flex;align-items:center;height:2.875rem;width:max-content;max-width:min(31rem,calc(100vw - 16rem));padding:0 .3rem;border-radius:99px;border:1px solid #ffffff38;background:#0003;color:#fff;backdrop-filter:blur(1rem) saturate(1.5);-webkit-backdrop-filter:blur(1rem) saturate(1.5);transition:opacity .22s,background .3s}
 .np:hover{background:#0006}
+.npagua{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;clip-path:inset(0 round 99px)}
+.npagua i{position:absolute;left:0;bottom:0;height:5px;width:0;background:hsl(var(--a,var(--h)) 90% 65%/.85);transition:width .3s linear,background .5s;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='5' preserveAspectRatio='none'%3E%3Cpath d='M0 2Q6 0 12 2T24 2V5H0Z'/%3E%3C/svg%3E") 0 0/24px 5px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='5' preserveAspectRatio='none'%3E%3Cpath d='M0 2Q6 0 12 2T24 2V5H0Z'/%3E%3C/svg%3E") 0 0/24px 5px repeat-x;animation:agua 1.8s linear infinite}
+@keyframes agua{to{-webkit-mask-position:24px 0;mask-position:24px 0}}
+@media (prefers-reduced-motion:reduce){.npagua i{animation:none}}
 .np button{border:0;background:none;color:inherit;font:inherit;cursor:pointer}
 .np svg,.npp svg{width:1.1rem;height:1.1rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .npt{display:flex;align-items:center;gap:.55rem;min-width:0;flex:1;height:100%;padding:0 .6rem 0 .7rem;text-align:left;border-radius:99px}
@@ -410,7 +414,7 @@ body.simple{touch-action:manipulation}.np #nprep svg{fill:none;stroke:currentCol
 
 
 <div id="bgL" class="fs" aria-hidden="true"></div>
-<div class="np idle" id="np"><button class="npc" id="npv" aria-label="Canción anterior" title="Anterior"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM20 6v12L9.5 12z"/></svg></button><button class="npa" id="npa" aria-label="Reproducir o pausar" title="Reproducir / pausar · mantén 1 s para volver al fondo"><svg viewBox="0 0 24 24"><path id="npai" d="M8 5v14l11-7z"/></svg></button><button class="npc" id="npx" aria-label="Siguiente canción" title="Siguiente"><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM4 6l10.5 6L4 18z"/></svg></button><button class="npt" id="npt" title="Ir a la canción"><span class="npn"><b id="npb">Nada sonando</b><small id="nps"></small></span></button><button class="npc npf" id="npf" aria-label="Añadir a Favoritas" aria-pressed="false" title="Añadir a Favoritas"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button><button class="npc npf" id="nprep" aria-label="Repetir esta canción" aria-pressed="false" title="Repetir esta canción"><svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3"/></svg></button><button class="npr" id="npr" title="Reproducción aleatoria" aria-label="Aleatorio" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button><button class="npq" id="npq" title="Cola" aria-label="Cola"><svg viewBox="0 0 24 24"><path d="M4 6h12M4 12h12M4 18h7M17 14l5 3-5 3z"/></svg></button></div>
+<div class="np idle" id="np"><div class="npagua" aria-hidden="true"><i id="npagua"></i></div><button class="npc" id="npv" aria-label="Canción anterior" title="Anterior"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM20 6v12L9.5 12z"/></svg></button><button class="npa" id="npa" aria-label="Reproducir o pausar" title="Reproducir / pausar · mantén 1 s para volver al fondo"><svg viewBox="0 0 24 24"><path id="npai" d="M8 5v14l11-7z"/></svg></button><button class="npc" id="npx" aria-label="Siguiente canción" title="Siguiente"><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM4 6l10.5 6L4 18z"/></svg></button><button class="npt" id="npt" title="Ir a la canción"><span class="npn"><b id="npb">Nada sonando</b><small id="nps"></small></span></button><button class="npc npf" id="npf" aria-label="Añadir a Favoritas" aria-pressed="false" title="Añadir a Favoritas"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button><button class="npc npf" id="nprep" aria-label="Repetir esta canción" aria-pressed="false" title="Repetir esta canción"><svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3"/></svg></button><button class="npr" id="npr" title="Reproducción aleatoria" aria-label="Aleatorio" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button><button class="npq" id="npq" title="Cola" aria-label="Cola"><svg viewBox="0 0 24 24"><path d="M4 6h12M4 12h12M4 18h7M17 14l5 3-5 3z"/></svg></button></div>
 <div id="bgp"><div id="bgpi"></div><div class="player" id="bgpl"></div><div id="bgpb"></div><div class="pc"><div class="pr" hidden><button class="pb" data-a="pp"></button></div></div></div>
 <div class="npp" id="npp" role="dialog" aria-label="Cola"><div class="nph"><span class="k" id="nph">Cola</span></div><input class="nps" id="npi" type="search" placeholder="Buscar canciones para añadir a la cola" autocomplete="off" aria-label="Buscar canciones"><div id="npl"></div></div>
 
@@ -2387,6 +2391,10 @@ addEventListener('keydown',e=>{if((e.key!=='ArrowLeft'&&e.key!=='ArrowRight')||e
 let TAP=0,TAPS=0;
 addEventListener('pointerup',e=>{if(!free(e.target))return;const x=e.clientX/innerWidth,side=x<.4?-1:x>.6?1:0,n=Date.now();
   if(side&&side===TAPS&&n-TAP<320){jump10(side);TAP=0}else{TAP=n;TAPS=side}},true);
+/* agua de progreso en el minirreproductor */
+setInterval(()=>{const bar=$('npagua');if(!bar||document.hidden)return;let k=0;const p=curPl();
+  try{const a=p&&p.querySelector('audio');if(a)k=a.currentTime/a.duration;else if(p&&p._p)k=p._p.getCurrentTime()/p._p.getDuration()}catch(e){}
+  bar.style.width=(k>0?Math.min(1,k)*100:0)+'%'},250);
 function keepPlay(pl,token,t0){
   [2200,5000].forEach((ms,n)=>setTimeout(()=>{if(pl._t!==token||!pl._p||pl._up>t0)return;try{const st=pl._p.getPlayerState();if(st===1||st===3||st===0)return;if(n){pl._p.mute();pl._mu=1}pl._p.playVideo()}catch(_){}},ms));
   setTimeout(()=>{if(pl._t!==token||!pl._p||pl._up>t0)return;try{const st=pl._p.getPlayerState();if(st!==1&&st!==3&&st!==0){pl._ld=0;note('Toca ▶ para reproducir',4000)}}catch(_){}},7500);
@@ -2425,7 +2433,15 @@ function goBackground(){
   document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest(SEL);if(!b||e.button>0)return;fired=false;btn=b;t0=performance.now();b.classList.add('holding');tick();
     t=setTimeout(()=>{fired=true;stop();try{navigator.vibrate&&navigator.vibrate(20)}catch(_){}goBackground()},MS)},true);
   ['pointerup','pointercancel','pointerleave'].forEach(n=>document.addEventListener(n,stop,true));
-  document.addEventListener('click',e=>{if(fired&&e.target.closest&&e.target.closest(SEL)){fired=false;e.stopPropagation();e.preventDefault()}},true)})();
+  document.addEventListener('click',e=>{if(fired&&e.target.closest&&e.target.closest(SEL)){fired=false;e.stopPropagation();e.preventDefault()}},true);
+  /* barra espaciadora: toque = pausar/seguir; mantener 1 s = lo mismo que mantener el botón */
+  let key=false;
+  const space=e=>e.code==='Space'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!(e.target.matches&&e.target.matches('textarea,[contenteditable],input:not([type=range])'));
+  addEventListener('keydown',e=>{if(!space(e))return;e.preventDefault();e.stopImmediatePropagation();if(e.repeat||key)return;
+    key=true;fired=false;btn=$('npa');t0=performance.now();btn.classList.add('holding');tick();
+    t=setTimeout(()=>{fired=true;stop();goBackground()},MS)},true);
+  addEventListener('keyup',e=>{if(!key||e.code!=='Space')return;e.preventDefault();e.stopImmediatePropagation();key=false;stop();if(!fired)npToggle();fired=false},true);
+  addEventListener('blur',()=>{if(key){key=false;stop()}})})();
 function bgFadeStop(ms){const p=bgPl();if(!BGA.on||p._fs)return;p._fs=1;SWT=Date.now();fadeP(p,ms,()=>{p._fs=0;bgStop()})}
 setInterval(()=>{
   if(Date.now()-SWT<2200)return;
