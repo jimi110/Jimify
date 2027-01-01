@@ -1407,7 +1407,7 @@ function ytMk(id,name,artist){
   let hh=0;for(const c of id)hh=(hh*31+c.charCodeAt(0))%360;
   const sg={n:name,v:id},al={t:'YouTube',y:'Búsqueda',s:[sg]},gr={n:artist||'YouTube',h:hh,al:[al]};al.g=gr;
   return YTE[id]={g:gr,a:al,s:sg,i:0,yt:1}}
-async function ytFetch(q){
+async function ytFetch(q,onPart){
   const link=/youtu\.?be/i.test(q)&&idFrom(q);
   if(link){let t='Vídeo de YouTube',c='YouTube';try{const j=JSON.parse(await tf(`https://noembed.com/embed?url=https://www.youtube.com/watch?v=${link}`,5000));t=j.title||t;c=j.author_name||c}catch(e){}return[{id:link,t,ch:c,d:0,v:0}]}
   
@@ -1416,17 +1416,18 @@ async function ytFetch(q){
     (r.items||[]).forEach(i=>add(i.id&&i.id.videoId,i.snippet.title,i.snippet.channelTitle));
     if(out.length){try{const st=await (await fetch(`https://www.googleapis.com/youtube/v3/videos?part=statistics&id=${out.map(o=>o.id).join(',')}&key=${encodeURIComponent(ak)}`)).json();
       (st.items||[]).forEach(i=>{const o=out.find(z=>z.id===i.id);if(o)o.v=+(i.statistics&&i.statistics.viewCount)||0})}catch(e){}return ytRank(out,q)}}catch(e){}}
-  /* YouTube Music (Piped): vídeos musicales y canciones, en paralelo en todas las instancias */
-  const run=async f=>{const rs=await Promise.allSettled(PIPED.map(async b=>{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),8000);
-    try{const j=await (await fetch(`${b}/search?q=${encodeURIComponent(q)}&filter=${f}`,{signal:ac.signal})).json();return j.items||[]}finally{clearTimeout(tm)}}));
-    const seen=new Set(),items=[];rs.forEach(r=>{if(r.status==='fulfilled')r.value.forEach(i=>{const m=i&&i.url&&String(i.url).match(/watch\?v=([\w-]{11})/);if(m&&!seen.has(m[1])){seen.add(m[1]);items.push([m[1],i.title,i.uploaderName,i.duration,i.views])}})});return items};
-  const [a,b]=await Promise.all([run('music_videos'),run('music_songs')]);
-  const m=[];for(let k=0;k<Math.max(a.length,b.length);k++){if(a[k])m.push(a[k]);if(b[k])m.push(b[k])}
-  m.forEach(x=>add(...x));
-  if(!out.length){/* último recurso: Invidious (búsqueda general; se descartan vídeos muy cortos o larguísimos) */
-    for(const b of INVID){try{const j=JSON.parse(await tf(`${b}/api/v1/search?q=${encodeURIComponent(q+' official music video')}&type=video`,8000));
-      (Array.isArray(j)?j:[]).filter(i=>i.lengthSeconds>=60&&i.lengthSeconds<=900).forEach(i=>add(i.videoId,i.title,i.author,i.lengthSeconds,i.viewCount));if(out.length)break}catch(e){}}}
-  return ytRank(out,q).slice(0,12)}
+  /* todos los servidores a la vez: cada respuesta se enseña en cuanto llega; lo nuevo se añade debajo */
+  let shown=[];
+  const emit=()=>{const ids=new Set(shown.map(o=>o.id)),nw=ytRank(out.filter(o=>!ids.has(o.id)),q);if(!nw.length||shown.length>=12)return;shown=shown.concat(nw).slice(0,12);onPart&&onPart(shown)};
+  const get=async u=>JSON.parse(await tf(u,8000));
+  const jobs=PIPED.flatMap(b=>['music_songs','music_videos'].map(async f=>{const j=await get(`${b}/search?q=${encodeURIComponent(q)}&filter=${f}`);
+    (j.items||[]).forEach(i=>{const m=i&&i.url&&String(i.url).match(/watch\?v=([\w-]{11})/);if(m)add(m[1],i.title,i.uploaderName,i.duration,i.views)});emit()}));
+  /* Invidious (búsqueda general): solo si en 1,2 s no ha llegado nada */
+  INVID.forEach(b=>jobs.push((async()=>{await new Promise(z=>setTimeout(z,1200));if(shown.length)return;
+    const j=await get(`${b}/api/v1/search?q=${encodeURIComponent(q+' official music video')}&type=video`);
+    (Array.isArray(j)?j:[]).filter(i=>i.lengthSeconds>=60&&i.lengthSeconds<=900).forEach(i=>add(i.videoId,i.title,i.author,i.lengthSeconds,i.viewCount));emit()})()));
+  await Promise.allSettled(jobs);
+  return shown}
 /* orden: primero lo que contiene todas las palabras buscadas; dentro de eso, lo más visto; si no hay visitas, el de nombre exacto */
 function ytRank(out,q){
   const qn=nz(q),qw=qn.split(' ').filter(Boolean);
@@ -1434,12 +1435,11 @@ function ytRank(out,q){
   return out.map((o,i)=>({o,i,s:sc(o)})).sort((a,b)=>b.s[0]-a.s[0]||(b.o.v-a.o.v)||b.s[1]-a.s[1]||a.i-b.i).map(z=>z.o)}
 const fmtViews=n=>n>=1e9?(n/1e9).toFixed(1).replace('.',',')+' mil M':n>=1e6?(n/1e6).toFixed(n>=1e7?0:1).replace('.',',')+' M':n>=1e3?Math.round(n/1e3)+' mil':String(n);
 async function ytArtists(q){
-  const rs=await Promise.allSettled(PIPED.map(async b=>{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),5000);
-    try{const j=await (await fetch(`${b}/search?q=${encodeURIComponent(q)}&filter=music_artists`,{signal:ac.signal})).json();return j.items||[]}finally{clearTimeout(tm)}}));
-  const seen=new Set(),out=[];
-  rs.forEach(r=>{if(r.status==='fulfilled')r.value.forEach(i=>{const m=i&&i.url&&String(i.url).match(/\/channel\/([\w-]{20,})/),nm=i&&(i.name||i.uploaderName);
-    if(m&&nm&&!seen.has(m[1])){seen.add(m[1]);out.push({id:m[1],name:htmlDec(nm).replace(/\s*-\s*Topic$/i,'').trim(),thumb:i.thumbnail||'',subs:+i.subscribers>0?+i.subscribers:0})}})});
-  return out.slice(0,3)}
+  return Promise.any(PIPED.map(async b=>{
+    const j=JSON.parse(await tf(`${b}/search?q=${encodeURIComponent(q)}&filter=music_artists`,8000)),seen=new Set(),out=[];
+    (j.items||[]).forEach(i=>{const m=i&&i.url&&String(i.url).match(/\/channel\/([\w-]{20,})/),nm=i&&(i.name||i.uploaderName);
+      if(m&&nm&&!seen.has(m[1])){seen.add(m[1]);out.push({id:m[1],name:htmlDec(nm).replace(/\s*-\s*Topic$/i,'').trim(),thumb:i.thumbnail||'',subs:+i.subscribers>0?+i.subscribers:0})}});
+    if(!out.length)throw 0;return out.slice(0,3)})).catch(()=>[])}
 /* las canciones de un artista: las de su canal y las de YouTube Music que sean suyas; las más vistas primero */
 async function artistSongs(ar){
   const bad=/(cover|reaction|karaoke|slowed|sped|nightcore|8d|instrumental|teaser|behind|live|en vivo|remix|mix\b)/i,songs=[],seen=new Set(),an=nz(ar.name);
@@ -1469,8 +1469,10 @@ function ytQuery(){
   if(q.length<2){SRY.q='';SRY.list=[];SRY.busy=false;return}
   if(SRY.q===q)return;
   SRY.busy=true;const tok=++SRY.tok;
-  SRY.tm=setTimeout(async()=>{let r=[],ars=[];try{[r,ars]=await Promise.all([ytFetch(q).catch(()=>[]),ytArtists(q).catch(()=>[])])}catch(e){}
-    if(tok!==SRY.tok)return;SRY.q=q;SRY.list=r;SRY.art=ars;SRY.busy=false;if(SR.open&&sqi.value.trim()===q)sRender(true)},450)}
+  SRY.tm=setTimeout(()=>{let r=[],ars=[];
+    const show=()=>{if(tok!==SRY.tok)return;SRY.q=q;SRY.list=r;SRY.art=ars;if(SR.open&&sqi.value.trim()===q)sRender(true)};
+    const a=ytFetch(q,l=>{r=l;show()}).then(l=>{r=l}).catch(()=>{}),b=ytArtists(q).then(x=>{ars=x;if(x.length)show()});
+    Promise.allSettled([a,b]).then(()=>{if(tok!==SRY.tok)return;SRY.busy=false;show()})},300)}
 function sRender(keep){
   const st=keep?sql.scrollTop:0,r=sFind(sqi.value),L=[];let h='';
   const sec=(t,arr,f)=>{if(!arr.length)return;h+=`<h4>${t}</h4>`;arr.forEach(x=>{const i=L.push(x)-1;h+=f(x,i)})};
