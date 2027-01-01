@@ -692,7 +692,6 @@ function ugMake(r){
   if(!r||!r.n||sg.length<1)return null;
   let hh=0;for(const c of String(r.n))hh=(hh*31+c.charCodeAt(0))%360;
   const g={n:String(r.n),h:typeof r.h==='number'?r.h:hh,al:[],ua:1,ch:r.ch||''},a={t:'Canciones',y:'YouTube',s:sg,g};g.al.push(a);return g}
-ugLoad().map(ugMake).filter(Boolean).forEach(g=>{if(!DB.some(x=>x.n.toLowerCase()===g.n.toLowerCase()))DB.push(g)});
 DB.forEach(g=>g.al.forEach(a=>a.g=g));
 
 /* ===== imágenes: archivos en la raíz junto a index.html con nombre = slug (ej. meovv.jpg, meovv-toxic.jpg) o botón ＋ Imágenes ===== */
@@ -1405,7 +1404,7 @@ function ytEntry(id,title,chan){
 function ytMk(id,name,artist){
   if(YTE[id])return YTE[id];
   let hh=0;for(const c of id)hh=(hh*31+c.charCodeAt(0))%360;
-  const sg={n:name,v:id},al={t:'YouTube',y:'Búsqueda',s:[sg]},gr={n:artist||'YouTube',h:hh,al:[al]};al.g=gr;
+  const sg={n:name,v:id},al={t:'YouTube',y:'Búsqueda',s:[sg]},gr={n:artist||'YouTube',h:hh,al:[al],yt:1};al.g=gr;
   return YTE[id]={g:gr,a:al,s:sg,i:0,yt:1}}
 async function ytFetch(q,onPart){
   const link=/youtu\.?be/i.test(q)&&idFrom(q);
@@ -1423,7 +1422,7 @@ async function ytFetch(q,onPart){
   const jobs=PIPED.flatMap(b=>['music_songs','music_videos'].map(async f=>{const j=await get(`${b}/search?q=${encodeURIComponent(q)}&filter=${f}`);
     (j.items||[]).forEach(i=>{const m=i&&i.url&&String(i.url).match(/watch\?v=([\w-]{11})/);if(m)add(m[1],i.title,i.uploaderName,i.duration,i.views)});emit()}));
   /* Invidious (búsqueda general): solo si en 1,2 s no ha llegado nada */
-  INVID.forEach(b=>jobs.push((async()=>{await new Promise(z=>setTimeout(z,1200));if(shown.length)return;
+  INVID.forEach(b=>jobs.push((async()=>{await new Promise(z=>setTimeout(z,500));if(shown.length)return;
     const j=await get(`${b}/api/v1/search?q=${encodeURIComponent(q+' official music video')}&type=video`);
     (Array.isArray(j)?j:[]).filter(i=>i.lengthSeconds>=60&&i.lengthSeconds<=900).forEach(i=>add(i.videoId,i.title,i.author,i.lengthSeconds,i.viewCount));emit()})()));
   await Promise.allSettled(jobs);
@@ -1434,45 +1433,17 @@ function ytRank(out,q){
   const sc=o=>{const hay=nz(o.t+' '+(o.ch||''));return[qw.every(w=>hay.includes(w))?1:0,hay.includes(qn)||nz(o.t)===qn?1:0]};
   return out.map((o,i)=>({o,i,s:sc(o)})).sort((a,b)=>b.s[0]-a.s[0]||(b.o.v-a.o.v)||b.s[1]-a.s[1]||a.i-b.i).map(z=>z.o)}
 const fmtViews=n=>n>=1e9?(n/1e9).toFixed(1).replace('.',',')+' mil M':n>=1e6?(n/1e6).toFixed(n>=1e7?0:1).replace('.',',')+' M':n>=1e3?Math.round(n/1e3)+' mil':String(n);
-async function ytArtists(q){
-  return Promise.any(PIPED.map(async b=>{
-    const j=JSON.parse(await tf(`${b}/search?q=${encodeURIComponent(q)}&filter=music_artists`,8000)),seen=new Set(),out=[];
-    (j.items||[]).forEach(i=>{const m=i&&i.url&&String(i.url).match(/\/channel\/([\w-]{20,})/),nm=i&&(i.name||i.uploaderName);
-      if(m&&nm&&!seen.has(m[1])){seen.add(m[1]);out.push({id:m[1],name:htmlDec(nm).replace(/\s*-\s*Topic$/i,'').trim(),thumb:i.thumbnail||'',subs:+i.subscribers>0?+i.subscribers:0})}});
-    if(!out.length)throw 0;return out.slice(0,3)})).catch(()=>[])}
-/* las canciones de un artista: las de su canal y las de YouTube Music que sean suyas; las más vistas primero */
-async function artistSongs(ar){
-  const bad=/(cover|reaction|karaoke|slowed|sped|nightcore|8d|instrumental|teaser|behind|live|en vivo|remix|mix\b)/i,songs=[],seen=new Set(),an=nz(ar.name);
-  const take=(id,t,ch,d,v)=>{if(!id||seen.has(id)||!t||(d&&(d<60||d>720)))return;if(bad.test(t))return;
-    if(ch&&!(nz(ch).includes(an)||an.includes(nz(ch)))&&!nz(t).includes(an))return;seen.add(id);songs.push({id,t,d:+d||0,v:+v>0?+v:0})};
-  const idOf=u=>{const m=String(u||'').match(/watch\?v=([\w-]{11})/);return m&&m[1]};
-  await Promise.allSettled(PIPED.map(async b=>{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),6000);
-    try{const j=await (await fetch(`${b}/channel/${ar.id}`,{signal:ac.signal})).json();(j.relatedStreams||[]).forEach(i=>take(idOf(i.url),i.title,i.uploaderName||ar.name,i.duration,i.views))}finally{clearTimeout(tm)}}));
-  const more=await Promise.allSettled(PIPED.map(async b=>{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),6000);
-    try{const j=await (await fetch(`${b}/search?q=${encodeURIComponent(ar.name)}&filter=music_songs`,{signal:ac.signal})).json();return j.items||[]}finally{clearTimeout(tm)}}));
-  more.forEach(r=>{if(r.status==='fulfilled')r.value.forEach(i=>take(idOf(i.url),i.title,i.uploaderName,i.duration,i.views))});
-  songs.sort((a,b)=>b.v-a.v);
-  const clean=t=>{let x=htmlDec(t).replace(new RegExp('^\\s*'+ar.name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s*[-–—:]\\s*','i'),'');
-    x=x.replace(/\s*[\(\[]\s*(official|video|music|lyric|audio|mv|m\/v|visuali[sz]er|hd|4k|clip)[^\)\]]*[\)\]]/ig,'').replace(/\s+/g,' ').trim();return x||htmlDec(t)};
-  return songs.slice(0,40).map(z=>({id:z.id,t:clean(z.t)}))}
-async function artistAdd(ar,btn){
-  const have=DB.find(g=>nz(g.n)===nz(ar.name));
-  if(have){closeSearch(true);try{focusGroup(have)}catch(e){}note('Ya está en tu inicio: '+have.n,2200);return}
-  const em=btn&&btn.querySelector('em');if(em)em.textContent='Añadiendo…';
-  let songs=[];try{songs=await artistSongs(ar)}catch(e){}
-  if(songs.length<2){if(em)em.textContent='Añadir al inicio';note('No pude cargar las canciones de '+ar.name+' ahora mismo. Prueba otra vez en un momento.',4200);return}
-  const g=ugMake({n:ar.name,ch:ar.id,s:songs.map(z=>[z.t,z.id])});if(!g)return;
-  addArtistGroup(g);ugSave();if(em)em.textContent='Añadido ✓';if(btn)btn.classList.add('ok');
-  note('Añadido a tu inicio: '+g.n+' ('+songs.length+' canciones)',3200)}
+const YC=new Map();
 function ytQuery(){
   const q=sqi.value.trim();clearTimeout(SRY.tm);
   if(q.length<2){SRY.q='';SRY.list=[];SRY.busy=false;return}
   if(SRY.q===q)return;
-  SRY.busy=true;const tok=++SRY.tok;
-  SRY.tm=setTimeout(()=>{let r=[],ars=[];
-    const show=()=>{if(tok!==SRY.tok)return;SRY.q=q;SRY.list=r;SRY.art=ars;if(SR.open&&sqi.value.trim()===q)sRender(true)};
-    const a=ytFetch(q,l=>{r=l;show()}).then(l=>{r=l}).catch(()=>{}),b=ytArtists(q).then(x=>{ars=x;if(x.length)show()});
-    Promise.allSettled([a,b]).then(()=>{if(tok!==SRY.tok)return;SRY.busy=false;show()})},300)}
+  const tok=++SRY.tok,hit=YC.get(q.toLowerCase());
+  if(hit){SRY.q=q;SRY.list=hit;SRY.busy=false;return}/* ya buscada: sale al instante */
+  SRY.busy=true;
+  SRY.tm=setTimeout(()=>{let r=[];
+    const show=()=>{if(tok!==SRY.tok)return;SRY.q=q;SRY.list=r;if(SR.open&&sqi.value.trim()===q)sRender(true)};
+    ytFetch(q,l=>{r=l;show()}).then(l=>{r=l;if(l.length)YC.set(q.toLowerCase(),l)}).catch(()=>{}).then(()=>{if(tok!==SRY.tok)return;SRY.busy=false;show()})},200)}
 function sRender(keep){
   const st=keep?sql.scrollTop:0,r=sFind(sqi.value),L=[];let h='';
   const sec=(t,arr,f)=>{if(!arr.length)return;h+=`<h4>${t}</h4>`;arr.forEach(x=>{const i=L.push(x)-1;h+=f(x,i)})};
@@ -1482,9 +1453,6 @@ function sRender(keep){
   sec('Canciones',r.s,(x,i)=>`<div class="srw">`+row(i,'s',covS(x.g,x.a,x.s),x.s.n,`${x.g.n} · ${x.a.t}`)+`<button class="srq" data-i="${i}" title="Reproducir a continuación" aria-label="Reproducir a continuación"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><em>A continuación</em></button></div>`);
   const yq=sqi.value.trim();
   if(yq.length>=2){/* música de YouTube (la que YouTube marca como música), solo aquí: no se añade a la rueda */
-    if(SRY.q===yq&&SRY.art.length){h+='<h4>Artistas en YouTube</h4>';
-      SRY.art.forEach((a,k)=>{const have=DB.some(g=>nz(g.n)===nz(a.name));
-        h+=`<div class="srw"><button class="sro g ar" data-ar="${k}"><i style="background-image:${a.thumb?`url(&quot;${esc(a.thumb)}&quot;)`:'none'}"></i><span><b>${esc(a.name)}</b><small>Artista${a.subs?' · '+fmtViews(a.subs)+' suscriptores':''}</small></span></button><button class="srq${have?' ok':''}" data-ar="${k}" title="Añadir al inicio" aria-label="Añadir al inicio"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><em>${have?'En tu inicio':'Añadir al inicio'}</em></button></div>`})}
     h+='<h4>En YouTube · música</h4>';
     if(SRY.q===yq&&SRY.list.length)SRY.list.forEach(o=>{const e=ytEntry(o.id,o.t,o.ch),x={...e,t:'y'},i=L.push(x)-1;
       h+=`<div class="srw">`+row(i,'y',`url(https://i.ytimg.com/vi/${o.id}/mqdefault.jpg)`,e.s.n,`${e.g.n}${o.d?' · '+ytDur(o.d):''}${o.v?' · '+fmtViews(o.v)+' vis.':''}`)+`<button class="srq" data-i="${i}" title="Reproducir a continuación" aria-label="Reproducir a continuación"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><em>A continuación</em></button></div>`});
@@ -1524,13 +1492,13 @@ function focusGroup(g){
 $('sbar').onclick=openSearch;
 $('sqx').onclick=()=>closeSearch();
 sqo.addEventListener('pointerdown',e=>{if(e.target===sqo)closeSearch()});
-sqi.addEventListener('input',()=>{sRender();ytQuery()});
+sqi.addEventListener('input',()=>{ytQuery();sRender()});
 function playNext(x){
   const e={g:x.g,a:x.a,s:x.s,i:x.i},c=NP.cur,active=c&&(BGA.on||(c.pl&&c.pl.isConnected))&&(isPlaying()||isLoading());
   if(!active){playEntry(e);note('Suena ahora: '+e.s.n,2600);return 'now'}
   const k=UQ.findIndex(y=>same(y,e));if(k>=0)UQ.splice(k,1);UQ.unshift(e);RM.delete(rmK(e));npp._sig='';try{npRender();warmNext()}catch(_){}
   note('Suena a continuación: '+e.s.n,2600);return 'next'}
-sql.addEventListener('click',e=>{const ar=e.target.closest('[data-ar]');if(ar){e.stopPropagation();const a=SRY.art[+ar.dataset.ar];if(a)artistAdd(a,ar.classList.contains('srq')?ar:ar.parentNode.querySelector('.srq'));return}
+sql.addEventListener('click',e=>{
   const q=e.target.closest('.srq');if(q){e.stopPropagation();const x=SR.list[+q.dataset.i];if(x){const r=playNext(x);q.classList.add('ok');q.querySelector('em').textContent=r==='now'?'Sonando':'Añadida'}return}
   const b=e.target.closest('.sro');if(b&&SR.list[+b.dataset.i])searchOpen(SR.list[+b.dataset.i])});
 sql.addEventListener('pointermove',e=>{const b=e.target.closest('.sro');if(b&&b.dataset.i!==undefined&&+b.dataset.i!==SR.sel){SR.sel=+b.dataset.i;sql.querySelectorAll('.sro').forEach(q=>q.classList.toggle('on',q===b))}});
@@ -2213,7 +2181,7 @@ const SH={on:LS.get('jd_sh')==='1',q:[]},NP={cur:null,pv:null},npE=$('np'),npp=$
 const same=(x,y)=>!!(x&&y&&x.g===y.g&&x.s.n===y.s.n);
 /* ===== Favoritas (♥) y Escuchadas recientemente (las últimas 100) ===== */
 const LIBS={fav:[],rec:[]},LIBK={fav:'jd_fav',rec:'jd_rec'},RECMAX=100,PLM={on:false,list:[]};
-const entSer=x=>x.yt?['y',x.s.v,x.s.n,x.g.n]:['d',x.g.n,x.a.t,x.s.n];
+const entSer=x=>x.yt||x.g.yt?['y',x.s.v,x.s.n,x.g.n]:['d',x.g.n,x.a.t,x.s.n];
 function entDes(r){
   try{if(!Array.isArray(r))return null;
     if(r[0]==='y')return /^[\w-]{11}$/.test(r[1])?ytMk(r[1],r[2],r[3]):null;
@@ -2234,11 +2202,6 @@ const libSave=k=>{let j='[]';try{j=JSON.stringify(LIBS[k].map(x=>{try{return ent
     const j=await IDBK.get(LIBK[k]);if(!j)continue;
     const l=(JSON.parse(j)||[]).map(entDes).filter(Boolean);if(l.length){LIBS[k]=l;LS.set(LIBK[k],j);if(VGUP)VGUP()}}
 }catch(e){}})();
-(async function ugRestore(){try{
-  if(DB.some(g=>g.ua)){IDBK.set(UGK,LS.get(UGK)||'[]');return}
-  const j=await IDBK.get(UGK);if(!j)return;
-  (JSON.parse(j)||[]).map(ugMake).filter(Boolean).forEach(g=>{if(!DB.some(x=>x.n.toLowerCase()===g.n.toLowerCase()))addArtistGroup(g)});
-  if(DB.some(g=>g.ua))LS.set(UGK,j)}catch(e){}})();
 document.addEventListener('pointerdown',()=>{try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}},{once:true,capture:true});
 addEventListener('pagehide',()=>{libSave('fav');libSave('rec')});document.addEventListener('visibilitychange',()=>{if(document.hidden){libSave('fav');libSave('rec')}});
 try{localStorage.setItem('jd_t','1');localStorage.removeItem('jd_t')}catch(e){setTimeout(()=>note('Tu navegador no deja guardar datos (¿modo privado?): Favoritas y Recientes se perderán al cerrar la app',9000),2500)}
@@ -2294,14 +2257,15 @@ const curNow=()=>{const c=NP.cur;return c&&c.pl&&c.pl.isConnected?c:NP.pv};
 function npPv(g,name){NP.pv=g?(ALLS.find(x=>x.g===g&&x.s.n===name)||null):null;npRender()}
 
 const UQ=[];let npRes=[];
-const nextEntry=()=>upNext()[0]||ALLS[Math.floor(Math.random()*ALLS.length)];
+let RND=null;
+const nextEntry=()=>{const n=upNext()[0];if(n)return n;const c=curNow();if(!RND||(c&&same(RND,c))||RM.has(rmK(RND)))RND=ALLS[Math.floor(Math.random()*ALLS.length)];return RND};
 /* cola: primero lo que el usuario añade, luego aleatorio o lo que queda del álbum */
 function upNext(){const c=curNow();let r=UQ.slice();
   if(SH.on){fillQ();r=r.concat(SH.q.filter(x=>!UQ.some(y=>same(x,y))))}
   else if(PLM.on&&c&&PLM.list.some(y=>same(y,c)))r=r.concat(PLM.list.slice(PLM.list.findIndex(y=>same(y,c))+1));
   else if(c&&c.a){PLM.on=false;r=r.concat(c.a.s.slice(c.i+1).map((s,k)=>({g:c.g,a:c.a,s,i:c.i+1+k})))}
   return r.filter(x=>!RM.has(rmK(x)))}
-function npSet(g,a,i,pl){const nw={g,a,s:a.s[i],i,pl},pv0=NP.cur;if(pv0&&!same(pv0,nw)&&!GOBACK){HIST.push({g:pv0.g,a:pv0.a,s:pv0.s,i:pv0.i});if(HIST.length>HMAX)HIST.shift();hSave()}GOBACK=false;NP.cur=nw;RM.delete(rmK(NP.cur));SWT=Date.now();const k=UQ.findIndex(y=>same(y,NP.cur));if(k>=0)UQ.splice(k,1);if(SH.on){const j=SH.q.findIndex(y=>same(y,NP.cur));if(j>=0)SH.q.splice(j,1);fillQ()}npRender()}
+function npSet(g,a,i,pl){const nw={g,a,s:a.s[i],i,pl,yt:g.yt},pv0=NP.cur;if(pv0&&!same(pv0,nw)&&!GOBACK){HIST.push({g:pv0.g,a:pv0.a,s:pv0.s,i:pv0.i});if(HIST.length>HMAX)HIST.shift();hSave()}GOBACK=false;NP.cur=nw;RM.delete(rmK(NP.cur));SWT=Date.now();const k=UQ.findIndex(y=>same(y,NP.cur));if(k>=0)UQ.splice(k,1);if(SH.on){const j=SH.q.findIndex(y=>same(y,NP.cur));if(j>=0)SH.q.splice(j,1);fillQ()}npRender()}
 const rmK=x=>x.g.n+'|'+x.s.n,RM=new Set();let SWD=0,SWT=0;
 const npIn=x=>`<i style="background-image:${covS(x.g,x.a,x.s).replace(/"/g,'&quot;')}"></i><span><b>${esc(x.s.n)}</b><small>${esc(x.g.n)} · ${esc(x.a.t)}</small></span>`;
 const npRow=(x,i,add)=>add?`<button class="npi" data-k="${i}">${npIn(x)}<em>＋</em></button>`:`<div class="npw" data-i="${i}"><div class="npd"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3"/></svg><span>Eliminar</span></div><button class="npi" data-i="${i}">${npIn(x)}</button><button class="npdel" data-del="1" aria-label="Quitar de la cola" title="Quitar de la cola"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>`;
@@ -2342,8 +2306,8 @@ function preDrop(){try{PRE.p&&PRE.p.destroy()}catch(e){}PRE.box&&PRE.box.remove(
 async function preNext(){
   const cur=BGA.on?bgPl():(NP.cur&&NP.cur.pl);
   let t=0;try{if(!cur||!cur._p||cur._p.getPlayerState()!==1)return;t=cur._p.getCurrentTime()}catch(e){return}
-  if(t<8)return;/* primero que la actual coja calidad */
-  const n=upNext()[0];if(!n){preDrop();return}
+  if(t<3)return;/* un instante para que la actual arranque */
+  const n=nextEntry();if(!n){preDrop();return}
   const k=n.g.n+'|'+n.s.n;if(PRE.k===k)return;
   preDrop();PRE.k=k;
   const id=await resolve(n.g,n.s);if(PRE.k!==k||!id||NOEMBED||!CAN_MOVE)return;
@@ -2357,7 +2321,7 @@ async function preNext(){
     onStateChange:e=>{if(PRE.p!==P||e.data!==1||PRE.ok)return;PRE.ok=1;setTimeout(()=>{if(PRE.p===P){P.pauseVideo();P.seekTo(0,true)}},1500)},
     onError:()=>{if(PRE.p===P){PRE.ok=0;try{P.destroy()}catch(e){}box.remove();PRE.p=PRE.box=null}}}});
   PRE.p=P}
-setInterval(preNext,2000);
+setInterval(preNext,600);
 function preTake(g,s,pl){
   if(!PRE.ok||!PRE.p||PRE.k!==g.n+'|'+s.n||!CAN_MOVE)return false;
   const P=PRE.p,id=PRE.id,wrap=pl.parentNode,pc=wrap.querySelector('.pc'),pr=pc&&pc.querySelector('.pr');
