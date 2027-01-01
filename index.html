@@ -344,7 +344,7 @@ body.simple #sbg{display:block}
 .lbhd{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 .9rem;min-height:2.3rem}
 .lbc{opacity:.6;font-size:.8rem}
 .lbpl{display:flex;align-items:center;gap:.45rem;height:2.3rem;padding:0 1rem;border:1px solid #ffffff2e;border-radius:1.15rem;background:#ffffff14;color:#fff;font:inherit;font-size:.78rem;font-weight:600;cursor:pointer;transition:background .2s,transform .15s}
-body.simple{touch-action:manipulation}.np #nprep svg{fill:none;stroke:currentColor}.np #nprep.on{color:#fff;background:#ffffff33}.lbc{margin-right:auto}.lbsh{width:2.3rem;padding:0;justify-content:center;margin-right:-.5rem}.lbsh svg{fill:none!important;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body.simple{touch-action:manipulation}.np #nprep svg{fill:none;stroke:currentColor}.np #nprep,.np .npr{width:2rem;height:2rem}.np #nprep{margin-right:.25rem;transition:background .25s,opacity .25s}.np #nprep.on{color:#fff;opacity:1;background:hsl(var(--a,var(--h)) 90% 60%/.5)}.lbc{margin-right:auto}.lbsh{width:2.3rem;padding:0;justify-content:center;margin-right:-.5rem}.lbsh svg{fill:none!important;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .lbpl svg{width:.85rem;height:.85rem;fill:currentColor}.lbpl:hover{background:#ffffff2e}.lbpl:active{transform:scale(.95)}
 .lbl{display:flex;flex-direction:column;gap:.1rem}.lbl .sro:hover{background:#ffffff14}
 .lbx{display:block;margin:1.6rem auto 0;background:none;border:0;color:#ffffff80;font:inherit;font-size:.72rem;text-decoration:underline;cursor:pointer}.lbx:hover{color:#fff}
@@ -359,14 +359,14 @@ body.simple{touch-action:manipulation}.np #nprep svg{fill:none;stroke:currentCol
 .npk{font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;opacity:.5;margin:.5rem .3rem .2rem}
 .npw{position:relative;overflow:hidden;border-radius:.8rem;max-height:3.6rem;touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:max-height .3s ease,opacity .3s ease}
 .npw .npi{position:relative;z-index:1;transition:transform .32s cubic-bezier(.2,.8,.1,1),opacity .2s;will-change:transform}
-.npw.sw .npi{transition:none}
+.npw.drag .npi{transition:none}
 .npd{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-end;gap:.45rem;padding-right:1.1rem;border-radius:.8rem;background:linear-gradient(90deg,#ff3b3000 25%,#ff3b30b3);color:#fff;font-weight:600;font-size:.72rem;letter-spacing:.03em;opacity:var(--p,0);pointer-events:none;transition:background .2s}
 .npd svg{width:1.05rem;height:1.05rem;transform:scale(calc(.65 + var(--p,0)*.35));transition:transform .2s cubic-bezier(.2,.8,.1,1)}
 .npd span{display:inline-block;transform:translateX(calc((1 - var(--p,0))*.8rem))}
 .npw.big .npd{background:linear-gradient(90deg,#ff3b3040 10%,#ff3b30)}.npw.big .npd svg{transform:scale(1.3)}
 .npdel{position:absolute;right:.5rem;top:50%;transform:translateY(-50%);z-index:2;width:1.7rem;height:1.7rem;border-radius:50%;border:0;background:#ffffff1f;color:#fff;display:none;place-items:center;cursor:pointer;opacity:0;transition:opacity .2s,background .2s}
 .npdel svg{width:.8rem;height:.8rem}
-@media (hover:hover){.npw:hover .npdel{display:grid;opacity:1}.npdel:hover{background:#ff3b30}.npw.sw .npdel{display:none}}
+@media (hover:hover){.npw:hover .npdel{display:grid;opacity:1}.npdel:hover{background:#ff3b30}.npw.drag .npdel{display:none}}
 /* cargando: giro en el play y en el subtítulo */
 @keyframes npspin{to{transform:rotate(360deg)}}
 .np .npa{position:relative}[data-a=pp]{position:relative}
@@ -2304,7 +2304,7 @@ function npList(){
     +(u.length?(cur?'<div class="npk">A continuación</div>':'')+u.map((x,i)=>npRow(x,i,0)).join(''):'<div class="sre">Nada en cola</div>');
 }
 /* animación de borrar (deslizando o con la ✕ en PC) */
-function npKill(w){const r=w.querySelector('.npi');w.classList.remove('sw');w.classList.add('gone','big');w.style.setProperty('--p',1);r.style.transform='translateX(-110%)';r.style.opacity='0';setTimeout(()=>{w.style.maxHeight='0';w.style.opacity='0'},160);setTimeout(()=>npDelete(w),460)}
+function npKill(w){const r=w.querySelector('.npi');w.classList.remove('drag');w.classList.add('gone','big');w.style.setProperty('--p',1);r.style.transform='translateX(-110%)';r.style.opacity='0';setTimeout(()=>{w.style.maxHeight='0';w.style.opacity='0'},160);setTimeout(()=>npDelete(w),460)}
 /* quitar de la cola */
 function removeEntry(x){[UQ,SH.q].forEach(a=>{const k=a.findIndex(y=>same(y,x));if(k>=0)a.splice(k,1)});RM.add(rmK(x))}
 function npDelete(w){
@@ -2315,11 +2315,11 @@ function npDelete(w){
 (()=>{let d=null;const L=$('npl');
   L.addEventListener('pointerdown',e=>{const w=e.target.closest('.npw');if(!w)return;d={w,x:e.clientX,y:e.clientY,dx:0,on:false,id:e.pointerId}});
   L.addEventListener('pointermove',e=>{if(!d||e.pointerId!==d.id)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;
-    if(!d.on){if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)*1.3){d.on=true;d.w.classList.add('sw');try{L.setPointerCapture(e.pointerId)}catch(_){}}else if(Math.abs(dy)>10){d=null;return}else return}
+    if(!d.on){if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)*1.3){d.on=true;d.w.classList.add('drag');try{L.setPointerCapture(e.pointerId)}catch(_){}}else if(Math.abs(dy)>10){d=null;return}else return}
     d.dx=Math.min(0,dx);const r=d.w.querySelector('.npi'),p=Math.min(1,-d.dx/110),was=d.w.classList.contains('big');r.style.transform=`translateX(${d.dx}px)`;r.style.opacity=(1-p*.45).toFixed(2);d.w.style.setProperty('--p',p.toFixed(3));d.w.classList.toggle('big',d.dx<-110);if(!was&&d.dx<-110){try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}}});
   const end=()=>{if(!d)return;const o=d;d=null;if(!o.on)return;SWD=Date.now();const r=o.w.querySelector('.npi');
     if(o.dx<-110)npKill(o.w);
-    else{o.w.classList.remove('sw','big');r.style.transform='';r.style.opacity='';o.w.style.setProperty('--p',0)}};
+    else{o.w.classList.remove('drag','big');r.style.transform='';r.style.opacity='';o.w.style.setProperty('--p',0)}};
   L.addEventListener('pointerup',end);L.addEventListener('pointercancel',end)})();
 /* transiciones suaves y UNA sola música a la vez */
 /* si la canción no arranca sola (el navegador lo bloquea), se insiste y, si no hay manera, se avisa en vez de dejarla "cargando" */
